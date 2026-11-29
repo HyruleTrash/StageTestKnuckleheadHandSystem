@@ -1,0 +1,119 @@
+@startuml
+interface IEquipable{
+  {method} WhileEquipped()
+  {method} OnEquip(EquipmentInventory parent)
+  {method} OnUnEquip()
+}
+
+interface IPlayerUsable{
+  {method} OnPlayerInput(PlayerInputEvent event)
+}
+IPlayerUsable --> PlayerInputEvent
+
+interface IItemMetadata{
+  {field} string ItemName {get; set;}
+  {field} ItemType Type {get; set;}
+}
+IItemMetadata --* ItemType
+
+enum ItemType{
+  None,
+  Ammo,
+  Hat
+}
+
+abstract class EquipableMoveWithParent{
+  {field} Vector3 offset
+  {method} WhileEquipped() // sets position to parent.position + offset
+  {method} OnEquip(EquipmentInventory parent)
+  {method} OnUnEquip()
+}
+IEquipable <|-- EquipableMoveWithParent
+
+interface IShootStrategy{
+   {method} TryShoot(AmmoClip? ammo)
+}
+
+class Gun{
+   {field} AmmoClip? currentClip
+   {field} IShootStrategy[] possibleShootModes
+   {field} IShootStrategy currentShootMode
+}
+EquipableMoveWithParent <|-- Gun
+IPlayerUsable <|-- Gun
+IShootStrategy *-- Gun
+
+class AmmoClip{
+   {field} int maxAmmo
+   {field} int currentAmmo
+}
+EquipableMoveWithParent <|-- AmmoClip
+IItemMetadata <|-- AmmoClip
+
+class Flashlight
+EquipableMoveWithParent <|-- Flashlight
+IPlayerUsable <|-- Flashlight
+
+class Stone
+EquipableMoveWithParent <|-- Stone
+
+class Glowstick
+EquipableMoveWithParent <|-- Glowstick
+
+class Hat
+EquipableMoveWithParent <|-- Hat
+IItemMetadata <|-- Hat
+
+class DoorHandle
+IEquipable <|-- DoorHandle
+
+class ItemMetaDataListner{
+  {field} RigidBody rb
+  {field} Action OnCorrectItemInTrigger
+}
+ItemMetaDataListner --> IItemMetadata
+
+class EquipmentInventory{
+  {field} string InventoryUnieqeIdentifier
+  {field} IEquipable currentEquip
+  {field} Action OnEquip
+  {field} Action OnUnEquip
+  {method} Equip(IEquipable newEquip)
+  {method} UnEquip()
+}
+EquipmentInventory --> IEquipable
+
+abstract class PlayerInputHandler{
+  {field} EquipmentInventory
+}
+note "On player input, checks if currentEquip is IPlayerUsable.<br/>Then passes PlayerInputEvent" as N1
+PlayerInputHandler .. N1
+PlayerInputHandler --> EquipmentInventory
+PlayerInputHandler --> PlayerInputEvent
+
+class PlayerInputEvent{
+  {field} int controllerId
+  {field} ControllerEventType eventType
+}
+ControllerEventType *-- PlayerInputEvent
+
+enum ControllerEventType{
+  XButtonPressed
+  YButtonPressed
+  AButtonPressed
+  BButtonPressed
+}
+
+entity Hand
+EquipmentInventory *-- Hand
+entity Head
+EquipmentInventory *-- Head
+entity Back
+EquipmentInventory *-- Back
+
+entity Bag{
+  {field} EquipmentInventory[] slots
+}
+EquipmentInventory *-- Bag
+EquipableMoveWithParent <|-- Bag
+@enduml
