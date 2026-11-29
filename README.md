@@ -1,6 +1,6 @@
 # Stage opdracht Knucklehead
 
-![](images/image-001.png)
+![](ReadMeImages/image-001.png)
 
 _Door: Lucas Hoogerbrugge Datum: 29/11/2026_
 
@@ -129,7 +129,7 @@ Een stapje verder dan basic shapes, maar niet verder dan dat. Geen heel spel
 
 Deze class diagram, bevat een simpele implementatie van de benodigde features van deze opdracht.
 
-![](images/image-002.png)
+![](ReadMeImages/image-002.png)
 
 Ik heb ervoor gekozen deze relatief simpel te houden, omdat de context van deze opdracht niet eist voor:
 
