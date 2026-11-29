@@ -18,6 +18,10 @@ Hierin beschrijf ik de meest recentelijke veranderingen.
 Class diagram net afgerond, heb Gemini een python script laten schrijven dat deze bestanden automatisch genereerd.
 Deze bestanden heb ik opgeschoont en in folders geplaatst
 
+Ik heb ook een hand model gemaakt en gerigged, deze zit nu in het unity project
+
+![](ReadMeImages/image-003.png)
+
 # Opdracht
 
 Implementeer een equipment system in Unity (met C#) om items te beheren die een speler in zijn handen (en op zijn hoofd) kan dragen en gebruiken.
