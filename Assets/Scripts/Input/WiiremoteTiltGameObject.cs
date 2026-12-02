@@ -12,7 +12,7 @@ namespace Input
         public void ApplyRemoteRotation()
         {
             if (!this.interpreter) return;
-            this.transform.localRotation = this.interpreter.WiiMoteRotation;
+            this.transform.localRotation = this.interpreter.QyroRotation;
         }
     }
 }

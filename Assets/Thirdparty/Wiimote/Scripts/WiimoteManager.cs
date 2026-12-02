@@ -74,17 +74,15 @@ public class WiimoteManager
 
             if (matchesCloneId || matchesName)
             {
-                Debug.Log($"[WiimoteTest] VID=0x{enumerate.vendor_id:X4}, PID=0x{enumerate.product_id:X4}, " +
-                          $"Product='{enumerate.product_string}', Path='{enumerate.path}'");
+                // Debug.Log($"[WiimoteTest] VID=0x{enumerate.vendor_id:X4}, PID=0x{enumerate.product_id:X4}, " +
+                //           $"Product='{enumerate.product_string}', Path='{enumerate.path}'");
 
                 bool alreadyTracked = false;
                 foreach (Wiimote existing in _Wiimotes)
                 {
-                    if (existing.hidapi_path.Equals(enumerate.path))
-                    {
-                        alreadyTracked = true;
-                        break;
-                    }
+                    if (!existing.hidapi_path.Equals(enumerate.path)) continue;
+                    alreadyTracked = true;
+                    break;
                 }
 
                 if (!alreadyTracked)
@@ -192,13 +190,11 @@ public class WiimoteManager
     /// \param remote The remote to cleanup
     public static void Cleanup(Wiimote remote)
     {
-        if (remote != null)
-		{
-			if (remote.hidapi_handle != IntPtr.Zero)
-				HIDapi.hid_close (remote.hidapi_handle);
+        if (remote == null) return;
+        if (remote.hidapi_handle != IntPtr.Zero)
+            HIDapi.hid_close (remote.hidapi_handle);
 
-			Wiimotes.Remove (remote);
-		}
+        Wiimotes.Remove (remote);
     }
 
     /// \return If any Wii Remotes are connected and found by FindWiimote

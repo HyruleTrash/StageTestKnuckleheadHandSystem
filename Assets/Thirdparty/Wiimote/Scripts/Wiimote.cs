@@ -355,8 +355,8 @@ public class Wiimote
     /// If there is no Wii Motion Plus connected, undefined behavior may occur on the Wii Remote.
     public bool ActivateWiiMotionPlus()
     {
-        if (!wmp_attached)
-            Debug.LogWarning("There is a request to activate the Wii Motion Plus even though it has not been confirmed to exist!  Trying anyway.");
+        // if (!wmp_attached)
+        //     Debug.LogWarning("There is a request to activate the Wii Motion Plus even though it has not been confirmed to exist!  Trying anyway.");
 
         // Initialize the Wii Motion Plus by writing 0x55 to register 0xA600F0
         int res = SendRegisterWriteRequest(RegisterType.CONTROL, 0xA600F0, new byte[] { 0x55 });
@@ -467,7 +467,7 @@ public class Wiimote
     {
         if (mode == InputDataType.STATUS_INFO || mode == InputDataType.READ_MEMORY_REGISTERS || mode == InputDataType.ACKNOWLEDGE_OUTPUT_REPORT)
         {
-            Debug.LogError("Passed " + mode.ToString() + " to SendDataReportMode!");
+            // Debug.LogError("Passed " + mode.ToString() + " to SendDataReportMode!");
             return -2;
         }
 

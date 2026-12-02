@@ -11,32 +11,52 @@ namespace Input
     /// </summary>
     public class WiiremoteInterpreter : MonoBehaviour
     {
-        public UnityEvent onWiiRemoteUpdate;
+        [Header("Events")]
+        public UnityEvent onGyroUpdated;
         public UnityEvent onWiiRemotePoseReset;
+        
+        [SubHeader("D-Pad")]
+        public UnityEvent onDPadUpPressed;
+        public UnityEvent onDPadDownPressed;
+        public UnityEvent onDPadLeftPressed;
+        public UnityEvent onDPadRightPressed;
 
-        public Quaternion WiiMoteRotation { get; private set; } = Quaternion.identity;
-        private bool IsCalibratingBias { get; set; }
+        [SubHeader("Face & System Buttons")]
+        public UnityEvent onAButtonPressed;
+        public UnityEvent onBTriggerPressed;
+        public UnityEvent onMinusButtonPressed;
+        public UnityEvent onHomeButtonPressed;
+        public UnityEvent onPlusButtonPressed;
+        public UnityEvent onOneButtonPressed;
+        public UnityEvent onTwoButtonPressed;
+
+        public Quaternion QyroRotation { get; private set; } = Quaternion.identity;
 
         [Header("Gyro Settings")]
         [SerializeField] private float gyroSensitivity = 1.0f;
         [SerializeField] private float gyroDeadzone = 1.5f;
         [SerializeField] private float biasSampleDuration = 0.5f;
 
-        [Header("Axis Signs")]
+        [Header("Axis signs/directions")]
         [SerializeField] private float pitchSign = -1f;
         [SerializeField] private float yawSign = -1f;
         [SerializeField] private float rollSign = 1f;
-
+        
         private Wiimote wiimote;
         private bool motionPlusReady;
 
+        private bool IsCalibratingBias { get; set; }
         private Vector3 gyroBias = Vector3.zero;
-        private bool prevHomePressed;
-        private bool prevPlusPressed;
+        
+        // buttons
+        private bool isHomeButtonHeld;
+        private bool isPlusButtonHeld;
 
+        // for packet reading
         private float lastUpdate;
         private const float UpdateInterval = 0.015f;
         
+        // for connection checking
         private float lastScan = -10f;
         private const float ScanInterval = 0.5f;
 
@@ -74,10 +94,86 @@ namespace Input
             ResetWiiRemotePose();
         }
 
-        private void ResetWiiRemotePose()
+        private void Update()
         {
-            this.WiiMoteRotation = Quaternion.identity;
+            if (this.wiimote == null)
+            {
+                CheckForWiimote();
+                return;
+            }
+
+            // retrieve packets over bluetooth
+            int ret;
+            do
+            {
+                ret = this.wiimote.ReadWiimoteData();
+            } while (ret > 0);
+
+            if (!this.motionPlusReady) return;
+
+            UpdateButtons();
+            UpdateGyroRotation();
+        }
+
+        /// <summary>
+        /// since the wii remote works on a different hrtz then the program, only read the data every interval frame
+        /// updates QyroRotation based on found wiiremote data, and limited to deadzone
+        /// </summary>
+        private void UpdateGyroRotation()
+        {
+            float dt = Time.time - this.lastUpdate;
+            if (dt < UpdateInterval) return;
+            this.lastUpdate = Time.time;
+
+            MotionPlusData mp = this.wiimote.MotionPlus;
+            if (mp != null && !this.IsCalibratingBias)
+            {
+                float pitchRate = ApplyDeadzone((mp.PitchSpeed - this.gyroBias.x) * this.pitchSign);
+                float yawRate   = ApplyDeadzone((mp.YawSpeed   - this.gyroBias.y) * this.yawSign);
+                float rollRate  = ApplyDeadzone((mp.RollSpeed  - this.gyroBias.z) * this.rollSign);
+
+                Vector3 angularDelta = new Vector3(
+                    pitchRate * this.gyroSensitivity * dt,
+                    yawRate   * this.gyroSensitivity * dt,
+                    rollRate  * this.gyroSensitivity * dt
+                );
+
+                this.QyroRotation = Quaternion.Normalize(this.QyroRotation * Quaternion.Euler(angularDelta));
+            }
+            
+            this.onGyroUpdated?.Invoke();
+        }
+
+        private void UpdateButtons()
+        {
+            bool homePressed = this.wiimote.Button.home;
+            if (homePressed && !this.isHomeButtonHeld) this.onHomeButtonPressed?.Invoke();
+            this.isHomeButtonHeld = homePressed;
+
+            bool plusPressed = this.wiimote.Button.plus;
+            if (plusPressed && !this.isPlusButtonHeld) this.onPlusButtonPressed?.Invoke();
+            this.isPlusButtonHeld = plusPressed;
+        }
+
+        private void OnApplicationQuit()
+        {
+            if (this.wiimote == null) return;
+            WiimoteManager.Cleanup(this.wiimote);
+            this.wiimote = null;
+        }
+
+        private float ApplyDeadzone(float value) => Mathf.Abs(value) < this.gyroDeadzone ? 0f : value;
+        
+        public void ResetWiiRemotePose()
+        {
+            this.QyroRotation = Quaternion.identity;
             this.onWiiRemotePoseReset?.Invoke();
+        }
+
+        public void StartCalibrationGyroBias()
+        {
+            if (this.IsCalibratingBias) return;
+            StartCoroutine(CalibrateGyroBias());
         }
 
         private IEnumerator CalibrateGyroBias()
@@ -107,63 +203,6 @@ namespace Input
 
             ResetWiiRemotePose();
             this.IsCalibratingBias = false;
-        }
-
-        private void Update()
-        {
-            if (this.wiimote == null)
-            {
-                CheckForWiimote();
-                return;
-            }
-
-            int ret;
-            do
-            {
-                ret = this.wiimote.ReadWiimoteData();
-            } while (ret > 0);
-
-            if (!this.motionPlusReady) return;
-
-            bool homePressed = this.wiimote.Button.home;
-            if (homePressed && !this.prevHomePressed) ResetWiiRemotePose();
-            this.prevHomePressed = homePressed;
-
-            bool plusPressed = this.wiimote.Button.plus;
-            if (plusPressed && !this.prevPlusPressed && !this.IsCalibratingBias) StartCoroutine(CalibrateGyroBias());
-            this.prevPlusPressed = plusPressed;
-
-            // since the wii remote works on a different hrtz then the program, only read the data every interval frame
-            float dt = Time.time - this.lastUpdate;
-            if (dt < UpdateInterval) return;
-            this.lastUpdate = Time.time;
-
-            MotionPlusData mp = this.wiimote.MotionPlus;
-            if (mp != null && !this.IsCalibratingBias)
-            {
-                float pitchRate = ApplyDeadzone((mp.PitchSpeed - this.gyroBias.x) * this.pitchSign);
-                float yawRate   = ApplyDeadzone((mp.YawSpeed   - this.gyroBias.y) * this.yawSign);
-                float rollRate  = ApplyDeadzone((mp.RollSpeed  - this.gyroBias.z) * this.rollSign);
-
-                Vector3 angularDelta = new Vector3(
-                    pitchRate * this.gyroSensitivity * dt,
-                    yawRate   * this.gyroSensitivity * dt,
-                    rollRate  * this.gyroSensitivity * dt
-                );
-
-                this.WiiMoteRotation = Quaternion.Normalize(this.WiiMoteRotation * Quaternion.Euler(angularDelta));
-            }
-
-            this.onWiiRemoteUpdate?.Invoke();
-        }
-
-        private float ApplyDeadzone(float value) => Mathf.Abs(value) < this.gyroDeadzone ? 0f : value;
-
-        private void OnApplicationQuit()
-        {
-            if (this.wiimote == null) return;
-            WiimoteManager.Cleanup(this.wiimote);
-            this.wiimote = null;
         }
     }
 }
