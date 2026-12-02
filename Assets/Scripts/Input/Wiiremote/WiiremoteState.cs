@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using UnityEngine;
 using UnityEngine.InputSystem.Layouts;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.InputSystem.Utilities;
@@ -24,5 +25,8 @@ namespace Input
         [InputControl(name = "buttonWest", layout = "Button", bit = 9, displayName = "One")]
         [InputControl(name = "buttonNorth", layout = "Button", bit = 10, displayName = "Two")]
         public uint buttons;
+
+        [InputControl(name = "gyroRotation", layout = "Quaternion", displayName = "GyroRotation")]
+        public Quaternion gyroRotation;
     }
 }

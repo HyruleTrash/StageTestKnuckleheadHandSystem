@@ -12,12 +12,6 @@ namespace Input
     /// </summary>
     public class WiiremoteInterpreter : MonoBehaviour
     {
-        [Header("Events")]
-        public UnityEvent onGyroUpdated;
-        public UnityEvent onWiiRemotePoseReset;
-
-        public Quaternion QyroRotation { get; private set; } = Quaternion.identity;
-
         [Header("Gyro Settings")]
         [SerializeField] private float gyroSensitivity = 1.0f;
         [SerializeField] private float gyroDeadzone = 1.5f;
@@ -34,6 +28,7 @@ namespace Input
         
         private bool IsCalibratingBias { get; set; }
         private Vector3 gyroBias = Vector3.zero;
+        private Quaternion qyroRotation = Quaternion.identity;
 
         // for packet reading
         private float lastUpdate;
@@ -118,29 +113,25 @@ namespace Input
             this.lastUpdate = Time.time;
 
             MotionPlusData mp = this.wiimote.MotionPlus;
-            if (mp != null && !this.IsCalibratingBias)
-            {
-                float pitchRate = ApplyDeadzone((mp.PitchSpeed - this.gyroBias.x) * this.pitchSign);
-                float yawRate   = ApplyDeadzone((mp.YawSpeed   - this.gyroBias.y) * this.yawSign);
-                float rollRate  = ApplyDeadzone((mp.RollSpeed  - this.gyroBias.z) * this.rollSign);
-
-                Vector3 angularDelta = new Vector3(
-                    pitchRate * this.gyroSensitivity * dt,
-                    yawRate   * this.gyroSensitivity * dt,
-                    rollRate  * this.gyroSensitivity * dt
-                );
-
-                this.QyroRotation = Quaternion.Normalize(this.QyroRotation * Quaternion.Euler(angularDelta));
-            }
+            if (mp == null || this.IsCalibratingBias) return;
             
-            this.onGyroUpdated?.Invoke();
+            float pitchRate = ApplyDeadzone((mp.PitchSpeed - this.gyroBias.x) * this.pitchSign);
+            float yawRate   = ApplyDeadzone((mp.YawSpeed   - this.gyroBias.y) * this.yawSign);
+            float rollRate  = ApplyDeadzone((mp.RollSpeed  - this.gyroBias.z) * this.rollSign);
+
+            Vector3 angularDelta = new(
+                pitchRate * this.gyroSensitivity * dt,
+                yawRate   * this.gyroSensitivity * dt,
+                rollRate  * this.gyroSensitivity * dt
+            );
+
+            this.qyroRotation = Quaternion.Normalize(this.qyroRotation * Quaternion.Euler(angularDelta));
+            this.device?.SetGyroRotationState(this.qyroRotation);
         }
 
         private void UpdateButtons()
         {
-            if (this.device == null || this.wiimote == null)
-                return;
-
+            if (this.device == null || this.wiimote == null) return;
             ButtonData b = this.wiimote.Button;
 
             this.device.SetButtonState(
@@ -169,8 +160,8 @@ namespace Input
         
         public void ResetWiiRemotePose()
         {
-            this.QyroRotation = Quaternion.identity;
-            this.onWiiRemotePoseReset?.Invoke();
+            this.qyroRotation = Quaternion.identity;
+            this.device?.SetGyroRotationState(this.qyroRotation);
         }
 
         public void StartCalibrationGyroBias()

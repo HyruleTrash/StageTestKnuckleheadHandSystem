@@ -7,12 +7,39 @@ namespace Input
     /// </summary>
     public class WiiremoteTiltGameObject : MonoBehaviour
     {
-        [SerializeField] private WiiremoteInterpreter interpreter;
+        private WiiremoteInputDevice device;
+
+        private void OnEnable()
+        {
+            WiiremoteInputDevice.CurrentChanged += HandleDeviceChanged;
+            BindDevice(WiiremoteInputDevice.Current);
+        }
+
+        private void OnDisable()
+        {
+            WiiremoteInputDevice.CurrentChanged -= HandleDeviceChanged;
+            BindDevice(null);
+        }
+
+        private void HandleDeviceChanged(WiiremoteInputDevice newDevice) => BindDevice(newDevice);
+
+        private void BindDevice(WiiremoteInputDevice newDevice)
+        {
+            if (this.device == newDevice) return;
+            if (this.device != null) this.device.GyroRotationChanged -= HandleGyroRotationChanged;
+            this.device = newDevice;
+
+            if (this.device == null) return;
+            this.device.GyroRotationChanged += HandleGyroRotationChanged;
+            ApplyRemoteRotation();
+        }
+
+        private void HandleGyroRotationChanged(Quaternion _) => ApplyRemoteRotation();
 
         public void ApplyRemoteRotation()
         {
-            if (!this.interpreter) return;
-            this.transform.localRotation = this.interpreter.QyroRotation;
+            if (this.device?.GyroRotation == null) return;
+            this.transform.localRotation = this.device.GyroRotation.ReadValue();
         }
     }
 }

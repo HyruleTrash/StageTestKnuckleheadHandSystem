@@ -130,7 +130,6 @@ GameObject:
   - component: {fileID: 176196291}
   - component: {fileID: 176196294}
   - component: {fileID: 176196293}
-  - component: {fileID: 176196292}
   m_Layer: 0
   m_Name: Arm
   m_TagString: Untagged
@@ -153,19 +152,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1132025866}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &176196292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176196290}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &176196293
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -364,7 +350,6 @@ GameObject:
   - component: {fileID: 233322505}
   - component: {fileID: 233322508}
   - component: {fileID: 233322507}
-  - component: {fileID: 233322506}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -387,19 +372,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1386146653}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &233322506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233322504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &233322507
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -548,7 +520,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1873428329}
   - {fileID: 196270564}
   - {fileID: 1459826682}
   m_Father: {fileID: 1958189792}
@@ -735,7 +706,6 @@ GameObject:
   - component: {fileID: 751429061}
   - component: {fileID: 751429065}
   - component: {fileID: 751429064}
-  - component: {fileID: 751429062}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -758,19 +728,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1132025866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &751429062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 751429060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &751429064
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -937,7 +894,6 @@ GameObject:
   - component: {fileID: 824424096}
   - component: {fileID: 824424100}
   - component: {fileID: 824424099}
-  - component: {fileID: 824424097}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -960,19 +916,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1132025866}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &824424097
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 824424095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &824424099
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1090,7 +1033,6 @@ GameObject:
   - component: {fileID: 995906866}
   - component: {fileID: 995906869}
   - component: {fileID: 995906868}
-  - component: {fileID: 995906867}
   m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
@@ -1113,19 +1055,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1386146653}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: -90}
---- !u!114 &995906867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 995906865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &995906868
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1194,7 +1123,6 @@ GameObject:
   - component: {fileID: 1082055670}
   - component: {fileID: 1082055674}
   - component: {fileID: 1082055673}
-  - component: {fileID: 1082055671}
   m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
@@ -1217,19 +1145,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1132025866}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: -90}
---- !u!114 &1082055671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1082055669}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &1082055673
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1395,7 +1310,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 1873428330}
 --- !u!1 &1386146652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1447,7 +1361,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 1873428330}
 --- !u!23 &1386146655
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1677,12 +1590,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1873428328}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 330585546}
+  m_Father: {fileID: 1958189792}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1873428330
 MonoBehaviour:
@@ -1696,24 +1609,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 193b4c3eee3948168a6fa42e4b5e9151, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiiMoteInterpreter
-  onGyroUpdated:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1132025870}
-        m_TargetAssemblyTypeName: Input.WiiremoteTiltGameObject, Assembly-CSharp
-        m_MethodName: ApplyRemoteRotation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onWiiRemotePoseReset:
-    m_PersistentCalls:
-      m_Calls: []
   gyroSensitivity: 1
   gyroDeadzone: 19
   biasSampleDuration: 0.5
@@ -1859,6 +1754,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1873428329}
   - {fileID: 330585546}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1873,7 +1769,6 @@ GameObject:
   - component: {fileID: 2103036996}
   - component: {fileID: 2103036999}
   - component: {fileID: 2103036998}
-  - component: {fileID: 2103036997}
   m_Layer: 0
   m_Name: Arm
   m_TagString: Untagged
@@ -1896,19 +1791,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1386146653}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &2103036997
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2103036995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &2103036998
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1977,7 +1859,6 @@ GameObject:
   - component: {fileID: 2107845607}
   - component: {fileID: 2107845610}
   - component: {fileID: 2107845609}
-  - component: {fileID: 2107845608}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -2000,19 +1881,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1386146653}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
---- !u!114 &2107845608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2107845606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
-  interpreter: {fileID: 0}
 --- !u!23 &2107845609
 MeshRenderer:
   m_ObjectHideFlags: 0

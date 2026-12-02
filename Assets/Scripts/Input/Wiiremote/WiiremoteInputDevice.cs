@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.Layouts;
@@ -13,7 +14,10 @@ namespace Input
     public class WiiremoteInputDevice : InputDevice
     {
         public static WiiremoteInputDevice Current { get; private set; }
-
+        public static event Action<WiiremoteInputDevice> CurrentChanged;
+        
+        public event Action<Quaternion> GyroRotationChanged;
+        
         public DpadControl Dpad { get; private set; }
         public ButtonControl ButtonSouth { get; private set; }
         public ButtonControl Trigger { get; private set; }
@@ -22,6 +26,10 @@ namespace Input
         public ButtonControl Start { get; private set; }
         public ButtonControl ButtonWest { get; private set; }
         public ButtonControl ButtonNorth { get; private set; }
+        public QuaternionControl GyroRotation { get; private set; }
+
+        private uint currentButtonMask;
+        private Quaternion currentGyroRotation = Quaternion.identity;
 
         static WiiremoteInputDevice() => InputSystem.RegisterLayout<WiiremoteInputDevice>();
 
@@ -39,20 +47,25 @@ namespace Input
             this.Start = GetChildControl<ButtonControl>("start");
             this.ButtonWest = GetChildControl<ButtonControl>("buttonWest");
             this.ButtonNorth = GetChildControl<ButtonControl>("buttonNorth");
+            this.GyroRotation = GetChildControl<QuaternionControl>("gyroRotation");
         }
 
         public override void MakeCurrent()
         {
             base.MakeCurrent();
             Current = this;
+            CurrentChanged?.Invoke(this);
         }
 
         protected override void OnRemoved()
         {
             base.OnRemoved();
-            if (Current == this) Current = null;
+            if (Current != this) return;
+
+            Current = null;
+            CurrentChanged?.Invoke(null);
         }
-        
+
         public void SetButtonState(
             bool up, bool down, bool left, bool right,
             bool a, bool b, bool minus, bool home, bool plus, bool one, bool two)
@@ -71,7 +84,27 @@ namespace Input
             if (one)   mask |= 1u << 9;
             if (two)   mask |= 1u << 10;
 
-            InputSystem.QueueStateEvent(this, new WiiremoteState { buttons = mask });
+            this.currentButtonMask = mask;
+            SubmitState();
+        }
+
+        public void SetGyroRotationState(Quaternion rotation, float angleThreshold = 0.001f)
+        {
+            if (Quaternion.Angle(this.currentGyroRotation, rotation) <= angleThreshold)
+                return;
+            
+            this.currentGyroRotation = rotation;
+            SubmitState();
+            this.GyroRotationChanged?.Invoke(rotation);
+        }
+
+        private void SubmitState()
+        {
+            InputSystem.QueueStateEvent(this, new WiiremoteState
+            {
+                buttons = this.currentButtonMask,
+                gyroRotation = this.currentGyroRotation
+            });
         }
     }
 }
