@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System;
 using System.Threading;
 using System.Runtime.InteropServices;
-using WiimoteApi.Internal;
 
 namespace WiimoteApi { 
 
@@ -98,7 +97,7 @@ public class WiimoteManager
                         _Wiimotes.Add(remote);
                         foundNew = true;
 
-                        Debug.Log($"[WiimoteTest] Opened handle for {enumerate.product_string}. Sending LED + report mode...");
+                        // Debug.Log($"[WiimoteTest] Opened handle for {enumerate.product_string}. Sending LED + report mode...");
                         remote.SendPlayerLED(true, false, false, false);
                         remote.SendDataReportMode(InputDataType.REPORT_BUTTONS_ACCEL);
                         remote.SendStatusInfoRequest();

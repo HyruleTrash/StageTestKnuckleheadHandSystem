@@ -1660,6 +1660,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1873428329}
   - component: {fileID: 1873428330}
+  - component: {fileID: 1873428332}
+  - component: {fileID: 1873428331}
   m_Layer: 0
   m_Name: WiiMoteHandler
   m_TagString: Untagged
@@ -1712,28 +1714,27 @@ MonoBehaviour:
   onWiiRemotePoseReset:
     m_PersistentCalls:
       m_Calls: []
-  onDPadUpPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onDPadDownPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onDPadLeftPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onDPadRightPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onAButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onBTriggerPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onMinusButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onHomeButtonPressed:
+  gyroSensitivity: 1
+  gyroDeadzone: 19
+  biasSampleDuration: 0.5
+  pitchSign: 1
+  yawSign: -1
+  rollSign: 1
+--- !u!114 &1873428331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873428328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.InputActionToUnityEvent
+  actionReference: {fileID: 5275157491036715200, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  triggerOnPerformed: 1
+  onActionTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1873428330}
@@ -1748,7 +1749,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  onPlusButtonPressed:
+--- !u!114 &1873428332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873428328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.InputActionToUnityEvent
+  actionReference: {fileID: -2819681642354528063, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  triggerOnPerformed: 1
+  onActionTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1873428330}
@@ -1763,18 +1778,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  onOneButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  onTwoButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
-  gyroSensitivity: 1
-  gyroDeadzone: 19
-  biasSampleDuration: 0.5
-  pitchSign: 1
-  yawSign: -1
-  rollSign: 1
 --- !u!1 &1958189789
 GameObject:
   m_ObjectHideFlags: 0

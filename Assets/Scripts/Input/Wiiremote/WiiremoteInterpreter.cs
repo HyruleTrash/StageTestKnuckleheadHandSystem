@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using WiimoteApi;
 
 namespace Input
@@ -14,21 +15,6 @@ namespace Input
         [Header("Events")]
         public UnityEvent onGyroUpdated;
         public UnityEvent onWiiRemotePoseReset;
-        
-        [SubHeader("D-Pad")]
-        public UnityEvent onDPadUpPressed;
-        public UnityEvent onDPadDownPressed;
-        public UnityEvent onDPadLeftPressed;
-        public UnityEvent onDPadRightPressed;
-
-        [SubHeader("Face & System Buttons")]
-        public UnityEvent onAButtonPressed;
-        public UnityEvent onBTriggerPressed;
-        public UnityEvent onMinusButtonPressed;
-        public UnityEvent onHomeButtonPressed;
-        public UnityEvent onPlusButtonPressed;
-        public UnityEvent onOneButtonPressed;
-        public UnityEvent onTwoButtonPressed;
 
         public Quaternion QyroRotation { get; private set; } = Quaternion.identity;
 
@@ -44,13 +30,10 @@ namespace Input
         
         private Wiimote wiimote;
         private bool motionPlusReady;
-
+        private WiiremoteInputDevice device;
+        
         private bool IsCalibratingBias { get; set; }
         private Vector3 gyroBias = Vector3.zero;
-        
-        // buttons
-        private bool isHomeButtonHeld;
-        private bool isPlusButtonHeld;
 
         // for packet reading
         private float lastUpdate;
@@ -59,7 +42,16 @@ namespace Input
         // for connection checking
         private float lastScan = -10f;
         private const float ScanInterval = 0.5f;
+        
+        private void OnEnable() => this.device = WiiremoteInputDevice.Current ?? InputSystem.AddDevice<WiiremoteInputDevice>();
 
+        private void OnDisable()
+        {
+            if (this.device is not { added: true }) return;
+            InputSystem.RemoveDevice(this.device);
+            this.device = null;
+        }
+        
         private void Start() => CheckForWiimote();
 
         private void CheckForWiimote()
@@ -146,13 +138,24 @@ namespace Input
 
         private void UpdateButtons()
         {
-            bool homePressed = this.wiimote.Button.home;
-            if (homePressed && !this.isHomeButtonHeld) this.onHomeButtonPressed?.Invoke();
-            this.isHomeButtonHeld = homePressed;
+            if (this.device == null || this.wiimote == null)
+                return;
 
-            bool plusPressed = this.wiimote.Button.plus;
-            if (plusPressed && !this.isPlusButtonHeld) this.onPlusButtonPressed?.Invoke();
-            this.isPlusButtonHeld = plusPressed;
+            ButtonData b = this.wiimote.Button;
+
+            this.device.SetButtonState(
+                up: b.d_up,
+                down: b.d_down,
+                left: b.d_left,
+                right: b.d_right,
+                a: b.a,
+                b: b.b,
+                minus: b.minus,
+                home: b.home,
+                plus: b.plus,
+                one: b.one,
+                two: b.two
+            );
         }
 
         private void OnApplicationQuit()
