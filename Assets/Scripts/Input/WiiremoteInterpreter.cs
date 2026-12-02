@@ -5,39 +5,44 @@ using WiimoteApi;
 
 namespace Input
 {
-    public class WiiMoteInterpreter : MonoBehaviour
+    /// <summary>
+    /// hooks into a fork of https://github.com/Flafla2/Unity-Wiimote/tree/master
+    /// to read motion controls of a thirdparty nintendo-wii remote
+    /// </summary>
+    public class WiiremoteInterpreter : MonoBehaviour
     {
         public UnityEvent onWiiRemoteUpdate;
-        public UnityEvent onPoseReset;
+        public UnityEvent onWiiRemotePoseReset;
 
-        public Quaternion rotation = Quaternion.identity;
-        public bool isCalibratingBias { get; private set; }
+        public Quaternion WiiMoteRotation { get; private set; } = Quaternion.identity;
+        private bool IsCalibratingBias { get; set; }
 
         [Header("Gyro Settings")]
         [SerializeField] private float gyroSensitivity = 1.0f;
         [SerializeField] private float gyroDeadzone = 1.5f;
         [SerializeField] private float biasSampleDuration = 0.5f;
 
-        [Header("Axis Signs (Flip if an axis moves backwards)")]
+        [Header("Axis Signs")]
         [SerializeField] private float pitchSign = -1f;
         [SerializeField] private float yawSign = -1f;
         [SerializeField] private float rollSign = 1f;
 
         private Wiimote wiimote;
-        private bool motionPlusReady = false;
+        private bool motionPlusReady;
 
-        private Vector3 gyroBias = Vector3.zero; // (pitch, yaw, roll) deg/sec at rest
-        private bool prevHomePressed = false;
-        private bool prevPlusPressed = false;
+        private Vector3 gyroBias = Vector3.zero;
+        private bool prevHomePressed;
+        private bool prevPlusPressed;
 
         private float lastUpdate;
         private const float UpdateInterval = 0.015f;
+        
         private float lastScan = -10f;
         private const float ScanInterval = 0.5f;
 
-        private void Start() => CheckForWiimotes();
+        private void Start() => CheckForWiimote();
 
-        private void CheckForWiimotes()
+        private void CheckForWiimote()
         {
             if (this.wiimote != null) return;
             if (Time.time - this.lastScan < ScanInterval) return;
@@ -66,27 +71,21 @@ namespace Input
             this.wiimote.SendDataReportMode(InputDataType.REPORT_BUTTONS_ACCEL_EXT16);
 
             this.motionPlusReady = true;
-            ResetPose();
+            ResetWiiRemotePose();
         }
 
-        /// <summary>
-        /// Snaps tracked rotation back to neutral (identity) relative to the target's parent/reference frame.
-        /// </summary>
-        public void ResetPose()
+        private void ResetWiiRemotePose()
         {
-            this.rotation = Quaternion.identity;
-            this.onPoseReset?.Invoke();
+            this.WiiMoteRotation = Quaternion.identity;
+            this.onWiiRemotePoseReset?.Invoke();
         }
 
-        /// <summary>
-        /// Hold the Wiimote still while this runs to measure and subtract resting gyro drift.
-        /// </summary>
-        public IEnumerator CalibrateGyroBias()
+        private IEnumerator CalibrateGyroBias()
         {
-            if (this.isCalibratingBias || this.wiimote == null || this.wiimote.MotionPlus == null)
+            if (this.IsCalibratingBias || this.wiimote?.MotionPlus == null)
                 yield break;
 
-            this.isCalibratingBias = true;
+            this.IsCalibratingBias = true;
             Vector3 sum = Vector3.zero;
             int samples = 0;
             float elapsed = 0f;
@@ -104,20 +103,17 @@ namespace Input
                 yield return null;
             }
 
-            if (samples > 0)
-            {
-                this.gyroBias = sum / samples;
-            }
+            if (samples > 0) this.gyroBias = sum / samples;
 
-            ResetPose();
-            this.isCalibratingBias = false;
+            ResetWiiRemotePose();
+            this.IsCalibratingBias = false;
         }
 
         private void Update()
         {
             if (this.wiimote == null)
             {
-                CheckForWiimotes();
+                CheckForWiimote();
                 return;
             }
 
@@ -129,28 +125,21 @@ namespace Input
 
             if (!this.motionPlusReady) return;
 
-            // Edge-triggered reset on HOME
             bool homePressed = this.wiimote.Button.home;
-            if (homePressed && !this.prevHomePressed)
-            {
-                ResetPose();
-            }
+            if (homePressed && !this.prevHomePressed) ResetWiiRemotePose();
             this.prevHomePressed = homePressed;
 
-            // Edge-triggered bias calibration on PLUS
             bool plusPressed = this.wiimote.Button.plus;
-            if (plusPressed && !this.prevPlusPressed && !this.isCalibratingBias)
-            {
-                StartCoroutine(CalibrateGyroBias());
-            }
+            if (plusPressed && !this.prevPlusPressed && !this.IsCalibratingBias) StartCoroutine(CalibrateGyroBias());
             this.prevPlusPressed = plusPressed;
 
+            // since the wii remote works on a different hrtz then the program, only read the data every interval frame
             float dt = Time.time - this.lastUpdate;
             if (dt < UpdateInterval) return;
             this.lastUpdate = Time.time;
 
             MotionPlusData mp = this.wiimote.MotionPlus;
-            if (mp != null && !this.isCalibratingBias)
+            if (mp != null && !this.IsCalibratingBias)
             {
                 float pitchRate = ApplyDeadzone((mp.PitchSpeed - this.gyroBias.x) * this.pitchSign);
                 float yawRate   = ApplyDeadzone((mp.YawSpeed   - this.gyroBias.y) * this.yawSign);
@@ -162,17 +151,13 @@ namespace Input
                     rollRate  * this.gyroSensitivity * dt
                 );
 
-                // Local-space rotation integration
-                this.rotation = Quaternion.Normalize(this.rotation * Quaternion.Euler(angularDelta));
+                this.WiiMoteRotation = Quaternion.Normalize(this.WiiMoteRotation * Quaternion.Euler(angularDelta));
             }
 
             this.onWiiRemoteUpdate?.Invoke();
         }
 
-        private float ApplyDeadzone(float value)
-        {
-            return Mathf.Abs(value) < this.gyroDeadzone ? 0f : value;
-        }
+        private float ApplyDeadzone(float value) => Mathf.Abs(value) < this.gyroDeadzone ? 0f : value;
 
         private void OnApplicationQuit()
         {
