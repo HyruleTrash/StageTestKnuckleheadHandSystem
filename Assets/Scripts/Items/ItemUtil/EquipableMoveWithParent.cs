@@ -2,23 +2,20 @@ using UnityEngine;
 
 namespace Items.ItemUtil
 {
-    public abstract class EquipableMoveWithParent : IEquipable
+    public class EquipableMoveWithParent : BaseEquipable
     {
-        public Vector3 offset;
-        public virtual void WhileEquipped()
+        [SerializeField]
+        protected Vector3 offset;
+        
+        // sets position to parent.position + offset
+        protected override void WhileEquipped()
         {
-            // sets position to parent.position + offset
-            throw new System.NotImplementedException();
-        }
-    
-        public virtual void OnEquip(EquipmentInventory parent)
-        {
-            throw new System.NotImplementedException();
-        }
-    
-        public virtual void OnUnEquip()
-        {
-            throw new System.NotImplementedException();
+            Vector3 forward = this.Parent.DirectionNormal;
+            Quaternion frameRotation = Quaternion.LookRotation(forward, Vector3.up);
+
+            Vector3 rotatedOffset = frameRotation * this.offset;
+            
+            this.transform.position = rotatedOffset + this.Parent.transform.position;
         }
     }
 }

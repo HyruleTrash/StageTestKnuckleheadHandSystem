@@ -13,8 +13,8 @@ namespace Input
         [SerializeField] private InputActionReference actionReference;
         [SerializeField] private bool triggerOnPerformed = true;
 
-        [Header("Output")]
-        [SerializeField] private UnityEvent onActionTriggered;
+        [Header("Output"), Space]
+        [SerializeField] protected UnityEvent onActionTriggered;
 
         private void OnEnable()
         {

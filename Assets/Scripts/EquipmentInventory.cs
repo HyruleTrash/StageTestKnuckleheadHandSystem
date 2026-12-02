@@ -1,18 +1,59 @@
 using System;
 using Items.ItemUtil;
+using UnityEngine;
+using UnityEngine.Events;
 
-public class EquipmentInventory
+/// <summary>
+/// An inventory consisting of a single slot.
+/// Where Equipables can be stored
+/// </summary>
+public class EquipmentInventory : MonoBehaviour
 {
-    public string InventoryUnieqeIdentifier;
-    public IEquipable currentEquip;
-    public Action OnEquip;
-    public Action OnUnEquip;
-    public virtual void Equip(IEquipable newEquip)
+    public Vector3 DirectionNormal => this.transform.rotation * this.directionNormal.normalized;
+    [SerializeField] private Vector3 directionNormal;
+    
+    public string InventoryUnieqeIdentifier => this.inventoryUnieqeIdentifier;
+    [SerializeField] private string inventoryUnieqeIdentifier;
+
+    [SerializeField]
+    private Component currentEquip;
+    private BaseEquipable currentEquipAsIBaseEquipable;
+    public BaseEquipable CurrentEquip => this.currentEquipAsIBaseEquipable;
+    public bool CanEquip => this.currentEquip == null;
+
+    [Space]
+    public UnityEvent onEquip = new();
+    public UnityEvent onUnEquip = new();
+
+    /// <summary>
+    /// Makes the inventory equip the desired item
+    /// </summary>
+    /// <param name="newEquip">Component as Equipable</param>
+    public void Equip(Component newEquip)
     {
-        throw new System.NotImplementedException();
+        if (this.currentEquip == newEquip) return;
+        if (newEquip is not BaseEquipable newEquipAsIEquipable) return;
+        this.currentEquip = newEquip;
+        this.currentEquipAsIBaseEquipable = newEquipAsIEquipable;
+        newEquipAsIEquipable.OnEquip(this);
+        this.onEquip.Invoke();
     }
-    public virtual void UnEquip()
+    
+    /// <summary>
+    /// Makes the inventory unequip the current item
+    /// </summary>
+    public void UnEquip()
     {
-        throw new System.NotImplementedException();
+        if (!this.currentEquip)  return;
+        this.currentEquipAsIBaseEquipable.OnUnEquip();
+        this.currentEquip = null;
+        this.currentEquipAsIBaseEquipable = null;
+        this.onUnEquip.Invoke();
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(this.transform.position, this.transform.position + this.DirectionNormal);
     }
 }

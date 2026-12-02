@@ -2,19 +2,9 @@ using Items.ItemUtil;
 
 namespace Items
 {
-    public class DoorHandle : IEquipable
+    public class DoorHandle : BaseEquipable
     {
-        public void WhileEquipped()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void OnEquip(EquipmentInventory parent)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void OnUnEquip()
+        protected override void WhileEquipped()
         {
             throw new System.NotImplementedException();
         }
