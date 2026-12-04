@@ -9,7 +9,7 @@ namespace Actions
     /// <summary>
     /// Action called when the player tries to pick up an equipable
     /// </summary>
-    public class PlayerPickUp : PlayerInputHandler
+    public class PlayerPickUp : BasePlayerAction
     {
         [SerializeField] private PickupField pickupField = new(Quaternion.identity);
 
@@ -37,18 +37,17 @@ namespace Actions
             this.pickupField.orientation = sqrMag < 1e-6f ? Quaternion.identity : q.normalized;
         }
 
-        protected override void Start()
+        protected void Start()
         {
-            base.Start();
-            this.onActionTriggered.AddListener(OnTryPickup);
+            this.playerInputHandler.AddToOnActionTriggered(OnTryPickup);
             this.equipmentInventory?.onUnEquip.AddListener(OnUnEquip);
         }
 
         private void OnUnEquip() => this.enabled = true;
 
-        private void OnTryPickup()
+        private bool OnTryPickup()
         {
-            if (!this.equipmentInventory.CanEquip || !this.enabled) return;
+            if (!this.equipmentInventory.CanEquip || !this.enabled) return false;
             
             Vector3 worldCenter = this.transform.TransformPoint(this.pickupField.center);
             Vector3 scaledHalfExtents = Vector3.Scale(this.pickupField.halfExtents, this.transform.lossyScale);
@@ -61,7 +60,7 @@ namespace Actions
                 this.pickupField.layerMask
             );
             
-            if (hits.Length == 0) return;
+            if (hits.Length == 0) return false;
             
             float closestDist = float.MaxValue;
             BaseEquipable closestEquipable = null;
@@ -74,9 +73,10 @@ namespace Actions
                 closestEquipable = equipable;
             }
             
-            if (!closestEquipable) return;
+            if (!closestEquipable) return false;
             this.equipmentInventory.Equip(closestEquipable);
             this.enabled = false;
+            return true;
         }
         
         private void OnDrawGizmosSelected()

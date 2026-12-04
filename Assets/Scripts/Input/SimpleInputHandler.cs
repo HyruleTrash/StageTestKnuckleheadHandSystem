@@ -7,7 +7,7 @@ namespace Input
     /// <summary>
     /// A simple util script that lets you easily connect an input action to another component
     /// </summary>
-    public class InputActionToUnityEvent : MonoBehaviour
+    public class SimpleInputHandler : MonoBehaviour
     {
         [Header("Input")]
         [SerializeField] private InputActionReference actionReference;

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2320632651731633129}
   - component: {fileID: 4803358875294736825}
   - component: {fileID: 7643284914232534139}
+  - component: {fileID: 5005185196934722519}
   m_Layer: 0
   m_Name: HandInventory
   m_TagString: Untagged
@@ -85,7 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actions.PlayerPickup
   equipmentInventory: {fileID: 2320632651731633129}
-  actionReference: {fileID: -7855530341444064037, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  playerInputHandler: {fileID: 5005185196934722519}
   pickupField:
     center: {x: 0, y: 0, z: 0.34}
     halfExtents: {x: 0.5, y: 0.5, z: 0.5}
@@ -106,4 +107,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actions.PlayerLetGo
   equipmentInventory: {fileID: 2320632651731633129}
+  playerInputHandler: {fileID: 5005185196934722519}
+--- !u!114 &5005185196934722519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4553863703461900451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
   actionReference: {fileID: -7855530341444064037, guid: 052faaac586de48259a63d0c4782560b, type: 3}

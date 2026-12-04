@@ -9,23 +9,23 @@ namespace Actions
     /// <summary>
     /// Action called when the player tries to let go of an equipable
     /// </summary>
-    public class PlayerLetGo : PlayerInputHandler
+    public class PlayerLetGo : BasePlayerAction
     {
-        protected override void Start()
+        protected void Start()
         {
-            base.Start();
-            this.onActionTriggered.AddListener(OnTryLetGo);
+            this.playerInputHandler.AddToOnActionTriggered(OnTryLetGo);
             this.equipmentInventory?.onEquip.AddListener(OnEquip);
             this.enabled = false;
         }
 
         private void OnEquip() => this.enabled = true;
 
-        private void OnTryLetGo()
+        private bool OnTryLetGo()
         {
-            if (this.equipmentInventory.CanEquip || !this.enabled) return;
+            if (this.equipmentInventory.CanEquip || !this.enabled) return false;
             this.equipmentInventory.UnEquip();
             this.enabled = false;
+            return true;
         }
     }
 }
