@@ -22,6 +22,11 @@ Ik heb ook een hand model gemaakt en gerigged, deze zit nu in het unity project
 
 ![](ReadMeImages/image-003.png)
 
+Hierna heb ik een wii controller geconnect met een api en interprator van een oud project.
+En basis pak op en laat los geimplementeerd voor items/ equipment
+
+![](ReadMeImages/image-004.png)
+
 # Opdracht
 
 Implementeer een equipment system in Unity (met C#) om items te beheren die een speler in zijn handen (en op zijn hoofd) kan dragen en gebruiken.
