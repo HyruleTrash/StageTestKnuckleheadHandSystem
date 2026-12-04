@@ -32,6 +32,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "SwitchHand",
+                    "type": "Button",
+                    "id": "30fe79e6-929d-4cdb-aa65-4f9030d06ff2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -65,6 +74,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
                     "action": "PickUp/LetGo",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cf4933ca-93a0-4368-bf9e-7c02c15354ee",
+                    "path": "<WiiremoteInputDevice>/select",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "SwitchHand",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
