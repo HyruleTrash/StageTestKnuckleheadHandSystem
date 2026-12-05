@@ -31,6 +31,10 @@ En een systeem dat me tussen de twee handen laat verwisselen. Dit systeem schake
 
 ![](ReadMeImages/image-006.png)
 
+Hierna heb ik een pistool model toegevoegd, dat een standaard rotatie heeft (andere objecten hebben dat niet)
+
+![](ReadMeImages/image-005.png)
+
 # Opdracht
 
 Implementeer een equipment system in Unity (met C#) om items te beheren die een speler in zijn handen (en op zijn hoofd) kan dragen en gebruiken.

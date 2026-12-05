@@ -66,7 +66,12 @@ namespace Actions
             BaseEquipable closestEquipable = null;
             foreach (Collider hit in hits)
             {
-                if (!hit.TryGetComponent(out BaseEquipable equipable)) continue;
+                BaseEquipable equipable;
+                if (!hit.TryGetComponent(out equipable))
+                {
+                    equipable = hit.GetComponentInParent<BaseEquipable>();
+                    if (!equipable) continue;
+                }
                 float newDist = Vector3.Distance(equipable.transform.position, this.transform.position);
                 if (newDist >= closestDist) continue;
                 closestDist = newDist;

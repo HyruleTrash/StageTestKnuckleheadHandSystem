@@ -9,7 +9,12 @@ namespace Items.ItemUtil
     public class EquipableMoveWithParent : BaseEquipable
     {
         [SerializeField]
-        protected Vector3 offset;
+        private bool hasFixedRotation;
+        [SerializeField]
+        private Quaternion rotationOffset = Quaternion.identity;
+        [SerializeField]
+        protected Vector3 translationOffset;
+        
         private Quaternion previousRotation;
         private Quaternion previousParentRotation;
 
@@ -23,7 +28,7 @@ namespace Items.ItemUtil
 
         private void ResetRotation()
         {
-            this.transform.rotation = this.previousRotation * this.previousParentRotation;
+            this.transform.rotation = GetInHandRotation();
             this.previousRotation = Quaternion.identity;
             this.previousParentRotation = Quaternion.identity;
         }
@@ -37,11 +42,17 @@ namespace Items.ItemUtil
             Vector3 forward = this.Parent.DirectionNormal;
             Quaternion frameRotation = Quaternion.LookRotation(forward, Vector3.up);
 
-            Vector3 rotatedOffset = frameRotation * this.offset;
+            Vector3 rotatedOffset = frameRotation * this.translationOffset;
             
             this.transform.position = rotatedOffset + this.Parent.transform.position;
-            this.transform.rotation = this.previousRotation * this.Parent.transform.rotation;
             this.previousParentRotation = this.Parent.transform.rotation;
+            this.transform.rotation = GetInHandRotation();
+        }
+        
+        private Quaternion GetInHandRotation()
+        {
+            if (this.hasFixedRotation) return this.previousParentRotation * this.rotationOffset;
+            return this.previousRotation * this.previousParentRotation * this.rotationOffset;
         }
     }
 }
