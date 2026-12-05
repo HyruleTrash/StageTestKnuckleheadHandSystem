@@ -781,14 +781,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4733261562846682078, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
-      propertyPath: leftHand.active
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4733261562846682078, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
-      propertyPath: rightHand.active
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

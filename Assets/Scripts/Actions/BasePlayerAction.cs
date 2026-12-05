@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace Actions
 {
-    [RequireComponent(typeof(EquipmentInventory), typeof(PlayerInputHandler))]
+    [RequireComponent(typeof(EquipmentInventory), typeof(PlayerBaseInputHandler))]
     public class BasePlayerAction : MonoBehaviour
     {
         [SerializeField]
         protected EquipmentInventory equipmentInventory;
         [SerializeField]
-        protected PlayerInputHandler playerInputHandler;
+        protected PlayerBaseInputHandler playerBaseInputHandler;
     }
 }

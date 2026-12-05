@@ -13,7 +13,7 @@ namespace Actions
     {
         protected void Start()
         {
-            this.playerInputHandler.AddToOnActionTriggered(OnTryLetGo);
+            this.playerBaseInputHandler.AddToOnActionTriggered(OnTryLetGo);
             this.equipmentInventory?.onEquip.AddListener(OnEquip);
             this.enabled = false;
         }

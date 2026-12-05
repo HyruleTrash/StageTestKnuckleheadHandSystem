@@ -13,24 +13,22 @@ namespace Input
     /// TODO: possible expansion here where each subscriber has a different priority?
     /// </summary>
     [RequireComponent(typeof(EquipmentInventory))]
-    public class PlayerInputHandler : MonoBehaviour
+    public class PlayerBaseInputHandler : BaseInputHandler
     {
-        [SerializeField] private InputActionReference actionReference;
-        private List<Func<bool>> onActionTriggered = new();
+        private readonly List<Func<bool>> onActionTriggered = new();
         
-        protected virtual void Start()
+        protected override void Start()
         {
+            base.Start();
             if (!this.actionReference || this.actionReference.action == null) return;
-            this.actionReference.action.Enable();
             this.actionReference.action.performed += HandleAction;
         }
         
-        protected virtual void OnDestroy()
+        protected override void OnDestroy()
         {
             if (!this.actionReference || this.actionReference.action == null) return;
-            
             this.actionReference.action.performed -= HandleAction;
-            this.actionReference.action.Disable();
+            base.OnDestroy();
         }
         
         private void HandleAction(InputAction.CallbackContext context)

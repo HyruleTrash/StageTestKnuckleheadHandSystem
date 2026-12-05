@@ -7,27 +7,26 @@ namespace Input
     /// <summary>
     /// A simple util script that lets you easily connect an input action to another component
     /// </summary>
-    public class SimpleInputHandler : MonoBehaviour
+    public class SimpleBaseInputHandler : BaseInputHandler
     {
-        [Header("Input")]
-        [SerializeField] private InputActionReference actionReference;
         [SerializeField] private bool triggerOnPerformed = true;
 
         [Header("Output"), Space]
         [SerializeField] protected UnityEvent onActionTriggered;
 
-        private void OnEnable()
+        protected override void Start()
         {
-            if (!this.actionReference || this.actionReference.action == null) return;
-            this.actionReference.action.Enable();
+            base.Start();
 
+            if (!this.actionReference || this.actionReference.action == null) return;
+            
             if (this.triggerOnPerformed)
                 this.actionReference.action.performed += HandleAction;
             else
                 this.actionReference.action.started += HandleAction;
         }
 
-        private void OnDisable()
+        protected override void OnDestroy()
         {
             if (!this.actionReference || this.actionReference.action == null) return;
 
@@ -35,8 +34,8 @@ namespace Input
                 this.actionReference.action.performed -= HandleAction;
             else
                 this.actionReference.action.started -= HandleAction;
-
-            this.actionReference.action.Disable();
+            
+            base.OnDestroy();
         }
 
         private void HandleAction(InputAction.CallbackContext context) => this.onActionTriggered?.Invoke();

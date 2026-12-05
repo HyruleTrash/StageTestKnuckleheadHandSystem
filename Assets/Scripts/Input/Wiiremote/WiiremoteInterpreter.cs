@@ -79,6 +79,7 @@ namespace Input
 
             this.motionPlusReady = true;
             ResetWiiRemotePose();
+            StartCalibrationGyroBias();
         }
 
         private void Update()

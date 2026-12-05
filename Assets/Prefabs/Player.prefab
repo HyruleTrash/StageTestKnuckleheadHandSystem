@@ -35,7 +35,6 @@ Transform:
   - {fileID: 5439703850132178036}
   - {fileID: 9047371864596720598}
   - {fileID: 7899659164644251071}
-  - {fileID: 8321683206266870402}
   m_Father: {fileID: 1880251521844999096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &6261359778770817264
@@ -153,6 +152,9 @@ GameObject:
   - component: {fileID: 668516169858959029}
   - component: {fileID: 4141486011256956778}
   - component: {fileID: 2202595828203644341}
+  - component: {fileID: 9200114804745779683}
+  - component: {fileID: 8166330047739881240}
+  - component: {fileID: 6586296135664759774}
   m_Layer: 0
   m_Name: Shoulder
   m_TagString: Untagged
@@ -250,6 +252,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
+--- !u!114 &9200114804745779683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073612927859306998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 204a1ea8c2fa8c74f8519a1ee399764a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArmLengthController
+  hand: {fileID: 3008671449178776908}
+  arm: {fileID: 3876667186045934456}
+  armLength: 4.67
+  stepSize: 0.1
+  lerpSpeed: 1
+--- !u!114 &8166330047739881240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073612927859306998}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
+  actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  onActionTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9200114804745779683}
+        m_TargetAssemblyTypeName: ArmLengthController, Assembly-CSharp
+        m_MethodName: DecreaseArmLength
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &6586296135664759774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073612927859306998}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
+  actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  onActionTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9200114804745779683}
+        m_TargetAssemblyTypeName: ArmLengthController, Assembly-CSharp
+        m_MethodName: IncreaseArmLength
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1392234494006546590
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,12 +621,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3430126154969158577}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8598233290948243619}
+  m_Father: {fileID: 1880251521844999096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4733261562846682078
 MonoBehaviour:
@@ -565,18 +640,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede55fbcbbf456042b0f5e5b460296d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  wiiremoteInterpreter: {fileID: 4892890158475526685}
   leftHand:
     active: 0
     shoulder: {fileID: 2202595828203644341}
     inventory: {fileID: 2465945201867189216}
     playerHandInputs:
     - {fileID: 5150352615152425950}
+    - {fileID: 8166330047739881240}
+    - {fileID: 6586296135664759774}
   rightHand:
     active: 1
     shoulder: {fileID: 1185857415949136156}
     inventory: {fileID: 5747052675772786898}
     playerHandInputs:
     - {fileID: 3062684723077732588}
+    - {fileID: 7229812298419577133}
+    - {fileID: 5578854897184231875}
 --- !u!114 &9000840713679610101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -670,7 +750,6 @@ GameObject:
   - component: {fileID: 2356740117592653541}
   - component: {fileID: 5844388162095580369}
   - component: {fileID: 942192349286310690}
-  - component: {fileID: 3160476776042422084}
   m_Layer: 0
   m_Name: Arm
   m_TagString: Untagged
@@ -750,27 +829,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3160476776042422084
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3876667186045934456}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1.0000001, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4198443294694394678
 GameObject:
   m_ObjectHideFlags: 0
@@ -913,6 +971,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4325203158829564930}
+  - {fileID: 8321683206266870402}
   - {fileID: 8598233290948243619}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1068,6 +1127,9 @@ GameObject:
   - component: {fileID: 3884054684594963288}
   - component: {fileID: 4303547305231397315}
   - component: {fileID: 1185857415949136156}
+  - component: {fileID: 6619394407623522016}
+  - component: {fileID: 7229812298419577133}
+  - component: {fileID: 5578854897184231875}
   m_Layer: 0
   m_Name: Shoulder
   m_TagString: Untagged
@@ -1165,6 +1227,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
+--- !u!114 &6619394407623522016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6133795784950553519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 204a1ea8c2fa8c74f8519a1ee399764a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  hand: {fileID: 5282218629472746759}
+  arm: {fileID: 8885281373066222906}
+  armLength: 4.67
+  stepSize: 0.1
+  lerpSpeed: 1
+--- !u!114 &7229812298419577133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6133795784950553519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
+  actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  onActionTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6619394407623522016}
+        m_TargetAssemblyTypeName: ArmLengthController, Assembly-CSharp
+        m_MethodName: DecreaseArmLength
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5578854897184231875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6133795784950553519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
+  actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  onActionTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6619394407623522016}
+        m_TargetAssemblyTypeName: ArmLengthController, Assembly-CSharp
+        m_MethodName: IncreaseArmLength
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6334939566918715335
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,7 +1491,6 @@ GameObject:
   - component: {fileID: 737360274131916597}
   - component: {fileID: 3909063417624411015}
   - component: {fileID: 5520463173832974619}
-  - component: {fileID: 5747910210700738974}
   m_Layer: 0
   m_Name: Arm
   m_TagString: Untagged
@@ -1436,27 +1570,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5747910210700738974
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8885281373066222906}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1.0000001, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &147570959237015561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1541,6 +1654,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: HandInventory
       objectReference: {fileID: 0}
+    - target: {fileID: 4803358875294736825, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: playerBaseInputHandler
+      value: 
+      objectReference: {fileID: 5150352615152425950}
+    - target: {fileID: 7643284914232534139, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: playerBaseInputHandler
+      value: 
+      objectReference: {fileID: 5150352615152425950}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1671,6 +1792,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e6358f9f25ae3594abc2154c82d12cd4, type: 3}
   m_PrefabInstance: {fileID: 2666583359351953437}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3008671449178776908 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e6358f9f25ae3594abc2154c82d12cd4, type: 3}
+  m_PrefabInstance: {fileID: 2666583359351953437}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9106143765484506116 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2639638324218457063, guid: e6358f9f25ae3594abc2154c82d12cd4, type: 3}
@@ -1779,6 +1905,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e6358f9f25ae3594abc2154c82d12cd4, type: 3}
   m_PrefabInstance: {fileID: 5012326110715789398}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5282218629472746759 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e6358f9f25ae3594abc2154c82d12cd4, type: 3}
+  m_PrefabInstance: {fileID: 5012326110715789398}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8067401502219971387
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1871,6 +2002,14 @@ PrefabInstance:
       propertyPath: pickupField.center.z
       value: -0.34
       objectReference: {fileID: 0}
+    - target: {fileID: 4803358875294736825, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: playerBaseInputHandler
+      value: 
+      objectReference: {fileID: 3062684723077732588}
+    - target: {fileID: 7643284914232534139, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: playerBaseInputHandler
+      value: 
+      objectReference: {fileID: 3062684723077732588}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

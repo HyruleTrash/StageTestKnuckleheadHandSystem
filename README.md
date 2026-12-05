@@ -27,6 +27,10 @@ En basis pak op en laat los geimplementeerd voor items/ equipment
 
 ![](ReadMeImages/image-004.png)
 
+En een systeem dat me tussen de twee handen laat verwisselen. Dit systeem schakeld de verschillende input handlers uit per hand.
+
+![](ReadMeImages/image-006.png)
+
 # Opdracht
 
 Implementeer een equipment system in Unity (met C#) om items te beheren die een speler in zijn handen (en op zijn hoofd) kan dragen en gebruiken.

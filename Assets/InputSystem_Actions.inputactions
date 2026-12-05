@@ -41,6 +41,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "IncreaseArmLength",
+                    "type": "Button",
+                    "id": "594308dd-bbc2-412b-a6d0-617034f45fde",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Hold",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "DecreaseArmLength",
+                    "type": "Button",
+                    "id": "aa6d1214-929a-4841-b0b1-98df0a16e6a2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -85,6 +103,28 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
                     "action": "SwitchHand",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "36429c04-63d8-4b75-8706-bbf77c7cb983",
+                    "path": "<WiiremoteInputDevice>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad;Keyboard&Mouse;XR",
+                    "action": "IncreaseArmLength",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dd181f44-2dcb-4f8e-885d-d457cef50928",
+                    "path": "<WiiremoteInputDevice>/dpad/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "DecreaseArmLength",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

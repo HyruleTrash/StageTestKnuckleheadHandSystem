@@ -9,13 +9,16 @@ using UnityEngine;
 /// </summary>
 public class HandManager : MonoBehaviour
 {
+    [SerializeField]
+    private WiiremoteInterpreter wiiremoteInterpreter;
+    
     [Serializable]
     private class Hand
     {
         public bool active;
         public WiiremoteTiltGameObject shoulder;
         public EquipmentInventory inventory;
-        public PlayerInputHandler[] playerHandInputs;
+        public BaseInputHandler[] playerHandInputs;
     }
     
     [SerializeField]
@@ -48,14 +51,14 @@ public class HandManager : MonoBehaviour
         {
             ActivateHand(this.rightHand);
             DeActivateHand(this.leftHand);
-            return;
         }
-        
-        if (this.rightHand.active)
+        else if (this.rightHand.active)
         {
             ActivateHand(this.leftHand);
             DeActivateHand(this.rightHand);
         }
+
+        this.wiiremoteInterpreter.ResetWiiRemotePose();
     }
 
     private static void DeActivateHand(Hand hand)

@@ -39,7 +39,7 @@ namespace Actions
 
         protected void Start()
         {
-            this.playerInputHandler.AddToOnActionTriggered(OnTryPickup);
+            this.playerBaseInputHandler.AddToOnActionTriggered(OnTryPickup);
             this.equipmentInventory?.onUnEquip.AddListener(OnUnEquip);
         }
 
