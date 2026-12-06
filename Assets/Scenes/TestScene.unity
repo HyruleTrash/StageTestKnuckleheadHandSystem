@@ -252,40 +252,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a78781aa7bae4479daf49d1b4d3115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
+  colliderController: {fileID: 68979566}
+  rb: {fileID: 68979560}
   OnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1885874932}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   OnUnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1885874932}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   offsets:
   - identifier: default
     hasFixedRotation: 1
-    translationOffset: {x: 0, y: 0, z: 0.07}
+    translationOffset: {x: 0, y: 0, z: 0.17}
+    rotationOffset: {x: 0, y: 0, z: 0, w: 1}
+  - identifier: RightHand
+    hasFixedRotation: 1
+    translationOffset: {x: 0, y: 0, z: -0.17}
     rotationOffset: {x: 0, y: 0, z: 0, w: 1}
 --- !u!114 &68979566
 MonoBehaviour:
@@ -739,36 +721,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a78781aa7bae4479daf49d1b4d3115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
+  colliderController: {fileID: 484326483}
+  rb: {fileID: 484326477}
   OnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 484326477}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   OnUnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 484326477}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   offsets:
   - identifier: Pistol
     hasFixedRotation: 1
@@ -836,7 +796,6 @@ MonoBehaviour:
   itemName: Ammo
   type: 1
   equipable: {fileID: 484326476}
-  colliderController: {fileID: 484326483}
   maxAmmo: 16
   currentAmmo: 8
 --- !u!114 &484326483
@@ -1302,7 +1261,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items.Gun
   inventory: {fileID: 1885874934}
   listener: {fileID: 1191462346}
-  colliderController: {fileID: 1885874936}
 --- !u!114 &1885874934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1315,10 +1273,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ef223498b2ced46899ea8e0de83bde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentInventory
-  colliderController: {fileID: 1885874936}
-  forwardNormalDirection: 0
   inventoryUniqueIdentifier: Pistol
   currentEquip: {fileID: 0}
+  velocityTracker: {fileID: 0}
+  colliderController: {fileID: 1885874936}
+  enableAfterSeconds: 1
   onEquip:
     m_PersistentCalls:
       m_Calls: []
@@ -1337,36 +1296,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a78781aa7bae4479daf49d1b4d3115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
+  colliderController: {fileID: 1885874936}
+  rb: {fileID: 1885874932}
   OnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1885874932}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   OnUnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1885874932}
-        m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
-        m_MethodName: set_isKinematic
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   offsets:
   - identifier: default
     hasFixedRotation: 1

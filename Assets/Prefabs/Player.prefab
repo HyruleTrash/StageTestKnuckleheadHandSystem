@@ -730,10 +730,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ef223498b2ced46899ea8e0de83bde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentInventory
-  colliderController: {fileID: 0}
-  forwardNormalDirection: 0
   inventoryUniqueIdentifier: Head
   currentEquip: {fileID: 0}
+  velocityTracker: {fileID: 0}
+  colliderController: {fileID: 0}
+  enableAfterSeconds: 1
+  forwardNormalDirection: 0
   onEquip:
     m_PersistentCalls:
       m_Calls: []
@@ -1692,6 +1694,10 @@ PrefabInstance:
       value: 0.09
       objectReference: {fileID: 0}
     - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: velocityTracker
+      value: 
+      objectReference: {fileID: 2779339208137734874}
+    - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: colliderController
       value: 
       objectReference: {fileID: 1434715049627581722}
@@ -1722,6 +1728,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4553863703461900451, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1434715049627581722}
+    - targetCorrespondingSourceObject: {fileID: 4553863703461900451, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2779339208137734874}
   m_SourcePrefab: {fileID: 100100000, guid: 2e907640642555c48a238ebf7293a692, type: 3}
 --- !u!4 &1156842147529582966 stripped
 Transform:
@@ -1771,6 +1780,18 @@ MonoBehaviour:
   - {fileID: 3037485383191308055}
   - {fileID: 8600852421193160211}
   - {fileID: 6825578284190043090}
+--- !u!114 &2779339208137734874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413199878823893162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc1801202bad423db62d4b7fdbdf5e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
 --- !u!114 &5150352615152425950 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5005185196934722519, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -2969,6 +2990,10 @@ PrefabInstance:
       value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: velocityTracker
+      value: 
+      objectReference: {fileID: 3841907912180025351}
+    - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: directionNormal.z
       value: -1
       objectReference: {fileID: 0}
@@ -3011,6 +3036,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4553863703461900451, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6286154550503587764}
+    - targetCorrespondingSourceObject: {fileID: 4553863703461900451, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3841907912180025351}
   m_SourcePrefab: {fileID: 100100000, guid: 2e907640642555c48a238ebf7293a692, type: 3}
 --- !u!114 &3062684723077732588 stripped
 MonoBehaviour:
@@ -3066,6 +3094,18 @@ MonoBehaviour:
   - {fileID: 4242707369992943868}
   - {fileID: 6218022008918796266}
   - {fileID: 7290295303242007268}
+--- !u!114 &3841907912180025351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5820823376358415256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc1801202bad423db62d4b7fdbdf5e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
 --- !u!4 &9076020027685677636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}

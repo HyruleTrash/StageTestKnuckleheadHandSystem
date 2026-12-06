@@ -69,9 +69,8 @@ namespace Items.ItemUtil
         {
             Vector3 translationOffset = this.currentOffset.translationOffset;
             Quaternion frameRotation = Quaternion.LookRotation(this.Parent.transform.forward, this.Parent.transform.up);
-            Vector3 offset = new(translationOffset.x, translationOffset.y, translationOffset.z * this.Parent.ForwardNormalDirection);
             
-            Vector3 rotatedOffset = frameRotation * offset;
+            Vector3 rotatedOffset = frameRotation * translationOffset;
             
             this.transform.position = rotatedOffset + this.Parent.transform.position;
             this.transform.rotation = GetInHandRotation();

@@ -9,7 +9,14 @@ namespace Items.ItemUtil
     /// </summary>
     public abstract class BaseEquipable : MonoBehaviour
     {
-        [SerializeField]
+        [SerializeField, Tooltip("Not required")]
+        private ColliderController colliderController;
+        public ColliderController ColliderController => this.colliderController;
+        [SerializeField, Tooltip("Not required")]
+        private Rigidbody rb;
+        public Rigidbody Rigidbody => this.rb;
+        
+        [Header("Events"), SerializeField]
         protected UnityEvent OnEquipped = new();
         [SerializeField]
         protected UnityEvent OnUnEquipped = new();

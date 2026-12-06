@@ -22,7 +22,6 @@ namespace Items
         {
             if (this.currentClip) return;
             if (!obj.TryGetComponent(out AmmoClip clip)) return;
-            Debug.Log("SettingClip");
             this.currentClip = clip;
             this.inventory.Equip(clip.Equipable);
         }

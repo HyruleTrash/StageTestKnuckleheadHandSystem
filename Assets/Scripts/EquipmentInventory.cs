@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Items.ItemUtil;
 using UnityEngine;
 using UnityEngine.Events;
@@ -9,29 +10,21 @@ using UnityEngine.Events;
 /// </summary>
 public class EquipmentInventory : MonoBehaviour
 {
-    [Serializable]
-    private enum ForwardDirection
-    {
-        Positive,
-        Negative
-    }
-    
-    [SerializeField] private ColliderController colliderController;
-    
-    public int ForwardNormalDirection => (this.forwardNormalDirection == ForwardDirection.Positive ? 1 : -1);
-    [Space, SerializeField] private ForwardDirection forwardNormalDirection;
-    
     public string InventoryUniqueIdentifier => this.inventoryUniqueIdentifier;
     [SerializeField] private string inventoryUniqueIdentifier;
-
+    
+    public BaseEquipable CurrentEquip { get; private set; }
     [SerializeField] private Component currentEquip;
-    public BaseEquipable CurrentEquip => this.currentEquipAsIBaseEquipable;
-    private BaseEquipable currentEquipAsIBaseEquipable;
-    private ColliderController currentEquipColliderController;
     
     public bool CanEquip => this.currentEquip == null;
+    
+    [Header("Component references")]
+    [SerializeField, Tooltip("Not required")] private VelocityTracker velocityTracker;
+    [SubHeader("Collider logic")] 
+    [SerializeField, Tooltip("Not required")] private ColliderController colliderController;
+    [SerializeField] private float enableAfterSeconds = 1f;
 
-    [Space]
+    [Space, Header("Events")]
     public UnityEvent onEquip = new();
     public UnityEvent onUnEquip = new();
 
@@ -42,17 +35,17 @@ public class EquipmentInventory : MonoBehaviour
     public void Equip(Component newEquip)
     {
         if (this.currentEquip == newEquip) return;
-        if (newEquip is not BaseEquipable newEquipAsIEquipable) return;
+        if (newEquip is not BaseEquipable newEquipAsBaseEquipable) return;
         this.currentEquip = newEquip;
-        this.currentEquipAsIBaseEquipable = newEquipAsIEquipable;
+        this.CurrentEquip = newEquipAsBaseEquipable;
 
-        if (this.colliderController && newEquip.gameObject.TryGetComponent(out ColliderController otherColliderController))
-        {
-            this.currentEquipColliderController = otherColliderController;
-            otherColliderController.Ignore(this.inventoryUniqueIdentifier, this.colliderController.Colliders);
-        }
+        if (this.colliderController && newEquipAsBaseEquipable.ColliderController) 
+            newEquipAsBaseEquipable.ColliderController.Ignore(this.inventoryUniqueIdentifier, this.colliderController.Colliders);
         
-        newEquipAsIEquipable.OnEquip(this);
+        if (this.CurrentEquip.Rigidbody)
+            this.CurrentEquip.Rigidbody.isKinematic = true;
+        
+        newEquipAsBaseEquipable.OnEquip(this);
         this.onEquip.Invoke();
     }
     
@@ -62,18 +55,34 @@ public class EquipmentInventory : MonoBehaviour
     public void UnEquip()
     {
         if (!this.currentEquip)  return;
-        this.currentEquipAsIBaseEquipable.OnUnEquip();
+        
+        if (this.CurrentEquip.Rigidbody)
+        {
+            this.CurrentEquip.Rigidbody.isKinematic = false;
+            if (this.velocityTracker)
+            {
+                Debug.Log(this.velocityTracker.Velocity);
+                this.CurrentEquip.Rigidbody.AddForce(this.velocityTracker.Velocity, ForceMode.Impulse);
+            }
+        }
+
+        if (this.colliderController && this.CurrentEquip.ColliderController)
+            StartCoroutine(UnsetCollidersEquipment(this.CurrentEquip, this.colliderController, this.enableAfterSeconds));
+        
+        this.CurrentEquip.OnUnEquip();
         
         this.currentEquip = null;
-        this.currentEquipAsIBaseEquipable = null;
-        
-        if (this.currentEquipColliderController)
-        {
-            this.currentEquipColliderController.UnIgnore(this.inventoryUniqueIdentifier);
-            this.currentEquipColliderController = null;
-        }
+        this.CurrentEquip = null;
         
         this.onUnEquip.Invoke();
+    }
+
+    private IEnumerator UnsetCollidersEquipment(BaseEquipable equip, ColliderController colliderCtrl, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (!equip || !equip.ColliderController || !colliderCtrl) yield break;
+        equip.ColliderController.UnIgnore(this.inventoryUniqueIdentifier);
     }
 
     private void OnDrawGizmosSelected()

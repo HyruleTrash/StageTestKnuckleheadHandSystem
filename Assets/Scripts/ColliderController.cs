@@ -9,10 +9,10 @@ using UnityEngine;
 /// </summary>
 public class ColliderController : MonoBehaviour
 {
-    [SerializeField] private GameObject tempRef;
+    [Header("Debug"), SerializeField] private GameObject tempRef;
     [SerializeField] private bool shouldRetrieveColliders;
     public Collider[] Colliders { get => this.colliders; private set => this.colliders = value; }
-    [SerializeField] private Collider[] colliders;
+    [Header("Data"), SerializeField] private Collider[] colliders;
 
     private readonly Dictionary<string, Collider[]> ignoredColliders = new();
     
