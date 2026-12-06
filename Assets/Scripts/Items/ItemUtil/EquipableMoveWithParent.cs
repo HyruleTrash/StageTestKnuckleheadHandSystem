@@ -16,7 +16,6 @@ namespace Items.ItemUtil
         protected Vector3 translationOffset;
         
         private Quaternion previousRotation;
-        private Quaternion previousParentRotation;
 
         private void Start()
         {
@@ -25,34 +24,28 @@ namespace Items.ItemUtil
         }
 
         private void SetPreviousRotation() => this.previousRotation = this.transform.rotation;
+        private void ResetRotation() => this.previousRotation = Quaternion.identity;
 
-        private void ResetRotation()
-        {
-            this.transform.rotation = GetInHandRotation();
-            this.previousRotation = Quaternion.identity;
-            this.previousParentRotation = Quaternion.identity;
-        }
-        
         /// <summary>
         /// sets position to parent position + offset
         /// And applies rotation relative to parent
         /// </summary>
         protected override void WhileEquipped()
         {
-            Vector3 forward = this.Parent.DirectionNormal;
-            Quaternion frameRotation = Quaternion.LookRotation(forward, Vector3.up);
-
-            Vector3 rotatedOffset = frameRotation * this.translationOffset;
+            Quaternion frameRotation = Quaternion.LookRotation(this.Parent.transform.forward, this.Parent.transform.up);
+            Vector3 offset = new(this.translationOffset.x, this.translationOffset.y, this.translationOffset.z * this.Parent.PalmNormalDirection);
+            
+            Vector3 rotatedOffset = frameRotation * offset;
             
             this.transform.position = rotatedOffset + this.Parent.transform.position;
-            this.previousParentRotation = this.Parent.transform.rotation;
             this.transform.rotation = GetInHandRotation();
         }
         
         private Quaternion GetInHandRotation()
         {
-            if (this.hasFixedRotation) return this.previousParentRotation * this.rotationOffset;
-            return this.previousRotation * this.previousParentRotation * this.rotationOffset;
+            Quaternion frameRotation = Quaternion.LookRotation(this.Parent.transform.forward, this.Parent.transform.up);
+            if (this.hasFixedRotation) return frameRotation * this.rotationOffset;
+            return frameRotation * this.previousRotation * this.rotationOffset;
         }
     }
 }

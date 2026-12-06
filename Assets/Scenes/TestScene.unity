@@ -275,19 +275,7 @@ MonoBehaviour:
   OnEquipped:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 68979561}
-        m_TargetAssemblyTypeName: UnityEngine.BoxCollider, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 68979560}
+      - m_Target: {fileID: 1885874932}
         m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
         m_MethodName: set_isKinematic
         m_Mode: 6
@@ -302,19 +290,7 @@ MonoBehaviour:
   OnUnEquipped:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 68979561}
-        m_TargetAssemblyTypeName: UnityEngine.BoxCollider, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 68979560}
+      - m_Target: {fileID: 1885874932}
         m_TargetAssemblyTypeName: UnityEngine.Rigidbody, UnityEngine
         m_MethodName: set_isKinematic
         m_Mode: 6
@@ -327,8 +303,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   hasFixedRotation: 0
-  rotationOffset: {x: 0, y: 0, z: 0, w: 0}
-  translationOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0, w: 1}
+  translationOffset: {x: 0, y: 0, z: 0.07}
 --- !u!1 &374425544
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,8 +953,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   hasFixedRotation: 1
-  rotationOffset: {x: -0.023569958, y: 0.018049667, z: -0.7186501, w: 0.6947379}
-  translationOffset: {x: 0.22, y: 0.09, z: 0}
+  rotationOffset: {x: 0.0257859, y: -0.012786205, z: -0.69606364, w: 0.71740294}
+  translationOffset: {x: 0, y: 0.27, z: 0.07}
 --- !u!1001 &1871596829044969951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1027,9 +1003,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2465945201867189216, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: palmNormalDirection.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4713813558071519981, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5747052675772786898, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: palmNormalDirection
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5747052675772786898, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: palmNormalDirection.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8697650696326453645, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: offsetScale.z
+      value: -17.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.8327453
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.49999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.49999997
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.4999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076020027685677636, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

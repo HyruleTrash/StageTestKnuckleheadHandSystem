@@ -9,11 +9,17 @@ using UnityEngine.Events;
 /// </summary>
 public class EquipmentInventory : MonoBehaviour
 {
-    public Vector3 DirectionNormal => this.transform.rotation * this.directionNormal.normalized;
-    [SerializeField] private Vector3 directionNormal;
+    [Serializable]
+    private enum PalmDirection
+    {
+        Positive,
+        Negative
+    }
+    [SerializeField] private PalmDirection palmNormalDirection;
+    public int PalmNormalDirection => (this.palmNormalDirection == PalmDirection.Positive ? 1 : -1);
     
-    public string InventoryUnieqeIdentifier => this.inventoryUnieqeIdentifier;
-    [SerializeField] private string inventoryUnieqeIdentifier;
+    public string InventoryUniqueIdentifier => this.inventoryUniqueIdentifier;
+    [SerializeField] private string inventoryUniqueIdentifier;
 
     [SerializeField]
     private Component currentEquip;
@@ -54,6 +60,6 @@ public class EquipmentInventory : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawLine(this.transform.position, this.transform.position + this.DirectionNormal);
+        Gizmos.DrawLine(this.transform.position, this.transform.position + this.transform.forward);
     }
 }

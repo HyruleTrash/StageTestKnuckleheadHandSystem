@@ -730,8 +730,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ef223498b2ced46899ea8e0de83bde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentInventory
-  directionNormal: {x: 0, y: 0, z: 0}
-  inventoryUnieqeIdentifier: Head
+  palmNormalDirection: 0
+  inventoryUniqueIdentifier: 
   currentEquip: {fileID: 0}
   onEquip:
     m_PersistentCalls:
@@ -1960,7 +1960,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -1968,7 +1968,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 1675736902167278262, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: detachedParent
@@ -1989,6 +1989,10 @@ PrefabInstance:
     - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: directionNormal.z
       value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: palmNormalDirection
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: inventoryUnieqeIdentifier
