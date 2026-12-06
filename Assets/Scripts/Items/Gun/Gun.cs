@@ -8,10 +8,8 @@ namespace Items
 {
     public class Gun : MonoBehaviour, IPlayerUsable
     {
-        [SerializeField]
-        private EquipmentInventory inventory;
-        [SerializeField]
-        private ItemMetaDataListener listener;
+        [SerializeField] private EquipmentInventory inventory;
+        [SerializeField] private ItemMetaDataListener listener;
         
         private AmmoClip currentClip;
         private IShootStrategy[] possibleShootModes;
@@ -22,9 +20,11 @@ namespace Items
 
         private void OnAmmoInserted(GameObject obj)
         {
+            if (this.currentClip) return;
             if (!obj.TryGetComponent(out AmmoClip clip)) return;
+            Debug.Log("SettingClip");
             this.currentClip = clip;
-            this.inventory.Equip(obj.GetComponent<BaseEquipable>());
+            this.inventory.Equip(clip.Equipable);
         }
 
         public void OnPlayerInput(PlayerInputEvent playerInputEvent)

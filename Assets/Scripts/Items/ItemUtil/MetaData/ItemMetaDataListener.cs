@@ -7,7 +7,7 @@ namespace Items.ItemUtil.MetaData
     public class ItemMetaDataListener : MonoBehaviour
     {
         [Serializable]
-        private struct ItemMetaData
+        private struct ItemMetaDataCheck
         {
             public bool checkName;
             public string name;
@@ -17,12 +17,12 @@ namespace Items.ItemUtil.MetaData
         }
         
         [SerializeField]
-        private ItemMetaData metaDataToListenFor;
+        private ItemMetaDataCheck metaDataCheckToListenFor;
         
         [SerializeField]
         private Collider trigger;
         
-        private Action<GameObject> OnCorrectItemInTrigger;
+        private Action<GameObject> onCorrectItemInTrigger;
 
         private void OnValidate()
         {
@@ -33,27 +33,33 @@ namespace Items.ItemUtil.MetaData
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!other.TryGetComponent(out Items.ItemUtil.MetaData.ItemMetadata metaData)) return;
-            bool correctName = !this.metaDataToListenFor.checkName || this.metaDataToListenFor.name == metaData.name;
-            bool correctType = !this.metaDataToListenFor.checkType || this.metaDataToListenFor.type == metaData.type;
+            ItemMetadata metaData;
+            if (!other.TryGetComponent(out metaData))
+            {
+                metaData = other.GetComponentInParent<ItemMetadata>();
+                if (!metaData) return;
+            }
+
+            bool correctName = !this.metaDataCheckToListenFor.checkName || this.metaDataCheckToListenFor.name == metaData.name;
+            bool correctType = !this.metaDataCheckToListenFor.checkType || this.metaDataCheckToListenFor.type == metaData.type;
 
             if (correctName && correctType) 
-                this.OnCorrectItemInTrigger.Invoke(other.gameObject);
+                this.onCorrectItemInTrigger.Invoke(metaData.gameObject);
         }
 
         public void SetType(ItemType newType)
         {
-            this.metaDataToListenFor.type = newType;
-            this.metaDataToListenFor.checkType = true;
+            this.metaDataCheckToListenFor.type = newType;
+            this.metaDataCheckToListenFor.checkType = true;
         }
         
         public void SetName(string newName)
         {
-            this.metaDataToListenFor.name = newName;
-            this.metaDataToListenFor.checkName = true;
+            this.metaDataCheckToListenFor.name = newName;
+            this.metaDataCheckToListenFor.checkName = true;
         }
         
-        public void AddListener(Action<GameObject> callback) => this.OnCorrectItemInTrigger += callback;
-        public void RemoveListener(Action<GameObject> callback) => this.OnCorrectItemInTrigger -= callback;
+        public void AddListener(Action<GameObject> callback) => this.onCorrectItemInTrigger += callback;
+        public void RemoveListener(Action<GameObject> callback) => this.onCorrectItemInTrigger -= callback;
     }
 }

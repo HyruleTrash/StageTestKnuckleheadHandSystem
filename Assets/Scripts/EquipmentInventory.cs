@@ -10,21 +10,25 @@ using UnityEngine.Events;
 public class EquipmentInventory : MonoBehaviour
 {
     [Serializable]
-    private enum PalmDirection
+    private enum ForwardDirection
     {
         Positive,
         Negative
     }
-    [SerializeField] private PalmDirection palmNormalDirection;
-    public int PalmNormalDirection => (this.palmNormalDirection == PalmDirection.Positive ? 1 : -1);
+    
+    [SerializeField] private ColliderController colliderController;
+    
+    public int ForwardNormalDirection => (this.forwardNormalDirection == ForwardDirection.Positive ? 1 : -1);
+    [Space, SerializeField] private ForwardDirection forwardNormalDirection;
     
     public string InventoryUniqueIdentifier => this.inventoryUniqueIdentifier;
     [SerializeField] private string inventoryUniqueIdentifier;
 
-    [SerializeField]
-    private Component currentEquip;
-    private BaseEquipable currentEquipAsIBaseEquipable;
+    [SerializeField] private Component currentEquip;
     public BaseEquipable CurrentEquip => this.currentEquipAsIBaseEquipable;
+    private BaseEquipable currentEquipAsIBaseEquipable;
+    private ColliderController currentEquipColliderController;
+    
     public bool CanEquip => this.currentEquip == null;
 
     [Space]
@@ -41,6 +45,13 @@ public class EquipmentInventory : MonoBehaviour
         if (newEquip is not BaseEquipable newEquipAsIEquipable) return;
         this.currentEquip = newEquip;
         this.currentEquipAsIBaseEquipable = newEquipAsIEquipable;
+
+        if (this.colliderController && newEquip.gameObject.TryGetComponent(out ColliderController otherColliderController))
+        {
+            this.currentEquipColliderController = otherColliderController;
+            otherColliderController.Ignore(this.inventoryUniqueIdentifier, this.colliderController.Colliders);
+        }
+        
         newEquipAsIEquipable.OnEquip(this);
         this.onEquip.Invoke();
     }
@@ -52,8 +63,16 @@ public class EquipmentInventory : MonoBehaviour
     {
         if (!this.currentEquip)  return;
         this.currentEquipAsIBaseEquipable.OnUnEquip();
+        
         this.currentEquip = null;
         this.currentEquipAsIBaseEquipable = null;
+        
+        if (this.currentEquipColliderController)
+        {
+            this.currentEquipColliderController.UnIgnore(this.inventoryUniqueIdentifier);
+            this.currentEquipColliderController = null;
+        }
+        
         this.onUnEquip.Invoke();
     }
 
