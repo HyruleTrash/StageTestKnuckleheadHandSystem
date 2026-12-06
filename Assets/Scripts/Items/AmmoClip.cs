@@ -3,11 +3,8 @@ using Items.ItemUtil.MetaData;
 
 namespace Items
 {
-    public class AmmoClip : EquipableMoveWithParent, IItemMetadata
+    public class AmmoClip : ItemMetadata
     {
-        public string ItemName { get; set; }
-        public ItemType Type { get; set; }
-
         public int maxAmmo;
         public int currentAmmo;
     }

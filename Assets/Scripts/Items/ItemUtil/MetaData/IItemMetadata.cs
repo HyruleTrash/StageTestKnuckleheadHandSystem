@@ -1,8 +1,10 @@
+using UnityEngine;
+
 namespace Items.ItemUtil.MetaData
 {
-    public interface IItemMetadata
+    public class ItemMetadata : MonoBehaviour
     {
-        string ItemName { get; set; }
-        ItemType Type { get; set; }
+        public string itemName;
+        public ItemType type;
     }
 }
