@@ -56,25 +56,21 @@ public class EquipmentInventory : MonoBehaviour
     {
         if (!this.currentEquip)  return;
         
+        this.CurrentEquip.OnUnEquip();
+        this.onUnEquip.Invoke();
+        
         if (this.CurrentEquip.Rigidbody)
         {
             this.CurrentEquip.Rigidbody.isKinematic = false;
-            if (this.velocityTracker)
-            {
-                Debug.Log(this.velocityTracker.Velocity);
-                this.CurrentEquip.Rigidbody.AddForce(this.velocityTracker.Velocity, ForceMode.Impulse);
-            }
+            if (this.velocityTracker) 
+                this.CurrentEquip.Rigidbody.linearVelocity = this.velocityTracker.Velocity;
         }
 
         if (this.colliderController && this.CurrentEquip.ColliderController)
             StartCoroutine(UnsetCollidersEquipment(this.CurrentEquip, this.colliderController, this.enableAfterSeconds));
         
-        this.CurrentEquip.OnUnEquip();
-        
         this.currentEquip = null;
         this.CurrentEquip = null;
-        
-        this.onUnEquip.Invoke();
     }
 
     private IEnumerator UnsetCollidersEquipment(BaseEquipable equip, ColliderController colliderCtrl, float delay)
