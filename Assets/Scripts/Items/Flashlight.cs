@@ -3,11 +3,7 @@ using Items.ItemUtil;
 
 namespace Items
 {
-    public class Flashlight : EquipableMoveWithParent, IPlayerUsable
+    public class Flashlight : EquipableMoveWithParent
     {
-        public void OnPlayerInput(PlayerInputEvent playerInputEvent)
-        {
-            throw new System.NotImplementedException();
-        }
     }
 }

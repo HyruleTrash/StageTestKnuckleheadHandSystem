@@ -13,7 +13,7 @@ namespace Input
     /// TODO: possible expansion here where each subscriber has a different priority?
     /// </summary>
     [RequireComponent(typeof(EquipmentInventory))]
-    public class PlayerBaseInputHandler : BaseInputHandler
+    public class ConsumableInputHandler : BaseInputHandler
     {
         private readonly List<Func<bool>> onActionTriggered = new();
         

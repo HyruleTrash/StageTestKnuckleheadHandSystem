@@ -31,6 +31,9 @@ namespace Items.ItemUtil.MetaData
             this.trigger.isTrigger = true;
         }
 
+        private void OnEnable() => this.trigger.enabled = true;
+        private void OnDisable() => this.trigger.enabled = false;
+
         private void OnTriggerEnter(Collider other)
         {
             ItemMetadata metaData;

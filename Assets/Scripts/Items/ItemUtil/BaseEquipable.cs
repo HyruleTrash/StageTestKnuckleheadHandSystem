@@ -22,6 +22,7 @@ namespace Items.ItemUtil
         protected UnityEvent OnUnEquipped = new();
         
         protected EquipmentInventory Parent { get; private set; }
+        public bool CanEquip => this.Parent == null;
 
         private void Update()
         {

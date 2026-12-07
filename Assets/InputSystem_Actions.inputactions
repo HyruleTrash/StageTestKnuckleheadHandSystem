@@ -59,6 +59,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "UseItem",
+                    "type": "Button",
+                    "id": "38034b77-21cf-472d-b782-3aa45c566b1b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "UseItemAlt",
+                    "type": "Button",
+                    "id": "f4646cbb-8af9-41e7-9924-84087d479ae7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -87,7 +105,7 @@
                 {
                     "name": "",
                     "id": "27b2d3b3-412b-46da-911a-f7729a773120",
-                    "path": "<WiiremoteInputDevice>/trigger",
+                    "path": "<WiiremoteInputDevice>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
@@ -125,6 +143,28 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
                     "action": "DecreaseArmLength",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8391afbc-e535-4133-9bf6-52de03d847dc",
+                    "path": "<WiiremoteInputDevice>/trigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "UseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cfa4277e-5f41-4b57-98e6-34e75a3b4066",
+                    "path": "<WiiremoteInputDevice>/dpad/left",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "UseItemAlt",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

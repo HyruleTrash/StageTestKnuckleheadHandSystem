@@ -39,7 +39,7 @@ namespace Actions
 
         protected void Start()
         {
-            this.playerBaseInputHandler.AddToOnActionTriggered(OnTryPickup);
+            this.consumableInputHandler.AddToOnActionTriggered(OnTryPickup);
             this.equipmentInventory?.onUnEquip.AddListener(OnUnEquip);
         }
 
@@ -66,11 +66,10 @@ namespace Actions
             BaseEquipable closestEquipable = null;
             foreach (Collider hit in hits)
             {
-                BaseEquipable equipable;
-                if (!hit.TryGetComponent(out equipable))
+                if (!hit.TryGetComponent(out BaseEquipable equipable))
                 {
                     equipable = hit.GetComponentInParent<BaseEquipable>();
-                    if (!equipable) continue;
+                    if (!equipable || !equipable.CanEquip) continue;
                 }
                 float newDist = Vector3.Distance(equipable.transform.position, this.transform.position);
                 if (newDist >= closestDist) continue;
