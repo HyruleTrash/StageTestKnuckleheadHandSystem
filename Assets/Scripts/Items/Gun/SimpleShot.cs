@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Input;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Items.Gun
 {
@@ -14,7 +15,6 @@ namespace Items.Gun
         private float interval = 0.5f;
         
         [SerializeField] private float defaultDamage;
-        
         [SerializeField] private bool requiresRePress;
         public bool RequiresRePress
         {
@@ -22,15 +22,12 @@ namespace Items.Gun
             set => this.requiresRePress = value;
         }
 
+        [Space, SerializeField] private UnityEvent<float> onShot;
+        
         private float lastShotTime;
 
         public void TryShoot(AmmoClip clip, Dictionary<string, object> blackboard)
         {
-            if (this.RequiresRePress &&
-                blackboard.TryGetValue("InputEventData", out object inputEventData) &&
-                !Mathf.Approximately(Time.time, ((InputEventData)inputEventData).inputStartTime))
-                return;
-            
             if (!(Time.time - this.lastShotTime > this.interval)) return;
             this.lastShotTime = Time.time;
             
@@ -39,6 +36,7 @@ namespace Items.Gun
             
             clip.currentAmmo--;
             Debug.Log($"Shooting with dmg: {damage}, {clip.currentAmmo}");
+            this.onShot?.Invoke(damage);
         }
     }
 }

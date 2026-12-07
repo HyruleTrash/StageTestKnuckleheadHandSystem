@@ -65,6 +65,11 @@ namespace Items.Gun
                 SetShootMode();
                 if (this.currentShootMode == null) return;
             }
+
+            if (this.currentShootMode.RequiresRePress)
+            {
+                if (!Mathf.Approximately(Time.time, inputEventData.inputStartTime)) return;
+            }
             
             DamagePerType damageModifier = this.damageTypeModifiers.FirstOrDefault(a => a.damageType == this.currentClip.AmmoType);
             
@@ -72,7 +77,6 @@ namespace Items.Gun
             {
                 {"Damage", this.baseDamage},
                 {"DamageModifier", damageModifier?.damageModifier ?? 1},
-                {"InputEventData", inputEventData}
             });
             if (this.currentClip.currentAmmo <= 0) RemoveCurrentClip();
         }
@@ -97,7 +101,7 @@ namespace Items.Gun
             else
                 this.currentShootModeId++;
             
-            SetShootMode();
+            SetShootMode(this.currentShootModeId);
         }
     }
 }
