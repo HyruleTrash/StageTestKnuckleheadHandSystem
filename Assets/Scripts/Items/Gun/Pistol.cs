@@ -74,11 +74,7 @@ namespace Items.Gun
             
             DamagePerType damageModifier = this.damageTypeModifiers.FirstOrDefault(a => a.damageType == this.currentClip.AmmoType);
             
-            this.currentShootMode.TryShoot(this.currentClip, new Dictionary<string, object>()
-            {
-                {"Damage", this.baseDamage},
-                {"DamageModifier", damageModifier?.damageModifier ?? 1},
-            });
+            this.currentShootMode.TryShoot(this.currentClip, new ShotData(Time.time){baseDamage = this.baseDamage, damageModifier = damageModifier?.damageModifier ?? 1});
             if (this.currentClip.currentAmmo <= 0) RemoveCurrentClip();
         }
 

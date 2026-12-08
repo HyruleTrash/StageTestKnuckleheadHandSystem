@@ -28,27 +28,28 @@ namespace Items.Gun
         
         private float lastShotTime;
 
-        public void TryShoot(AmmoClip clip, Dictionary<string, object> blackboard)
+        public bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData)
         {
-            if (!(Time.time - this.lastShotTime > this.interval)) return;
+            if (!(Time.time - this.lastShotTime > this.interval)) return false;
             
-            if (clip.currentAmmo < this.requiredAmmo) return;
+            if (clip.currentAmmo < this.requiredAmmo) return false;
             this.lastShotTime = Time.time;
-
-            float damage = CalculateDamage(blackboard);
-            clip.currentAmmo -= this.requiredAmmo;
-            
-            DoShoot(clip, damage);
+            return true;
         }
 
-        protected virtual float CalculateDamage(Dictionary<string, object> blackboard)
+        public void CalculateDamage(AmmoClip clip, ShotData shotData)
         {
-            float damage = blackboard.TryGetValue("Damage", out object foundDmg) ? (float)foundDmg : this.defaultDamage;
-            damage *= blackboard.TryGetValue("DamageModifier", out object foundMod) ? (float)foundMod : 1;
-            return damage;
+            float damage = shotData.baseDamage == null ? shotData.baseDamage.Value : this.defaultDamage;
+            damage *= shotData.damageModifier == null ? shotData.damageModifier.Value : 1;
+            shotData.damage = new []{damage};
         }
 
-        protected virtual void DoShoot(AmmoClip clip, float damage) => 
-            this.onShot?.Invoke(new ShotData (Time.time){damage = new []{damage}, range = this.range});
+        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.currentAmmo -= this.requiredAmmo;
+
+        public void DoShoot(AmmoClip clip, ShotData shotData)
+        {
+            shotData.range = this.range;
+            this.onShot?.Invoke(shotData);
+        }
     }
 }

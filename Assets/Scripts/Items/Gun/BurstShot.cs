@@ -32,7 +32,7 @@ namespace Items.Gun
         private float lastBurstTime;
         private float currentBurstCount;
 
-        public void TryShoot(AmmoClip clip, Dictionary<string, object> blackboard)
+        public bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData)
         {
             if (this.currentBurstCount >= this.bulletsPerBurst)
             {
@@ -41,11 +41,15 @@ namespace Items.Gun
             }
 
             // Wait for burst cooldown between bursts
-            if (this.currentBurstCount == 0 && Time.time - this.lastBurstTime < this.intervalBetweenBursts) return;
+            if (this.currentBurstCount == 0 && Time.time - this.lastBurstTime < this.intervalBetweenBursts) return false;
 
             // Only shoot bullets at the bullet interval
-            if (Time.time - this.lastShotTime < this.intervalBetweenBullets) return;
-            if (clip.currentAmmo < this.requiredAmmo) return;
+            if (Time.time - this.lastShotTime < this.intervalBetweenBullets) return false;
+            if (clip.currentAmmo < this.requiredAmmo)
+            {
+                Debug.Log("Not enough ammo to shoot within this mode");
+                return false;
+            }
 
             this.currentBurstCount++;
             this.lastShotTime = Time.time;
@@ -53,14 +57,23 @@ namespace Items.Gun
             // If current burst shot completed the burst, record lastBurstTime
             if (this.currentBurstCount >= this.bulletsPerBurst) this.lastBurstTime = Time.time;
 
-            Debug.Log(this.currentBurstCount);
-            
-            float damage = blackboard.TryGetValue("Damage", out object foundDmg) ? (float)foundDmg : this.defaultDamage;
-            damage *= blackboard.TryGetValue("DamageModifier", out object foundMod) ? (float)foundMod : 1;
-            
-            clip.currentAmmo -= this.requiredAmmo;
-            
-            this.onShot?.Invoke(new ShotData (Time.time){damage = new []{damage}, range = this.range});
+            // Debug.Log(this.currentBurstCount);
+            return true;
+        }
+
+        public void CalculateDamage(AmmoClip clip, ShotData shotData)
+        {
+            float damage = shotData.baseDamage == null ? shotData.baseDamage.Value : this.defaultDamage;
+            damage *= shotData.damageModifier == null ? shotData.damageModifier.Value : 1;
+            shotData.damage = new []{damage};
+        }
+
+        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.currentAmmo -= this.requiredAmmo;
+
+        public void DoShoot(AmmoClip clip, ShotData shotData)
+        {
+            shotData.range = this.range;
+            this.onShot?.Invoke(shotData);
         }
     }
 }
