@@ -107,8 +107,8 @@ MonoBehaviour:
   itemName: Ammo
   type: 1
   equipable: {fileID: 4498468942723383459}
-  maxAmmo: 16
-  currentAmmo: 8
+  maxAmmo: 32
+  currentAmmo: 200
   ammoType: 0
 --- !u!114 &2878412995733001115
 MonoBehaviour:

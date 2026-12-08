@@ -264,6 +264,8 @@ GameObject:
   - component: {fileID: 7052604964479457414}
   - component: {fileID: 154475993914405792}
   - component: {fileID: 666553231769488231}
+  - component: {fileID: 4581129453449758426}
+  - component: {fileID: 3735479813870636234}
   - component: {fileID: 6915856711112256933}
   - component: {fileID: 9116460979028527409}
   - component: {fileID: 1745530273769766382}
@@ -308,9 +310,10 @@ MonoBehaviour:
   inventory: {fileID: 5967568729862054517}
   listener: {fileID: 5181712239590104250}
   possibleShootModes:
-  - {fileID: 666553231769488231}
   - {fileID: 6915856711112256933}
-  - {fileID: 9116460979028527409}
+  - {fileID: 666553231769488231}
+  - {fileID: 4581129453449758426}
+  - {fileID: 3735479813870636234}
 --- !u!114 &7052604964479457414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,12 +385,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items.Gun.SimpleShot
   interval: 0.2
   defaultDamage: 1
+  requiredAmmo: 1
+  range: 200
+  requiresRePress: 1
   onShot:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1745530273769766382}
         m_TargetAssemblyTypeName: Items.Gun.ShotRaycast, Assembly-CSharp
-        m_MethodName: DoRaycast
+        m_MethodName: InitiateRaycasts
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -397,6 +403,73 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4581129453449758426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7590606347011114825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42b5df2749714785b07668dc68dc7cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items.Gun.SimpleShot
+  interval: 0.05
+  defaultDamage: 1
+  requiredAmmo: 1
+  range: 200
+  requiresRePress: 0
+  onShot:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1745530273769766382}
+        m_TargetAssemblyTypeName: Items.Gun.ShotRaycast, Assembly-CSharp
+        m_MethodName: InitiateRaycasts
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3735479813870636234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7590606347011114825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76b32ccbc264a9e9c32c32f0928a847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items.Gun.MultiShot
+  interval: 0.5
+  defaultDamage: 1
+  requiredAmmo: 1
+  range: 200
+  requiresRePress: 0
+  onShot:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1745530273769766382}
+        m_TargetAssemblyTypeName: Items.Gun.ShotRaycast, Assembly-CSharp
+        m_MethodName: InitiateRaycasts
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  coneRadius: 10
+  damageVariance: {x: -1, y: 1}
+  bulletCount: {x: 30, y: 50}
 --- !u!114 &6915856711112256933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,7 +482,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 845dc17ad5444edfaa7fc9b811b21d68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Items.Gun.BurstShot
+  intervalBetweenBullets: 0.05
+  intervalBetweenBursts: 0.5
+  bulletsPerBurst: 10
+  defaultDamage: 0.1
+  requiredAmmo: 5
+  range: 200
   requiresRePress: 0
+  onShot:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1745530273769766382}
+        m_TargetAssemblyTypeName: Items.Gun.ShotRaycast, Assembly-CSharp
+        m_MethodName: InitiateRaycasts
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &9116460979028527409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,9 +532,9 @@ MonoBehaviour:
   hitLayer:
     serializedVersion: 2
     m_Bits: 4294967295
-  range: 5
-  startPos: {x: 0, y: 0, z: 0}
-  decalPrefab: {fileID: 0}
+  startPos: {x: -0.45, y: 0.17, z: 0}
+  shotDirection: {x: -1, y: 0, z: 0}
+  decalPrefab: {fileID: 3045025820047525412, guid: 9cf67e80fd90efc4396370016dd29ef5, type: 3}
 --- !u!1001 &8575099466876333400
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,8 +6,8 @@ using UnityEngine.Events;
 namespace Items.Gun
 {
     /// <summary>
-    /// Used for single fire and automatic shooting
-    /// Only difference is interval
+    /// Used for most types of shooting
+    /// automatic, multishot, single fire
     /// </summary>
     public class SimpleShot : MonoBehaviour, IShootStrategy
     {
@@ -15,6 +15,8 @@ namespace Items.Gun
         private float interval = 0.5f;
         
         [SerializeField] private float defaultDamage;
+        [SerializeField] private int requiredAmmo;
+        [SerializeField] protected float range = float.MaxValue;
         [SerializeField] private bool requiresRePress;
         public bool RequiresRePress
         {
@@ -22,21 +24,31 @@ namespace Items.Gun
             set => this.requiresRePress = value;
         }
 
-        [Space, SerializeField] private UnityEvent<float> onShot;
+        [Space, SerializeField] protected UnityEvent<ShotData> onShot;
         
         private float lastShotTime;
 
         public void TryShoot(AmmoClip clip, Dictionary<string, object> blackboard)
         {
             if (!(Time.time - this.lastShotTime > this.interval)) return;
-            this.lastShotTime = Time.time;
             
+            if (clip.currentAmmo < this.requiredAmmo) return;
+            this.lastShotTime = Time.time;
+
+            float damage = CalculateDamage(blackboard);
+            clip.currentAmmo -= this.requiredAmmo;
+            
+            DoShoot(clip, damage);
+        }
+
+        protected virtual float CalculateDamage(Dictionary<string, object> blackboard)
+        {
             float damage = blackboard.TryGetValue("Damage", out object foundDmg) ? (float)foundDmg : this.defaultDamage;
             damage *= blackboard.TryGetValue("DamageModifier", out object foundMod) ? (float)foundMod : 1;
-            
-            clip.currentAmmo--;
-            Debug.Log($"Shooting with dmg: {damage}, {clip.currentAmmo}");
-            this.onShot?.Invoke(damage);
+            return damage;
         }
+
+        protected virtual void DoShoot(AmmoClip clip, float damage) => 
+            this.onShot?.Invoke(new ShotData (Time.time){damage = new []{damage}, range = this.range});
     }
 }

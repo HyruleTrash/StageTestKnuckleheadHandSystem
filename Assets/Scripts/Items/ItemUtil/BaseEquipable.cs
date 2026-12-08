@@ -26,7 +26,8 @@ namespace Items.ItemUtil
 
         private void Update()
         {
-            if (this.Parent) WhileEquipped();
+            if (!this.Parent) return;
+            WhileEquipped();
         }
 
         protected abstract void WhileEquipped();
@@ -40,6 +41,12 @@ namespace Items.ItemUtil
         {
             this.Parent = null;
             this.OnUnEquipped.Invoke();
+        }
+
+        public void DoUnEquip()
+        {
+            if (!this.Parent) return;
+            this.Parent.UnEquip();
         }
     }
 }

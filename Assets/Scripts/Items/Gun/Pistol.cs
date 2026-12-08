@@ -47,6 +47,7 @@ namespace Items.Gun
         {
             if (this.currentClip) return;
             if (!obj.TryGetComponent(out AmmoClip clip)) return;
+            clip.Equipable.DoUnEquip();
             this.currentClip = clip;
             this.inventory.Equip(clip.Equipable);
         }
