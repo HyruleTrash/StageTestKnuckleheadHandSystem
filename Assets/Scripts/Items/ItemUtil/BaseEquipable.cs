@@ -1,3 +1,4 @@
+using Input;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,20 +9,25 @@ namespace Items.ItemUtil
     /// </summary>
     public abstract class BaseEquipable : MonoBehaviour
     {
-        [SerializeField, Tooltip("Not required")]
-        private ColliderController colliderController;
+        [SerializeField, Tooltip("Not required")] private ColliderController colliderController;
         public ColliderController ColliderController => this.colliderController;
-        [SerializeField, Tooltip("Not required")]
-        private Rigidbody rb;
+        
+        [SerializeField, Tooltip("Not required")] private Rigidbody rb;
         public Rigidbody Rigidbody => this.rb;
         
-        [Header("Events"), SerializeField]
-        protected UnityEvent OnEquipped = new();
-        [SerializeField]
-        protected UnityEvent OnUnEquipped = new();
+        [SerializeField, Tooltip("Not required")] private Component playerUsable;
+        public PlayerUsable PlayerUsable => this.playerUsable is PlayerUsable usable ? usable : null;
         
         protected EquipmentInventory Parent { get; private set; }
         public bool CanEquip => this.Parent == null;
+
+        protected virtual void OnValidate() => CheckPlayerUsableValid();
+
+        private void CheckPlayerUsableValid()
+        {
+            if (Application.isPlaying || !this.playerUsable) return;
+            if (this.playerUsable is not ItemUtil.PlayerUsable) this.playerUsable = null;
+        }
 
         private void Update()
         {
@@ -30,16 +36,15 @@ namespace Items.ItemUtil
         }
 
         protected abstract void WhileEquipped();
+        
         public virtual void OnEquip(EquipmentInventory parent)
         {
             this.Parent = parent;
-            this.OnEquipped.Invoke();
         }
 
         public virtual void OnUnEquip()
         {
             this.Parent = null;
-            this.OnUnEquipped.Invoke();
         }
 
         public void DoUnEquip()

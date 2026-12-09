@@ -79,60 +79,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
   colliderController: {fileID: 4871090654161579785}
   rb: {fileID: 322623028401557348}
-  OnEquipped:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7052604964479457414}
-        m_TargetAssemblyTypeName: Input.SimpleInputHeldHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 154475993914405792}
-        m_TargetAssemblyTypeName: Input.SimpleInputHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnUnEquipped:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7052604964479457414}
-        m_TargetAssemblyTypeName: Input.SimpleInputHeldHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 154475993914405792}
-        m_TargetAssemblyTypeName: Input.SimpleInputHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  playerUsable: {fileID: 2737889088470622823}
   offsets:
   - identifier: default
     hasFixedRotation: 1
@@ -261,8 +208,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8148424377004260440}
   - component: {fileID: 2737889088470622823}
-  - component: {fileID: 7052604964479457414}
-  - component: {fileID: 154475993914405792}
   - component: {fileID: 666553231769488231}
   - component: {fileID: 4581129453449758426}
   - component: {fileID: 3735479813870636234}
@@ -270,7 +215,7 @@ GameObject:
   - component: {fileID: 9116460979028527409}
   - component: {fileID: 1745530273769766382}
   m_Layer: 0
-  m_Name: InputAndShootLogic
+  m_Name: ShootLogic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -315,63 +260,6 @@ MonoBehaviour:
   - {fileID: 3735479813870636234}
   - {fileID: 6915856711112256933}
   - {fileID: 9116460979028527409}
---- !u!114 &7052604964479457414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7590606347011114825}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
-  actionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  onActionTriggered:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2737889088470622823}
-        m_TargetAssemblyTypeName: Items.Gun.Pistol, Assembly-CSharp
-        m_MethodName: TryShoot
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &154475993914405792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7590606347011114825}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
-  actionReference: {fileID: -5709662149564730728, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  triggerOnPerformed: 1
-  onActionTriggered:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2737889088470622823}
-        m_TargetAssemblyTypeName: Items.Gun, Assembly-CSharp
-        m_MethodName: IncrementShootMode
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &666553231769488231
 MonoBehaviour:
   m_ObjectHideFlags: 0

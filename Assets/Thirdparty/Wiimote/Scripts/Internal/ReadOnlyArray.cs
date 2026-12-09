@@ -8,19 +8,19 @@
 
         public int Length
         {
-            get { return _data.Length; }
+            get { return this._data.Length; }
         }
 
         public ReadOnlyArray(T[] data)
         {
-            _data = data;
+            this._data = data;
         }
 
         public T this[int x]
         {
             get
             {
-                return _data[x];
+                return this._data[x];
             }
         }
     }
@@ -33,20 +33,20 @@
 
         public ReadOnlyMatrix(T[,] data)
         {
-            _data = data;
+            this._data = data;
         }
 
         public T this[int x, int y]
         {
             get
             {
-                return _data[x, y];
+                return this._data[x, y];
             }
         }
 
         /// Returns the length of this array in the given dimension.
         public int GetLength(int dim) {
-            return _data.GetLength(dim);
+            return this._data.GetLength(dim);
         }
     }
 }

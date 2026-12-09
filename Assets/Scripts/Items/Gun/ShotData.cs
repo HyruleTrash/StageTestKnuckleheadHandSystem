@@ -1,4 +1,5 @@
 ﻿using System;
+using Input;
 
 namespace Items.Gun
 {
@@ -13,6 +14,7 @@ namespace Items.Gun
         public float coneRadius;
 
         public float shotFrame;
+        public InputEventData inputEventData;
 
         public ShotData(float time) => this.shotFrame = time;
     }

@@ -65,14 +65,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
   actionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 0
   triggerOnPerformed: 1
   onActionTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7437628705238017730}
         m_TargetAssemblyTypeName: Items.Flashlight, Assembly-CSharp
-        m_MethodName: ToggleState
-        m_Mode: 1
+        m_MethodName: OnUseItem
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -286,36 +287,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
   colliderController: {fileID: 6947968112199032532}
   rb: {fileID: 7817431824970820071}
+  inputHandlers:
+  - {fileID: 7590476647762877000}
   OnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7590476647762877000}
-        m_TargetAssemblyTypeName: Input.SimpleInputHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   OnUnEquipped:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7590476647762877000}
-        m_TargetAssemblyTypeName: Input.SimpleInputHandler, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   offsets:
   - identifier: default
     hasFixedRotation: 1

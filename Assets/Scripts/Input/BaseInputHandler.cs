@@ -7,6 +7,13 @@ namespace Input
     {
         [Header("Input")]
         [SerializeField] protected InputActionReference actionReference;
+
+        [SerializeField] private bool shouldTrigger = true;
+        protected bool ShouldTrigger => this.shouldTrigger;
+        public string ActionName => this.actionReference.name;
+        
+        public void EnableHandler() => this.shouldTrigger = true;
+        public void DisableHandler() => this.shouldTrigger = false;
         
         protected virtual void Start()
         {

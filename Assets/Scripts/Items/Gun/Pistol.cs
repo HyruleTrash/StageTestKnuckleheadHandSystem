@@ -1,12 +1,13 @@
 using System;
 using System.Linq;
 using Input;
+using Items.ItemUtil;
 using Items.ItemUtil.MetaData;
 using UnityEngine;
 
 namespace Items.Gun
 {
-    public class Pistol : MonoBehaviour
+    public class Pistol : PlayerUsable
     {
         [Serializable]
         public class DamagePerType
@@ -25,10 +26,14 @@ namespace Items.Gun
         
         [SerializeField] private Component[] possibleShootModes = {};
         private IShootStrategy currentShootMode;
-        private int currentShootModeId = 0;
+        private int currentShootModeId;
+
+        protected override InputType PreferredInputTypeUseItem { get; set; } = InputType.None;
+        protected override InputType PreferredInputTypeUseItemAlt { get; set; } = InputType.None;
 
         private void OnValidate()
         {
+            if (Application.isPlaying) return;
             this.listener?.SetType(ItemType.Ammo);
 
             if (this.possibleShootModes.Length == 0) return;
@@ -49,7 +54,8 @@ namespace Items.Gun
             this.currentClip = clip;
             this.inventory.Equip(clip.Equipable);
         }
-
+        
+        protected override void OnUseItem(InputEventData inputEventData) => TryShoot(inputEventData);
         public void TryShoot(InputEventData inputEventData)
         {
             if (!this.currentClip) return;
@@ -64,15 +70,10 @@ namespace Items.Gun
                 SetShootMode();
                 if (this.currentShootMode == null) return;
             }
-
-            if (this.currentShootMode.RequiresRePress)
-            {
-                if (!Mathf.Approximately(Time.time, inputEventData.inputStartTime)) return;
-            }
             
             DamagePerType damageModifier = this.damageTypeModifiers.FirstOrDefault(a => a.damageType == this.currentClip.AmmoType);
             
-            this.currentShootMode.TryShoot(this.currentClip, new ShotData(Time.time){baseDamage = this.baseDamage, damageModifier = damageModifier?.damageModifier ?? 1});
+            this.currentShootMode.TryShoot(this.currentClip, new ShotData(Time.time){baseDamage = this.baseDamage, damageModifier = damageModifier?.damageModifier ?? 1, inputEventData = inputEventData});
             if (this.currentClip.CurrentAmmo <= 0) RemoveCurrentClip();
         }
 
@@ -85,10 +86,12 @@ namespace Items.Gun
             this.listener.enabled = false;
             Invoke(nameof(EnableAmmoListener), 0.5f);
         }
+        
         private void EnableAmmoListener() => this.listener.enabled = true;
 
         private void SetShootMode(int i = 0) => this.currentShootMode = this.possibleShootModes[i] as IShootStrategy;
 
+        protected override void OnAltUseItem(InputEventData inputEventData) => IncrementShootMode();
         public void IncrementShootMode()
         {
             if (this.currentShootModeId >= this.possibleShootModes.Length - 1)

@@ -14,7 +14,11 @@ namespace Items.Gun
         private Vector3 lastStartPos;
         private Vector3 lastShotDirection;
 
-        private void OnValidate() => this.shotDirection = this.shotDirection.normalized;
+        private void OnValidate()
+        {
+            if (Application.isPlaying) return;
+            this.shotDirection = this.shotDirection.normalized;
+        }
 
         public void InitiateRaycasts(ShotData shot)
         {

@@ -20,15 +20,15 @@ namespace WiimoteApi
         /// \code int[dot index, x (0) / y (1) / size (2) / xmin (3) / ymin (4) / xmax (5) / ymax (6) / intensity (7)] \endcode
         /// 
         /// \sa IRDataType, Wiimote::SetupIRCamera(IRDataType)
-        public ReadOnlyMatrix<int> ir { get { return _ir_readonly; } }
+        public ReadOnlyMatrix<int> ir { get { return this._ir_readonly; } }
         private ReadOnlyMatrix<int> _ir_readonly;
         private int[,] _ir;
 
         public IRData(Wiimote Owner)
             : base(Owner)
         {
-            _ir = new int[4, 8];
-            _ir_readonly = new ReadOnlyMatrix<int>(_ir);
+            this._ir = new int[4, 8];
+            this._ir_readonly = new ReadOnlyMatrix<int>(this._ir);
         }
 
         public override bool InterpretData(byte[] data)
@@ -69,8 +69,7 @@ namespace WiimoteApi
 
                 res = InterpretDataInterleaved_Subset(subset);
 
-                for (int y = 0; y < 8; y++)
-                    _ir[x, y] = res[y];
+                for (int y = 0; y < 8; y++) this._ir[x, y] = res[y];
             }
 
             return true;
@@ -104,13 +103,13 @@ namespace WiimoteApi
             int[,] subset = InterperetIRData10_Subset(half);
             for (int x = 0; x < 2; x++)
                 for (int y = 0; y < 8; y++)
-                    _ir[x, y] = subset[x, y];
+                    this._ir[x, y] = subset[x, y];
 
             for (int x = 0; x < 5; x++) half[x] = data[x + 5];
             subset = InterperetIRData10_Subset(half);
             for (int x = 0; x < 2; x++)
                 for (int y = 0; y < 8; y++)
-                    _ir[x + 2, y] = subset[x, y];
+                    this._ir[x + 2, y] = subset[x, y];
         }
 
         private int[,] InterperetIRData10_Subset(byte[] data)
@@ -153,8 +152,7 @@ namespace WiimoteApi
                 byte[] subset = new byte[] { data[i], data[i + 1], data[i + 2] };
                 int[] calc = InterpretIRData12_Subset(subset);
 
-                for (int y = 0; y < 8; y++)
-                    _ir[x, y] = calc[y];
+                for (int y = 0; y < 8; y++) this._ir[x, y] = calc[y];
             }
         }
 
@@ -186,7 +184,7 @@ namespace WiimoteApi
             midpoint[0] = 1 - midpoint[0] - 0.5f;
             midpoint[1] = midpoint[1] - 0.5f;
 
-            float[] accel = Owner.Accel.GetCalibratedAccelData();
+            float[] accel = this.Owner.Accel.GetCalibratedAccelData();
 
             float rotation = Mathf.Atan2(accel[2], accel[0]) - (float)(Mathf.PI / 2.0f);
             float cos = Mathf.Cos(rotation);
@@ -234,13 +232,13 @@ namespace WiimoteApi
             // We do this because the Wii Remote reports "consistent" IR dot indices - that is, it tracks the IR dots and doesn't change their index in the IR report.
             // This way we can rule out extraneous dots that pop in and out randomly as they aren't being tracked.
             for (int x = 0; x < 2; x++) {
-                if (SensorBarIndices[x] == -1 || _ir[SensorBarIndices[x], 0] == -1) {
-                    SensorBarIndices[x] = -1;
+                if (this.SensorBarIndices[x] == -1 || this._ir[this.SensorBarIndices[x], 0] == -1) {
+                    this.SensorBarIndices[x] = -1;
                     for (int y = 0; y < 4; y++) {
-                        if (SensorBarIndices[(x + 1) % 2] == y) continue; // If the other sensor bar index is this one, ignore it.
+                        if (this.SensorBarIndices[(x + 1) % 2] == y) continue; // If the other sensor bar index is this one, ignore it.
 
-                        if (_ir[y, 0] != -1) { // If this index is valid, use it.
-                            SensorBarIndices[x] = y;
+                        if (this._ir[y, 0] != -1) { // If this index is valid, use it.
+                            this.SensorBarIndices[x] = y;
                             y = 4; // end loop
                         }
                     }
@@ -249,49 +247,49 @@ namespace WiimoteApi
 
             // The first index is the "primary" index (from which the IR separation is derived) so if it goes out of focus
             // the other dot becomes primary, and the IR separation is negated.
-            if (SensorBarIndices[0] == -1 && SensorBarIndices[1] != -1)
+            if (this.SensorBarIndices[0] == -1 && this.SensorBarIndices[1] != -1)
             {
-                SensorBarIndices[0] = SensorBarIndices[1];
-                SensorBarIndices[1] = -1;
+                this.SensorBarIndices[0] = this.SensorBarIndices[1];
+                this.SensorBarIndices[1] = -1;
 
-                LastIRSeparation[0] *= -1;
-                LastIRSeparation[1] *= -1;
+                this.LastIRSeparation[0] *= -1;
+                this.LastIRSeparation[1] *= -1;
             }
 
-            if (SensorBarIndices[0] != -1 && SensorBarIndices[1] != -1)
+            if (this.SensorBarIndices[0] != -1 && this.SensorBarIndices[1] != -1)
             {
                 float[,] ret = new float[2, 3];
                 for (int x = 0; x < 2; x++)
                 {
                     for (int y = 0; y < 2; y++)
                     {
-                        ret[x, y] = _ir[SensorBarIndices[x], y];
+                        ret[x, y] = this._ir[this.SensorBarIndices[x], y];
                     }
                 }
 
-                ret[0, 2] = SensorBarIndices[0];
-                ret[1, 2] = SensorBarIndices[1];
+                ret[0, 2] = this.SensorBarIndices[0];
+                ret[1, 2] = this.SensorBarIndices[1];
 
-                LastIRSeparation[0] = ret[1, 0] - ret[0, 0];
-                LastIRSeparation[1] = ret[1, 1] - ret[0, 1];
+                this.LastIRSeparation[0] = ret[1, 0] - ret[0, 0];
+                this.LastIRSeparation[1] = ret[1, 1] - ret[0, 1];
 
                 return ret;
-            } else if (predict && SensorBarIndices[0] != -1) // We have enought data to predict (1 dot) and predicting was requested
+            } else if (predict && this.SensorBarIndices[0] != -1) // We have enought data to predict (1 dot) and predicting was requested
             {
                 float[,] ret = new float[2, 3];
-                ret[0, 0] = _ir[SensorBarIndices[0], 0];
-                ret[0, 1] = _ir[SensorBarIndices[0], 1];
-                ret[0, 2] = SensorBarIndices[0];
+                ret[0, 0] = this._ir[this.SensorBarIndices[0], 0];
+                ret[0, 1] = this._ir[this.SensorBarIndices[0], 1];
+                ret[0, 2] = this.SensorBarIndices[0];
 
-                ret[1, 0] = ret[0, 0] + LastIRSeparation[0];
-                ret[1, 1] = ret[0, 1] + LastIRSeparation[1];
+                ret[1, 0] = ret[0, 0] + this.LastIRSeparation[0];
+                ret[1, 1] = ret[0, 1] + this.LastIRSeparation[1];
                 ret[1, 2] = -1;
 
                 return ret;
             } else // We don't have enough data
             {
-                LastIRSeparation[0] = 0;
-                LastIRSeparation[1] = 0;
+                this.LastIRSeparation[0] = 0;
+                this.LastIRSeparation[1] = 0;
 
                 return new float[,] { { -1, -1, -1 }, { -1, -1, -1 } };
             }

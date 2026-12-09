@@ -9,6 +9,7 @@ public class RespawnBox : MonoBehaviour
 
     private void OnValidate()
     {
+        if (Application.isPlaying) return;
         if (this.trigger) return;
         this.trigger = GetComponent<BoxCollider>();
         this.trigger.isTrigger = true;

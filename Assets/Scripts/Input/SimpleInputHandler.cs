@@ -7,12 +7,14 @@ namespace Input
     /// <summary>
     /// A simple util script that lets you easily connect an input action to another component
     /// </summary>
-    public class SimpleInputHandler : BaseInputHandler
+    public class SimpleInputHandler : BaseInputHandler, IOnInputTriggered
     {
         [SerializeField] private bool triggerOnPerformed = true;
 
         [Header("Output"), Space]
-        [SerializeField] protected UnityEvent onActionTriggered;
+        [SerializeField] protected UnityEvent<InputEventData> onInputTriggered;
+        public UnityEvent<InputEventData> OnInputTriggered 
+        { get => this.onInputTriggered; set => this.onInputTriggered = value; }
 
         protected override void Start()
         {
@@ -38,6 +40,15 @@ namespace Input
             base.OnDestroy();
         }
 
-        private void HandleAction(InputAction.CallbackContext context) => this.onActionTriggered?.Invoke();
+        private void HandleAction(InputAction.CallbackContext context)
+        {
+            if (!this.ShouldTrigger) return;
+            this.onInputTriggered?.Invoke(new InputEventData
+            {
+                inputType = InputType.Pressed,
+                inputName = this.actionReference.action.name,
+                inputStartTime = Time.time,
+            });
+        }
     }
 }

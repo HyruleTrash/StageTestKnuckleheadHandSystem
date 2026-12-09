@@ -17,7 +17,7 @@ namespace WiimoteApi
         /// Up/Down:          +Z/-Z\n
         /// Left/Right:       +X/-X\n
         /// Forward/Backward: -Y/+Y\n
-        public ReadOnlyArray<int> accel { get { return _accel_readonly; } }
+        public ReadOnlyArray<int> accel { get { return this._accel_readonly; } }
         private ReadOnlyArray<int> _accel_readonly;
         private int[] _accel;
         
@@ -43,8 +43,8 @@ namespace WiimoteApi
         public AccelData(Wiimote Owner)
             : base(Owner)
         {
-            _accel = new int[3];
-            _accel_readonly = new ReadOnlyArray<int>(_accel);
+            this._accel = new int[3];
+            this._accel_readonly = new ReadOnlyArray<int>(this._accel);
         }
 
         public override bool InterpretData(byte[] data)
@@ -53,9 +53,9 @@ namespace WiimoteApi
 
             // Note: data[0 - 1] is the buttons data.  data[2 - 4] is the accel data.
             // Accel data and buttons data is interleaved to reduce packet size.
-            _accel[0] = ((int)data[2] << 2) | ((data[0] >> 5) & 0x03);
-            _accel[1] = ((int)data[3] << 2) | ((data[1] >> 5) & 0x01);
-            _accel[2] = ((int)data[4] << 2) | ((data[1] >> 6) & 0x01);
+            this._accel[0] = ((int)data[2] << 2) | ((data[0] >> 5) & 0x03);
+            this._accel[1] = ((int)data[3] << 2) | ((data[1] >> 5) & 0x01);
+            this._accel[2] = ((int)data[4] << 2) | ((data[1] >> 6) & 0x01);
 
             //for (int x = 0; x < 3; x++) _accel[x] -= 0x200; // center around zero.
             
@@ -72,12 +72,12 @@ namespace WiimoteApi
             if (data1 == null || data2 == null || data1.Length != 21 || data2.Length != 21)
                 return false;
 
-            _accel[0] = (int)data1[2] << 2;
-            _accel[1] = (int)data2[2] << 2;
-            _accel[2] =   (int)(((data1[0] & 0x60) >> 1) | 
-                                ((data1[1] & 0x60) << 1) | 
-                                ((data2[0] & 0x60) >> 5) | 
-                                ((data2[1] & 0x60) >> 3)) << 2;
+            this._accel[0] = (int)data1[2] << 2;
+            this._accel[1] = (int)data2[2] << 2;
+            this._accel[2] =   (int)(((data1[0] & 0x60) >> 1) | 
+                                     ((data1[1] & 0x60) << 1) | 
+                                     ((data2[0] & 0x60) >> 5) | 
+                                     ((data2[1] & 0x60) >> 3)) << 2;
 
             //for (int x = 0; x < 3; x++) _accel[x] -= 0x200; // center around zero.
 
@@ -90,8 +90,7 @@ namespace WiimoteApi
         /// \sa  accel_calib,  AccelCalibrationStep
         public void CalibrateAccel(AccelCalibrationStep step)
         {
-            for (int x = 0; x < 3; x++)
-                accel_calib[(int)step, x] = accel[x];
+            for (int x = 0; x < 3; x++) this.accel_calib[(int)step, x] = this.accel[x];
         }
 
         public float[] GetAccelZeroPoints()
@@ -99,9 +98,9 @@ namespace WiimoteApi
             float[] ret = new float[3];
             // For each axis, find the two steps that are not affected by gravity on that axis.
             // average these values together to get a final zero point.
-            ret[0] = ((float)accel_calib[0, 0] + (float)accel_calib[1, 0]) / 2f;
-            ret[1] = ((float)accel_calib[0, 1] + (float)accel_calib[2, 1]) / 2f;
-            ret[2] = ((float)accel_calib[1, 2] + (float)accel_calib[2, 2]) / 2f;
+            ret[0] = ((float)this.accel_calib[0, 0] + (float)this.accel_calib[1, 0]) / 2f;
+            ret[1] = ((float)this.accel_calib[0, 1] + (float)this.accel_calib[2, 1]) / 2f;
+            ret[2] = ((float)this.accel_calib[1, 2] + (float)this.accel_calib[2, 2]) / 2f;
             return ret;
         }
 
@@ -117,14 +116,14 @@ namespace WiimoteApi
         {
             float[] o = GetAccelZeroPoints();
 
-            float x_raw = accel[0];
-            float y_raw = accel[1];
-            float z_raw = accel[2];
+            float x_raw = this.accel[0];
+            float y_raw = this.accel[1];
+            float z_raw = this.accel[2];
 
             float[] ret = new float[3];
-            ret[0] = (x_raw - o[0]) / (accel_calib[2, 0] - o[0]);
-            ret[1] = (y_raw - o[1]) / (accel_calib[1, 1] - o[1]);
-            ret[2] = (z_raw - o[2]) / (accel_calib[0, 2] - o[2]);
+            ret[0] = (x_raw - o[0]) / (this.accel_calib[2, 0] - o[0]);
+            ret[1] = (y_raw - o[1]) / (this.accel_calib[1, 1] - o[1]);
+            ret[2] = (z_raw - o[2]) / (this.accel_calib[0, 2] - o[2]);
             return ret;
         }
     }

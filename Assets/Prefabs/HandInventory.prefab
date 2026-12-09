@@ -1,5 +1,107 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1682995025885768098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 262540261988816660}
+  - component: {fileID: 1546894648155013628}
+  - component: {fileID: 4945092553847647375}
+  - component: {fileID: 8785948675000508750}
+  - component: {fileID: 4594254399607125953}
+  m_Layer: 0
+  m_Name: Inputs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &262540261988816660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682995025885768098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1297505963977146751}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1546894648155013628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682995025885768098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
+  actionReference: {fileID: -7855530341444064037, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
+--- !u!114 &4945092553847647375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682995025885768098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
+  actionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
+  triggerOnPerformed: 1
+  onInputTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8785948675000508750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682995025885768098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
+  actionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
+  onInputTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4594254399607125953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682995025885768098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
+  actionReference: {fileID: -5709662149564730728, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
+  triggerOnPerformed: 1
+  onInputTriggered:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4553863703461900451
 GameObject:
   m_ObjectHideFlags: 0
@@ -14,6 +116,7 @@ GameObject:
   - component: {fileID: 4803358875294736825}
   - component: {fileID: 7643284914232534139}
   - component: {fileID: 5005185196934722519}
+  - component: {fileID: 8654172922187110894}
   m_Layer: 0
   m_Name: HandInventory
   m_TagString: Untagged
@@ -33,7 +136,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 262540261988816660}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1675736902167278262
@@ -64,9 +168,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ef223498b2ced46899ea8e0de83bde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentInventory
-  directionNormal: {x: 0, y: 0, z: 1}
-  inventoryUnieqeIdentifier: 
+  inventoryUniqueIdentifier: 
   currentEquip: {fileID: 0}
+  velocityTracker: {fileID: 0}
+  colliderController: {fileID: 0}
+  enableAfterSeconds: 1
   onEquip:
     m_PersistentCalls:
       m_Calls: []
@@ -86,7 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actions.PlayerPickup
   equipmentInventory: {fileID: 2320632651731633129}
-  playerInputHandler: {fileID: 5005185196934722519}
+  consumableInputHandler: {fileID: 0}
   pickupField:
     center: {x: 0, y: 0, z: 0.34}
     halfExtents: {x: 0.5, y: 0.5, z: 0.5}
@@ -107,7 +213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actions.PlayerLetGo
   equipmentInventory: {fileID: 2320632651731633129}
-  playerInputHandler: {fileID: 5005185196934722519}
+  consumableInputHandler: {fileID: 0}
 --- !u!114 &5005185196934722519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,3 +227,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
   actionReference: {fileID: -7855530341444064037, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
+--- !u!114 &8654172922187110894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4553863703461900451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09f0fc819db4f2428beeee5c2520b9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  equipmentInventoryRef: {fileID: 2320632651731633129}
+  useItemActionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  altUseItemActionReference: {fileID: -5709662149564730728, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  inputHandlerHolder: {fileID: 1682995025885768098}
+  getInputHandlers: 0
+  inputHandlers:
+  - {fileID: 1546894648155013628}
+  - {fileID: 4945092553847647375}
+  - {fileID: 8785948675000508750}
+  - {fileID: 4594254399607125953}

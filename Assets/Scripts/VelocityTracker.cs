@@ -7,44 +7,75 @@ using UnityEngine;
 /// </summary>
 public class VelocityTracker : MonoBehaviour
 {
-    private Vector3 previousPosition;
+    private struct VelocitySample
+    {
+        public Vector3 velocity;
+        public float timestamp;
+    }
+    
+    [SerializeField] private float maxHistoryInSeconds = 0.1f;
+    [SerializeField] private float minDeltaTime = 0.0001f;
 
     public Vector3 Velocity => AverageVelocity();
     public Vector3 MovementDirection => this.Velocity.sqrMagnitude > 0f ? this.Velocity.normalized : Vector3.zero;
     public float Speed => this.Velocity.magnitude;
     
+    private readonly List<VelocitySample> velocityHistory = new();
+    private Vector3 previousPosition;
     private Vector3 storedVelocity;
-    private float lastFrameTime;
+    private int lastFrame;
     
-    private readonly List<Vector3> velocityHistory = new();
-    [SerializeField] private int maxVelocityFrameHistory = 5;
 
     private void Start() => this.previousPosition = this.transform.position;
 
     private void Update()
     {
+        float dt = Time.deltaTime;
+        if (dt <= this.minDeltaTime) return;
+        
         Vector3 currentPosition = this.transform.position;
-        Vector3 velocity = Time.deltaTime > 0f ? (currentPosition - this.previousPosition) / Time.deltaTime : Vector3.zero;
-        
-        int capacity = Mathf.Max(1, this.maxVelocityFrameHistory);
-        while (this.velocityHistory.Count >= capacity) 
-            this.velocityHistory.RemoveAt(0);
-        
-        this.velocityHistory.Add(velocity);
+        Vector3 velocity = (currentPosition - this.previousPosition) / dt;
         this.previousPosition = currentPosition;
+        
+        this.velocityHistory.Add(new VelocitySample
+        {
+            velocity = velocity,
+            timestamp = Time.time
+        });
+        
+        PruneExpiredHistory(Time.time);
+        this.lastFrame = -1;
     }
-    
+
+    private void PruneExpiredHistory(float now)
+    {
+        float cutoff = now - Mathf.Max(0.01f, this.maxHistoryInSeconds);
+        int removeCount = 0;
+
+        while (removeCount < this.velocityHistory.Count && this.velocityHistory[removeCount].timestamp < cutoff)
+            removeCount++;
+
+        if (removeCount > 0) this.velocityHistory.RemoveRange(0, removeCount);
+    }
+
     private Vector3 AverageVelocity()
     {
-        if (Mathf.Approximately(this.lastFrameTime, Time.time)) return this.storedVelocity;
+        if (this.lastFrame == Time.frameCount) return this.storedVelocity;
+        PruneExpiredHistory(Time.time);
         
-        this.lastFrameTime = Time.time;
-        Vector3 result = Vector3.zero;
-            
-        Vector3 total = this.velocityHistory.Aggregate(Vector3.zero, (current, vel) => current + vel);
-        if (total.sqrMagnitude > 0f) result = total / this.velocityHistory.Count;
+        if (this.velocityHistory.Count == 0)
+        {
+            this.storedVelocity = Vector3.zero;
+            this.lastFrame = Time.frameCount;
+            return this.storedVelocity;
+        }
+        
+        Vector3 velocitySum = Vector3.zero;
+        for (int i = 0; i < this.velocityHistory.Count; i++) 
+            velocitySum += this.velocityHistory[i].velocity;
 
-        this.storedVelocity = result;
-        return result;
+        this.storedVelocity = velocitySum / this.velocityHistory.Count;
+        this.lastFrame = Time.frameCount;
+        return this.storedVelocity;
     }
 }

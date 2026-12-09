@@ -282,6 +282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   onActionTriggered:
     m_PersistentCalls:
       m_Calls:
@@ -310,6 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   onActionTriggered:
     m_PersistentCalls:
       m_Calls:
@@ -670,6 +672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
   actionReference: {fileID: -6556809766935140333, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   triggerOnPerformed: 1
   onActionTriggered:
     m_PersistentCalls:
@@ -918,6 +921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.InputActionToUnityEvent
   actionReference: {fileID: -2819681642354528063, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   triggerOnPerformed: 1
   onActionTriggered:
     m_PersistentCalls:
@@ -947,6 +951,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.InputActionToUnityEvent
   actionReference: {fileID: 5275157491036715200, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   triggerOnPerformed: 1
   onActionTriggered:
     m_PersistentCalls:
@@ -1253,6 +1258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   onActionTriggered:
     m_PersistentCalls:
       m_Calls:
@@ -1281,6 +1287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shouldTrigger: 1
   onActionTriggered:
     m_PersistentCalls:
       m_Calls:
@@ -1692,6 +1699,10 @@ PrefabInstance:
       propertyPath: playerBaseInputHandler
       value: 
       objectReference: {fileID: 5150352615152425950}
+    - target: {fileID: 5005185196934722519, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+      propertyPath: shouldTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7643284914232534139, guid: 2e907640642555c48a238ebf7293a692, type: 3}
       propertyPath: consumableInputHandler
       value: 
@@ -1771,7 +1782,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc1801202bad423db62d4b7fdbdf5e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
-  maxVelocityFrameHistory: 5
+  maxHistoryInSeconds: 0.1
+  minDeltaTime: 0.0001
 --- !u!114 &5150352615152425950 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5005185196934722519, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -3094,7 +3106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc1801202bad423db62d4b7fdbdf5e7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
-  maxVelocityFrameHistory: 5
+  maxHistoryInSeconds: 0.1
+  minDeltaTime: 0.0001
 --- !u!4 &9076020027685677636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}

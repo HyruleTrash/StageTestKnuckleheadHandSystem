@@ -1,8 +1,11 @@
+using Input;
+using UnityEngine;
+
 namespace Items.Gun
 {
     public interface IShootStrategy
     {
-        public bool RequiresRePress { get; set; }
+        InputType PreferredInputType { get; }
         
         /// <summary>
         /// Tries to use shoot strategy, with ammo clip and given properties
@@ -11,14 +14,15 @@ namespace Items.Gun
         /// <param name="blackboard">a list of properties that might be different per gun and shoot strat</param>
         void TryShoot(AmmoClip clip, ShotData shotData)
         {
-            if (!ShouldBulletFireThisFrame(clip, shotData)) return;
+            bool inputTypeCorrect = shotData.inputEventData.inputType == this.PreferredInputType || this.PreferredInputType == InputType.None;
+            if (!ShouldBulletFireThisFrame(clip, shotData) || !inputTypeCorrect) return;
 
             CalculateDamage(clip, shotData);
             SubtractAmmo(clip, shotData);
             
             DoShoot(clip, shotData);
         }
-
+        
         bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData);
         void CalculateDamage(AmmoClip clip, ShotData shotData);
         void SubtractAmmo(AmmoClip clip, ShotData shotData);

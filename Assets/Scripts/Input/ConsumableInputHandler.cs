@@ -10,10 +10,9 @@ namespace Input
     /// Inputs can be consumed.
     /// TODO: possible expansion here where each subscriber has a different priority?
     /// </summary>
-    [RequireComponent(typeof(EquipmentInventory))]
     public class ConsumableInputHandler : BaseInputHandler
     {
-        private readonly List<Func<bool>> onActionTriggered = new();
+        private readonly List<Func<InputEventData, bool>> onActionTriggered = new();
         
         protected override void Start()
         {
@@ -31,14 +30,19 @@ namespace Input
         
         private void HandleAction(InputAction.CallbackContext context)
         {
-            if (!this.isActiveAndEnabled) return;
-            foreach (Func<bool> action in this.onActionTriggered)
+            if (!this.ShouldTrigger) return;
+            foreach (Func<InputEventData, bool> action in this.onActionTriggered)
             {
-                if (action.Invoke()) break;
+                bool? result = action?.Invoke(new InputEventData
+                {
+                    inputName = this.actionReference.action.name,
+                    inputStartTime = Time.time,
+                });
+                if (result != null && result.Value) break;
             }
         }
         
         /// <param name="action">function must return a bool, when true it means the input was captured</param>
-        public void AddToOnActionTriggered(Func<bool> action) => this.onActionTriggered.Add(action);
+        public void AddToOnActionTriggered(Func<InputEventData, bool> action) => this.onActionTriggered.Add(action);
     }
 }

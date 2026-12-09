@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Input;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace Items.Gun
@@ -15,14 +16,11 @@ namespace Items.Gun
         [SerializeField] private float defaultDamage;
         [SerializeField] private int requiredAmmo;
         [SerializeField] protected float range = float.MaxValue;
-        [SerializeField] private bool requiresRePress;
-        public bool RequiresRePress
-        {
-            get => this.requiresRePress;
-            set => this.requiresRePress = value;
-        }
 
         [Space, SerializeField] protected UnityEvent<ShotData> onShot;
+        
+        [SerializeField] private InputType preferredInputType;
+        public InputType PreferredInputType => this.preferredInputType;
         
         private float lastShotTime;
 

@@ -37,26 +37,24 @@ namespace Items.ItemUtil
         private Quaternion previousRotation;
         private OffsetData currentOffset;
 
-        private void OnValidate()
+        protected override void OnValidate()
         {
+            if (Application.isPlaying) return;
+            base.OnValidate();
             bool found = this.offsets.Any(offset => offset.identifier == "default");
             if (!found) this.offsets.Add(new OffsetData("default", true, Vector3.zero, Quaternion.identity));
         }
 
-        private void Start()
+        public override void OnEquip(EquipmentInventory parent)
         {
-            base.OnEquipped.AddListener(OnEquipped);
-            base.OnUnEquipped.AddListener(OnUnEquipped);
-        }
-
-        private new void OnEquipped()
-        {
+            base.OnEquip(parent);
             this.previousRotation = this.transform.rotation;
             this.currentOffset = GetOffset(this.Parent.InventoryUniqueIdentifier);
         }
 
-        private new void OnUnEquipped()
+        public override void OnUnEquip()
         {
+            base.OnUnEquip();
             this.previousRotation = Quaternion.identity;
             this.currentOffset = null;
         }

@@ -3,34 +3,34 @@
     {
         public RegisterReadData(int Offset, int Size, ReadResponder Responder)
         {
-            _Offset = Offset;
-            _Size = Size;
-            _Buffer = new byte[Size];
-            _ExpectedOffset = Offset;
-            _Responder = Responder;
+            this._Offset = Offset;
+            this._Size = Size;
+            this._Buffer = new byte[Size];
+            this._ExpectedOffset = Offset;
+            this._Responder = Responder;
         }
 
         public int ExpectedOffset
         {
-            get { return _ExpectedOffset; }
+            get { return this._ExpectedOffset; }
         }
         private int _ExpectedOffset;
 
         public byte[] Buffer
         {
-            get { return _Buffer; }
+            get { return this._Buffer; }
         }
         private byte[] _Buffer;
 
         public int Offset
         {
-            get { return _Offset; }
+            get { return this._Offset; }
         }
         private int _Offset;
 
         public int Size
         {
-            get { return _Size; }
+            get { return this._Size; }
         }
         private int _Size;
 
@@ -38,21 +38,20 @@
 
         public bool AppendData(byte[] data)
         {
-            int start = _ExpectedOffset - _Offset;
+            int start = this._ExpectedOffset - this._Offset;
             int end = start + data.Length;
 
-            if (end > _Buffer.Length)
+            if (end > this._Buffer.Length)
                 return false;
 
             for (int x = start; x < end; x++)
             {
-                _Buffer[x] = data[x - start];
+                this._Buffer[x] = data[x - start];
             }
 
-            _ExpectedOffset += data.Length;
+            this._ExpectedOffset += data.Length;
 
-            if (_ExpectedOffset >= _Offset + _Size)
-                _Responder(_Buffer);
+            if (this._ExpectedOffset >= this._Offset + this._Size) this._Responder(this._Buffer);
 
             return true;
         }

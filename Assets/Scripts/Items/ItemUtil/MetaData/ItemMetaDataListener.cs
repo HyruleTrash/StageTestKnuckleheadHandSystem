@@ -26,6 +26,7 @@ namespace Items.ItemUtil.MetaData
 
         private void OnValidate()
         {
+            if (Application.isPlaying) return;
             if (this.trigger) return;
             this.trigger = GetComponent<Collider>();
             this.trigger.isTrigger = true;

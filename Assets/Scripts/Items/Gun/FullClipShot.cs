@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Input;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace Items.Gun
@@ -6,15 +7,10 @@ namespace Items.Gun
     public class FullClipShot : MonoBehaviour, IShootStrategy
     {
         [SerializeField] protected float range = float.MaxValue;
-        
-        [SerializeField] private bool requiresRePress;
-        public bool RequiresRePress
-        {
-            get => this.requiresRePress;
-            set => this.requiresRePress = value;
-        }
-        
         [Space, SerializeField] protected UnityEvent<ShotData> onShot;
+        
+        [SerializeField] private InputType preferredInputType;
+        public InputType PreferredInputType => this.preferredInputType;
 
         public bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData) => clip.CurrentAmmo > 0;
 

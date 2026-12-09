@@ -8,7 +8,7 @@ namespace WiimoteApi {
 		/// in both X and Y.
 		///
 		/// \sa GetLeftStick01()
-		public ReadOnlyArray<byte> lstick { get { return _lstick_readonly; } }
+		public ReadOnlyArray<byte> lstick { get { return this._lstick_readonly; } }
 		private ReadOnlyArray<byte> _lstick_readonly;
 		private byte[] _lstick;
 
@@ -20,7 +20,7 @@ namespace WiimoteApi {
 		///       stick (the left stick is in the range 0-63 while the right is 0-31).
 		///
 		/// \sa GetRightStick01()
-		public ReadOnlyArray<byte> rstick { get { return _rstick_readonly; } }
+		public ReadOnlyArray<byte> rstick { get { return this._rstick_readonly; } }
 		private ReadOnlyArray<byte> _rstick_readonly;
 		private byte[] _rstick;
 
@@ -28,121 +28,121 @@ namespace WiimoteApi {
 		/// data.  It is in the range 0-31 (with 0 being unpressed and 31 being fully pressed).
 		///
 		/// \sa rtrigger_range, ltrigger_switch, ltrigger_switch
-		public byte ltrigger_range { get { return _ltrigger_range; } }
+		public byte ltrigger_range { get { return this._ltrigger_range; } }
 		private byte _ltrigger_range;
 
 		/// Classic Controller right trigger analog value.  This is RAW (unprocessed) analog
 		/// data.  It is in the range 0-31 (with 0 being unpressed and 31 being fully pressed).
 		///
 		/// \sa ltrigger_range, rtrigger_switch, rtrigger_switch
-		public byte rtrigger_range { get { return _rtrigger_range; } }
+		public byte rtrigger_range { get { return this._rtrigger_range; } }
 		private byte _rtrigger_range;
 
 		/// Button: Left trigger (bottom out switch)
 		/// \sa rtrigger_switch, rtrigger_range, ltrigger_range
-		public bool ltrigger_switch { get { return _ltrigger_switch; } }
+		public bool ltrigger_switch { get { return this._ltrigger_switch; } }
 		private bool _ltrigger_switch;
 
 		/// Button: Right trigger (button out switch)
 		/// \sa ltrigger_switch, ltrigger_range, rtrigger_range
-		public bool rtrigger_switch { get { return _rtrigger_switch; } }
+		public bool rtrigger_switch { get { return this._rtrigger_switch; } }
 		private bool _rtrigger_switch;
 
 		/// Button: A
-		public bool a { get { return _a; } }
+		public bool a { get { return this._a; } }
 		private bool _a;
 
 		/// Button: B
-		public bool b { get { return _b; } }
+		public bool b { get { return this._b; } }
 		private bool _b;
 
 		/// Button: X
-		public bool x { get { return _x; } }
+		public bool x { get { return this._x; } }
 		private bool _x;
 
 		/// Button: Y
-		public bool y { get { return _y; } }
+		public bool y { get { return this._y; } }
 		private bool _y;
 
 		/// Button: + (plus)
-		public bool plus { get { return _plus; } }
+		public bool plus { get { return this._plus; } }
 		private bool _plus;
 
 		/// Button: - (minus)
-		public bool minus { get { return _minus; } }
+		public bool minus { get { return this._minus; } }
 		private bool _minus;
 
 		/// Button: home
-		public bool home { get { return _home; } }
+		public bool home { get { return this._home; } }
 		private bool _home;
 
 		/// Button:  ZL
-		public bool zl { get { return _zl; } }
+		public bool zl { get { return this._zl; } }
 		private bool _zl;
 
 		/// Button: ZR
-		public bool zr { get { return _zr; } }
+		public bool zr { get { return this._zr; } }
 		private bool _zr;
 
 		/// Button: D-Pad Up
-		public bool dpad_up { get { return _dpad_up; } }
+		public bool dpad_up { get { return this._dpad_up; } }
 		private bool _dpad_up;
 
 		/// Button: D-Pad Down
-		public bool dpad_down { get { return _dpad_down; } }
+		public bool dpad_down { get { return this._dpad_down; } }
 		private bool _dpad_down;
 
 		/// Button: D-Pad Left
-		public bool dpad_left { get { return _dpad_left; } }
+		public bool dpad_left { get { return this._dpad_left; } }
 		private bool _dpad_left;
 
 		/// Button: D-Pad Right
-		public bool dpad_right { get { return _dpad_right; } }
+		public bool dpad_right { get { return this._dpad_right; } }
 		private bool _dpad_right;
 
 		public ClassicControllerData(Wiimote owner) : base(owner) {
-			_lstick = new byte[2];
-			_lstick_readonly = new ReadOnlyArray<byte>(_lstick);
+			this._lstick = new byte[2];
+			this._lstick_readonly = new ReadOnlyArray<byte>(this._lstick);
 
-			_rstick = new byte[2];
-			_rstick_readonly = new ReadOnlyArray<byte>(_rstick);
+			this._rstick = new byte[2];
+			this._rstick_readonly = new ReadOnlyArray<byte>(this._rstick);
 		}
 
 		public override bool InterpretData(byte[] data) {
 			if(data == null || data.Length < 6)
 				return false;
 
-			_lstick[0] = (byte)(data[0] & 0x3f);
-			_lstick[1] = (byte)(data[1] & 0x3f);
+			this._lstick[0] = (byte)(data[0] & 0x3f);
+			this._lstick[1] = (byte)(data[1] & 0x3f);
 
-			_rstick[0] = (byte)(((data[0] & 0xc0) >> 3) |
-								((data[1] & 0xc0) >> 5) |
-								((data[2] & 0x80) >> 7));
-			_rstick[1] = (byte)(data[2] & 0x1f);
+			this._rstick[0] = (byte)(((data[0] & 0xc0) >> 3) |
+			                         ((data[1] & 0xc0) >> 5) |
+			                         ((data[2] & 0x80) >> 7));
+			this._rstick[1] = (byte)(data[2] & 0x1f);
 
-			_ltrigger_range = (byte)(((data[2] & 0x60) >> 2) |
-								((data[3] & 0xe0) >> 5));
+			this._ltrigger_range = (byte)(((data[2] & 0x60) >> 2) |
+			                              ((data[3] & 0xe0) >> 5));
 
-			_rtrigger_range = (byte)(data[3] & 0x1f);
+			this._rtrigger_range = (byte)(data[3] & 0x1f);
 
 			// Bit is zero when pressed, one when up.  This is really weird so I reverse
 			// the bit with !=
-			_dpad_right 	 = (data[4] & 0x80) != 0x80;
-			_dpad_down  	 = (data[4] & 0x40) != 0x40;
-			_ltrigger_switch = (data[4] & 0x20) != 0x20;
-			_minus 			 = (data[4] & 0x10) != 0x10;
-			_home 			 = (data[4] & 0x08) != 0x08;
-			_plus			 = (data[4] & 0x04) != 0x04;
-			_rtrigger_switch = (data[4] & 0x02) != 0x02;
+			this._dpad_right 	 = (data[4] & 0x80) != 0x80;
+			this._dpad_down  	 = (data[4] & 0x40) != 0x40;
+			this._ltrigger_switch = (data[4] & 0x20) != 0x20;
+			this._minus 			 = (data[4] & 0x10) != 0x10;
+			this._home 			 = (data[4] & 0x08) != 0x08;
+			this._plus			 = (data[4] & 0x04) != 0x04;
+			this._rtrigger_switch = (data[4] & 0x02) != 0x02;
 
-			_zl 			 = (data[5] & 0x80) != 0x80;
-			_b 				 = (data[5] & 0x40) != 0x40;
-			_y 				 = (data[5] & 0x20) != 0x20;
-			_a 				 = (data[5] & 0x10) != 0x10;
-			_x 				 = (data[5] & 0x08) != 0x08;
-			_zr 			 = (data[5] & 0x04) != 0x04;
-			_dpad_left		 = (data[5] & 0x02) != 0x02;
-			_dpad_up		 = (data[5] & 0x01) != 0x01;
+			this._zl 			 = (data[5] & 0x80) != 0x80;
+			this._b 				 = (data[5] & 0x40) != 0x40;
+			this._y 				 = (data[5] & 0x20) != 0x20;
+			this._a 				 = (data[5] & 0x10) != 0x10;
+			this._x 				 = (data[5] & 0x08) != 0x08;
+			this._zr 			 = (data[5] & 0x04) != 0x04;
+			this._dpad_left		 = (data[5] & 0x02) != 0x02;
+			this._dpad_up		 = (data[5] & 0x01) != 0x01;
 
 			return true;
 		}
@@ -154,7 +154,7 @@ namespace WiimoteApi {
 		public float[] GetLeftStick01() {
 			float[] ret = new float[2];
 			for(int x=0;x<2;x++) {
-				ret[x] = lstick[x];
+				ret[x] = this.lstick[x];
 				ret[x] /= 63;
 			}
 			return ret;
@@ -170,7 +170,7 @@ namespace WiimoteApi {
 		public float[] GetRightStick01() {
 			float[] ret = new float[2];
 			for(int x=0;x<2;x++) {
-				ret[x] = rstick[x];
+				ret[x] = this.rstick[x];
 				ret[x] /= 31;
 			}
 			return ret;

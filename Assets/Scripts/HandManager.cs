@@ -19,17 +19,53 @@ public class HandManager : MonoBehaviour
         public EquipmentInventory inventory;
         public BaseInputHandler[] playerHandInputs;
     }
-    
+
+#if UNITY_EDITOR
+    [Header("Debug parameters"), SerializeField]
+    private GameObject leftShoulder;
     [SerializeField]
+    private GameObject rightShoulder;
+    [SerializeField]
+    private bool genHands;
+#endif
+    
+    [Header("Hands"), SerializeField]
     private Hand leftHand;
     [SerializeField]
     private Hand rightHand;
 
     private void OnValidate()
     {
+        if (Application.isPlaying) return;
         if (this.leftHand.active && this.rightHand.active)
             this.leftHand.active = false;
+#if UNITY_EDITOR
+        if (this.genHands)
+            DebugGenHands();
+#endif
     }
+
+#if UNITY_EDITOR
+    private void DebugGenHands()
+    {
+        this.genHands = false;
+        Hand GenHand(GameObject shoulder)
+        {
+            Hand result = new()
+            {
+                shoulder = shoulder.GetComponentInChildren<WiiremoteTiltGameObject>(),
+                inventory = shoulder.GetComponentInChildren<EquipmentInventory>(),
+                playerHandInputs = shoulder.GetComponentsInChildren<BaseInputHandler>()
+            };
+
+            return result;
+        }
+        
+        this.leftHand = GenHand(this.leftShoulder);
+        this.rightHand = GenHand(this.rightShoulder);
+        this.rightHand.active = true;
+    }
+#endif
 
     private void Start()
     {
@@ -65,7 +101,7 @@ public class HandManager : MonoBehaviour
         hand.active = false;
         hand.shoulder.enabled = false;
         hand.inventory.enabled = false;
-        Array.ForEach(hand.playerHandInputs, input => input.enabled = false);
+        Array.ForEach(hand.playerHandInputs, input => input.DisableHandler());
     }
 
     private static void ActivateHand(Hand hand)
@@ -73,6 +109,6 @@ public class HandManager : MonoBehaviour
         hand.active = true;
         hand.shoulder.enabled = true;
         hand.inventory.enabled = true;
-        Array.ForEach(hand.playerHandInputs, input => input.enabled = true);
+        Array.ForEach(hand.playerHandInputs, input => input.EnableHandler());
     }
 }

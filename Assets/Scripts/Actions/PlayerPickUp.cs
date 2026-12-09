@@ -1,4 +1,5 @@
 ﻿using System;
+using Input;
 using Items.ItemUtil;
 using UnityEngine;
 
@@ -30,6 +31,7 @@ namespace Actions
         
         private void OnValidate()
         {
+            if (Application.isPlaying) return;
             Quaternion q = this.pickupField.orientation;
             float sqrMag = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
             this.pickupField.orientation = sqrMag < 1e-6f ? Quaternion.identity : q.normalized;
@@ -43,7 +45,7 @@ namespace Actions
 
         private void OnUnEquip() => this.enabled = true;
 
-        private bool OnTryPickup()
+        private bool OnTryPickup(InputEventData eventData)
         {
             if (!this.equipmentInventory.CanEquip || !this.enabled) return false;
             

@@ -18,6 +18,7 @@ public class ColliderController : MonoBehaviour
     
     private void OnValidate()
     {
+        if (Application.isPlaying) return;
         if (!this.shouldRetrieveColliders) return;
         this.shouldRetrieveColliders = false;
 

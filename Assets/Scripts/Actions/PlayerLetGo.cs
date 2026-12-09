@@ -1,4 +1,6 @@
-﻿namespace Actions
+﻿using Input;
+
+namespace Actions
 {
     /// <summary>
     /// Action called when the player tries to let go of an equipable
@@ -14,7 +16,7 @@
 
         private void OnEquip() => this.enabled = true;
 
-        private bool OnTryLetGo()
+        private bool OnTryLetGo(InputEventData eventData)
         {
             if (this.equipmentInventory.CanEquip || !this.enabled) return false;
             this.equipmentInventory.UnEquip();

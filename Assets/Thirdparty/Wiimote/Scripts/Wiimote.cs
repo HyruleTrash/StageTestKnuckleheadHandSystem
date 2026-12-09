@@ -15,7 +15,7 @@ public class Wiimote
     public bool RumbleOn = false;
 
     /// Accelerometer data component
-    public AccelData     Accel      { get { return _Accel; } }
+    public AccelData     Accel      { get { return this._Accel; } }
     private AccelData   _Accel;
 
     /// If a Nunchuck is currently connected to the Wii Remote's extension port,
@@ -25,8 +25,8 @@ public class Wiimote
     /// \sa current_ext
     public NunchuckData Nunchuck {
         get {
-            if(current_ext == ExtensionController.NUNCHUCK)
-                return (NunchuckData)_Extension;
+            if(this.current_ext == ExtensionController.NUNCHUCK)
+                return (NunchuckData)this._Extension;
             return null;
         }
     }
@@ -38,8 +38,8 @@ public class Wiimote
     /// \sa current_ext
     public ClassicControllerData ClassicController {
         get {
-            if(current_ext == ExtensionController.CLASSIC)
-                return (ClassicControllerData)_Extension;
+            if(this.current_ext == ExtensionController.CLASSIC)
+                return (ClassicControllerData)this._Extension;
             return null;
         }
     }
@@ -52,8 +52,8 @@ public class Wiimote
     /// \sa current_ext, wmp_attached, ActivateWiiMotionPlus()
     public MotionPlusData MotionPlus {
         get {
-            if(current_ext == ExtensionController.MOTIONPLUS)
-                return (MotionPlusData)_Extension;
+            if(this.current_ext == ExtensionController.MOTIONPLUS)
+                return (MotionPlusData)this._Extension;
             return null;
         }
     }
@@ -65,8 +65,8 @@ public class Wiimote
     /// \sa current_ext
     public WiiUProData WiiUPro {
         get {
-            if(current_ext == ExtensionController.WIIU_PRO)
-                return (WiiUProData)_Extension;
+            if(this.current_ext == ExtensionController.WIIU_PRO)
+                return (WiiUProData)this._Extension;
             return null;
         }
     }
@@ -78,8 +78,8 @@ public class Wiimote
 	/// \sa current_ext
 	public GuitarData Guitar {
 		get {
-			if(current_ext == ExtensionController.GUITAR)
-				return (GuitarData)_Extension;
+			if(this.current_ext == ExtensionController.GUITAR)
+				return (GuitarData)this._Extension;
 			return null;
 		}
 	}
@@ -87,31 +87,31 @@ public class Wiimote
     private WiimoteData _Extension;
 
     /// Button data component.
-    public ButtonData    Button     { get { return _Button; } }
+    public ButtonData    Button     { get { return this._Button; } }
     private ButtonData  _Button;
     /// IR data component.
-    public IRData        Ir         { get { return _Ir; } }
+    public IRData        Ir         { get { return this._Ir; } }
     private IRData      _Ir;
     /// Status info data component.
-    public StatusData    Status     { get { return _Status; } }
+    public StatusData    Status     { get { return this._Status; } }
     private StatusData  _Status;
 
     /// A pointer representing HIDApi's low-level device handle to this
     /// Wii Remote.  Use this when interfacing directly with HIDApi.
-    public IntPtr hidapi_handle { get { return _hidapi_handle; } }
+    public IntPtr hidapi_handle { get { return this._hidapi_handle; } }
     private IntPtr _hidapi_handle = IntPtr.Zero;
 
     /// The RAW (unprocessesed) extension data reported by the Wii Remote.  This could
     /// be used for debugging new / undocumented extension controllers.
-    public ReadOnlyArray<byte> RawExtension { get { return _RawExtension; } }
+    public ReadOnlyArray<byte> RawExtension { get { return this._RawExtension; } }
     private ReadOnlyArray<byte> _RawExtension = null;
 
     /// The low-level bluetooth HID path of this Wii Remote.  Use this
     /// when interfacing directly with HIDApi.
-    public string hidapi_path { get { return _hidapi_path; } }
+    public string hidapi_path { get { return this._hidapi_path; } }
     private string _hidapi_path;
 
-    public WiimoteType Type { get { return _Type; } }
+    public WiimoteType Type { get { return this._Type; } }
     private WiimoteType _Type;
 
     private RegisterReadData CurrentReadData = null;
@@ -123,13 +123,13 @@ public class Wiimote
     /// has NOT BEEN ACTIVATED.  When the WMP is activated this value is
     /// false.  This is only updated when WMP state is requested from
     /// Wii Remote registers (see: RequestIdentifyWiiMotionPlus())
-    public bool wmp_attached { get { return _wmp_attached; } }
+    public bool wmp_attached { get { return this._wmp_attached; } }
     private bool _wmp_attached = false;
 
     /// The current extension connected to the Wii Remote.  This is only updated
     /// when the Wii Remote reports an extension change (this should update
     /// automatically).
-    public ExtensionController current_ext { get { return _current_ext; } }
+    public ExtensionController current_ext { get { return this._current_ext; } }
     private ExtensionController _current_ext = ExtensionController.NONE;
 
 
@@ -140,15 +140,15 @@ public class Wiimote
 
     public Wiimote(IntPtr hidapi_handle, string hidapi_path, WiimoteType Type)
     {
-        _hidapi_handle  = hidapi_handle;
-        _hidapi_path    = hidapi_path;
-        _Type    = Type;
+        this._hidapi_handle  = hidapi_handle;
+        this._hidapi_path    = hidapi_path;
+        this._Type    = Type;
 
-        _Accel  = new AccelData(this);
-        _Button = new ButtonData(this);
-        _Ir     = new IRData(this);
-        _Status = new StatusData(this);
-        _Extension = null;
+        this._Accel  = new AccelData(this);
+        this._Button = new ButtonData(this);
+        this._Ir     = new IRData(this);
+        this._Status = new StatusData(this);
+        this._Extension = null;
 
         //RequestIdentifyWiiMotionPlus(); // why not?
     }
@@ -159,12 +159,12 @@ public class Wiimote
     {
         if (data.Length != ID_InactiveMotionPlus.Length)
         {
-            _wmp_attached = false;
+            this._wmp_attached = false;
             return;
         }
 
         if (data[0] == 0x01)                    // This is a weird inconsistency with some Wii Remote Pluses.  They don't have the -TR suffix
-            _Type = WiimoteType.WIIMOTEPLUS;    // or a different PID as an identifier.  Instead they have a different WMP extension identifier.
+            this._Type = WiimoteType.WIIMOTEPLUS;    // or a different PID as an identifier.  Instead they have a different WMP extension identifier.
                                                 // It occurs on some of the oldest Wii Remote Pluses available (pre-2012).
 
         for (int x = 0; x < data.Length; x++)
@@ -176,11 +176,12 @@ public class Wiimote
             // [x != 0] is necessary due to the inconsistency noted above.
             if (x != 4 && x != 0 && data[x] != ID_InactiveMotionPlus[x])
             {
-                _wmp_attached = false;
+                this._wmp_attached = false;
                 return;
             }
         }
-        _wmp_attached = true;
+
+        this._wmp_attached = true;
     }
 
     private const long ID_ActiveMotionPlus          = 0x0000A4200405;
@@ -206,54 +207,49 @@ public class Wiimote
         // Disregard bytes 0 and 5 - see RespondIdentifyWiiMotionPlus()
         if ((val | 0xff000000ff00) == (ID_ActiveMotionPlus | 0xff000000ff00))
         {
-            _current_ext = ExtensionController.MOTIONPLUS;
-            if(_Extension == null || _Extension.GetType() != typeof(MotionPlusData))
-                _Extension = new MotionPlusData(this);
+            this._current_ext = ExtensionController.MOTIONPLUS;
+            if(this._Extension == null || this._Extension.GetType() != typeof(MotionPlusData)) this._Extension = new MotionPlusData(this);
         }
         else if (val == ID_ActiveMotionPlus_Nunchuck)
         {
-            _current_ext = ExtensionController.MOTIONPLUS_NUNCHUCK;
-            _Extension = null;
+            this._current_ext = ExtensionController.MOTIONPLUS_NUNCHUCK;
+            this._Extension = null;
         }
         else if (val == ID_ActiveMotionPlus_Classic)
         {
-            _current_ext = ExtensionController.MOTIONPLUS_CLASSIC;
-            _Extension = null;
+            this._current_ext = ExtensionController.MOTIONPLUS_CLASSIC;
+            this._Extension = null;
         }
         else if (val == ID_ClassicPro)
         {
-            _current_ext = ExtensionController.CLASSIC_PRO;
-            _Extension = null;
+            this._current_ext = ExtensionController.CLASSIC_PRO;
+            this._Extension = null;
         }
         else if (val == ID_Nunchuck || val == ID_Nunchuck2)
         {
-            _current_ext = ExtensionController.NUNCHUCK;
-            if (_Extension == null || _Extension.GetType() != typeof(NunchuckData))
-                _Extension = new NunchuckData(this);
+            this._current_ext = ExtensionController.NUNCHUCK;
+            if (this._Extension == null || this._Extension.GetType() != typeof(NunchuckData)) this._Extension = new NunchuckData(this);
         }
         else if (val == ID_Classic)
         {
-            _current_ext = ExtensionController.CLASSIC;
-            if (_Extension == null || _Extension.GetType() != typeof(ClassicControllerData))
-                _Extension = new ClassicControllerData(this);
+            this._current_ext = ExtensionController.CLASSIC;
+            if (this._Extension == null || this._Extension.GetType() != typeof(ClassicControllerData)) this._Extension = new ClassicControllerData(this);
         }
         else if (val == ID_WiiUPro)
         {
-            _current_ext = ExtensionController.WIIU_PRO;
-            _Type = WiimoteType.PROCONTROLLER;
-            if (_Extension == null || _Extension.GetType() != typeof(WiiUProData))
-                _Extension = new WiiUProData(this);
+            this._current_ext = ExtensionController.WIIU_PRO;
+            this._Type = WiimoteType.PROCONTROLLER;
+            if (this._Extension == null || this._Extension.GetType() != typeof(WiiUProData)) this._Extension = new WiiUProData(this);
         }
 		else if (val == ID_Guitar)
 		{
-			_current_ext = ExtensionController.GUITAR;
-			if (_Extension == null || _Extension.GetType() != typeof(GuitarData))
-				_Extension = new GuitarData(this);
+            this._current_ext = ExtensionController.GUITAR;
+			if (this._Extension == null || this._Extension.GetType() != typeof(GuitarData)) this._Extension = new GuitarData(this);
 		}
         else
         {
-            _current_ext = ExtensionController.NONE;
-            _Extension = null;
+            this._current_ext = ExtensionController.NONE;
+            this._Extension = null;
         }
     }
 
@@ -371,17 +367,16 @@ public class Wiimote
         res = SendRegisterWriteRequest(RegisterType.CONTROL, 0xA600FE, new byte[] { 0x04 });
         if (res < 0) return false;
 
-        _current_ext = ExtensionController.MOTIONPLUS;
-        if (_Extension == null || _Extension.GetType() != typeof(MotionPlusData))
-            _Extension = new MotionPlusData(this);
-        ExpectingWiiMotionPlusSwitch = true;
+        this._current_ext = ExtensionController.MOTIONPLUS;
+        if (this._Extension == null || this._Extension.GetType() != typeof(MotionPlusData)) this._Extension = new MotionPlusData(this);
+        this.ExpectingWiiMotionPlusSwitch = true;
 
         return true;
     }
 
     public bool DeactivateWiiMotionPlus()
     {
-        if (current_ext != ExtensionController.MOTIONPLUS && current_ext != ExtensionController.MOTIONPLUS_CLASSIC && current_ext != ExtensionController.MOTIONPLUS_NUNCHUCK)
+        if (this.current_ext != ExtensionController.MOTIONPLUS && this.current_ext != ExtensionController.MOTIONPLUS_CLASSIC && this.current_ext != ExtensionController.MOTIONPLUS_NUNCHUCK)
             Debug.LogWarning("There is a request to deactivate the Wii Motion Plus even though it has not been activated!  Trying anyway.");
         int res = SendRegisterWriteRequest(RegisterType.CONTROL, 0xA400F0, new byte[] { 0x55 });
         return res > 0;
@@ -394,7 +389,7 @@ public class Wiimote
     /// If there is no extension connected, undefined behavior may occur on the Wii Remote.
     private bool ActivateExtension()
     {
-        if (!Status.ext_connected)
+        if (!this.Status.ext_connected)
             Debug.LogWarning("There is a request to activate an Extension controller even though it has not been confirmed to exist!  Trying anyway.");
 
         // 1. Initialize the Extension by writing 0x55 to register 0xA400F0
@@ -427,10 +422,10 @@ public class Wiimote
         for (int x = 0; x < data.Length; x++)
             final[x + 1] = data[x];
 
-        if (RumbleOn)
+        if (this.RumbleOn)
             final[1] |= 0x01;
 
-        int res = WiimoteManager.SendRaw(hidapi_handle, final);
+        int res = WiimoteManager.SendRaw(this.hidapi_handle, final);
 
         if (res < -1) Debug.LogError("Incorrect Input to HIDAPI.  No data has been sent.");
 
@@ -471,9 +466,9 @@ public class Wiimote
             return -2;
         }
 
-        last_report_type = mode;
+        this.last_report_type = mode;
 
-        ExpectingSecondInterleavedPacket = false;
+        this.ExpectingSecondInterleavedPacket = false;
 
         return SendWithType(OutputDataType.DATA_REPORT_MODE, new byte[] { 0x00, (byte)mode });
     }
@@ -512,7 +507,7 @@ public class Wiimote
     /// This will update the data in Status when the Wii Remote reports back.
     public int SendStatusInfoRequest()
     {
-        expecting_status_report = true;
+        this.expecting_status_report = true;
         return SendWithType(OutputDataType.STATUS_INFO_REQUEST, new byte[] { 0x00 });
     }
 
@@ -534,14 +529,14 @@ public class Wiimote
     /// If you use this incorrectly (for example, if you attempt to read from an invalid block of data), \c Responder will not be called.
     public int SendRegisterReadRequest(RegisterType type, int offset, int size, ReadResponder Responder)
     {
-        if (CurrentReadData != null)
+        if (this.CurrentReadData != null)
         {
             Debug.LogWarning("Aborting read request; There is already a read request pending!");
             return -2;
         }
 
 
-        CurrentReadData = new RegisterReadData(offset, size, Responder);
+        this.CurrentReadData = new RegisterReadData(offset, size, Responder);
 
         byte address_select = (byte)type;
         byte[] offsetArr = IntToBigEndian(offset, 3);
@@ -605,7 +600,7 @@ public class Wiimote
     public int ReadWiimoteData()
     {
         byte[] buf = new byte[22];
-        int status = WiimoteManager.RecieveRaw(hidapi_handle, buf);
+        int status = WiimoteManager.RecieveRaw(this.hidapi_handle, buf);
         if (status <= 0) return status; // Either there is some sort of error or we haven't recieved anything
 
         int typesize = GetInputDataTypeSize((InputDataType)buf[0]);
@@ -629,48 +624,47 @@ public class Wiimote
                 byte flags = data[2];
                 byte battery_level = data[5];
 
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
-                bool old_ext_connected = Status.ext_connected;
+                bool old_ext_connected = this.Status.ext_connected;
 
                 byte[] total = new byte[] { flags, battery_level };
-                Status.InterpretData(total);
+                this.Status.InterpretData(total);
 
-                if (expecting_status_report)
+                if (this.expecting_status_report)
                 {
-                    expecting_status_report = false;
+                    this.expecting_status_report = false;
                 }
                 else                                        // We haven't requested any data report type, meaning a controller has connected.
                 {
-                    SendDataReportMode(last_report_type);   // If we don't update the data report mode, no updates will be sent
+                    SendDataReportMode(this.last_report_type);   // If we don't update the data report mode, no updates will be sent
                 }
 
-                if (Status.ext_connected != old_ext_connected && Type != WiimoteType.PROCONTROLLER)
+                if (this.Status.ext_connected != old_ext_connected && this.Type != WiimoteType.PROCONTROLLER)
                 {
-                    if (Status.ext_connected)                // The Wii Remote doesn't allow reading from the extension identifier
+                    if (this.Status.ext_connected)                // The Wii Remote doesn't allow reading from the extension identifier
                     {                                        // when nothing is connected.
                         Debug.Log("An extension has been connected.");
-                        if (current_ext != ExtensionController.MOTIONPLUS)
+                        if (this.current_ext != ExtensionController.MOTIONPLUS)
                         {
                             ActivateExtension();
                             RequestIdentifyExtension();         // Identify what extension was connected.
                         }
                         else
-                            ExpectingWiiMotionPlusSwitch = false;
+                            this.ExpectingWiiMotionPlusSwitch = false;
                     }
                     else
                     {
-                        if (!ExpectingWiiMotionPlusSwitch)
-                            _current_ext = ExtensionController.NONE;
+                        if (!this.ExpectingWiiMotionPlusSwitch) this._current_ext = ExtensionController.NONE;
                         Debug.Log("An extension has been disconnected.");
                     }
                 }
                 break;
             case InputDataType.READ_MEMORY_REGISTERS: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
-                if (CurrentReadData == null)
+                if (this.CurrentReadData == null)
                 {
                     Debug.LogWarning("Recived Register Read Report when none was expected.  Ignoring.");
                     return status;
@@ -682,138 +676,131 @@ public class Wiimote
                 // Offset 0xa600fa is for the Wii Motion Plus.  This error code can be expected behavior in this case.
                 if (error == 0x07)
                 {
-                    if(CurrentReadData.Offset != 0xa600fa)
-                        Debug.LogError("Wiimote reports Read Register error 7: Attempting to read from a write-only register ("+CurrentReadData.Offset.ToString("x")+").  Aborting read.");
+                    if(this.CurrentReadData.Offset != 0xa600fa)
+                        Debug.LogError("Wiimote reports Read Register error 7: Attempting to read from a write-only register ("+ this.CurrentReadData.Offset.ToString("x")+").  Aborting read.");
 
-                    CurrentReadData = null;
+                    this.CurrentReadData = null;
                     return status;
                 }
                 // lowOffset is reversed because the Wii Remote reports are in Big Endian order
                 ushort lowOffset = BitConverter.ToUInt16(new byte[] { data[4], data[3] }, 0);
-                ushort expected = (ushort)CurrentReadData.ExpectedOffset;
+                ushort expected = (ushort)this.CurrentReadData.ExpectedOffset;
                 if (expected != lowOffset)
                     Debug.LogWarning("Expected Register Read Offset (" + expected + ") does not match reported offset from Wii Remote (" + lowOffset + ")");
                 byte[] read = new byte[size];
                 for (int x = 0; x < size; x++)
                     read[x] = data[x + 5];
 
-                CurrentReadData.AppendData(read);
-                if (CurrentReadData.ExpectedOffset >= CurrentReadData.Offset + CurrentReadData.Size)
-                    CurrentReadData = null;
+                this.CurrentReadData.AppendData(read);
+                if (this.CurrentReadData.ExpectedOffset >= this.CurrentReadData.Offset + this.CurrentReadData.Size) this.CurrentReadData = null;
 
                 break;
             case InputDataType.ACKNOWLEDGE_OUTPUT_REPORT:
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
                 // TODO: doesn't do any actual error handling, or do any special code about acknowledging the output report.
                 break;
             case InputDataType.REPORT_BUTTONS: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
                 break;
             case InputDataType.REPORT_BUTTONS_ACCEL: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 accel = new byte[] { data[0], data[1], data[2], data[3], data[4] };
-                Accel.InterpretData(accel);
+                this.Accel.InterpretData(accel);
                 break;
             case InputDataType.REPORT_BUTTONS_EXT8: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 ext = new byte[8];
                 for (int x = 0; x < ext.Length; x++)
                     ext[x] = data[x + 2];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_BUTTONS_ACCEL_IR12: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 accel = new byte[] { data[0], data[1], data[2], data[3], data[4] };
-                Accel.InterpretData(accel);
+                this.Accel.InterpretData(accel);
 
                 ir = new byte[12];
                 for (int x = 0; x < 12; x++)
                     ir[x] = data[x + 5];
-                Ir.InterpretData(ir);
+                this.Ir.InterpretData(ir);
                 break;
             case InputDataType.REPORT_BUTTONS_EXT19: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 ext = new byte[19];
                 for (int x = 0; x < ext.Length; x++)
                     ext[x] = data[x + 2];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_BUTTONS_ACCEL_EXT16: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 accel = new byte[] { data[0], data[1], data[2], data[3], data[4] };
-                Accel.InterpretData(accel);
+                this.Accel.InterpretData(accel);
 
                 ext = new byte[16];
                 for (int x = 0; x < ext.Length; x++)
                     ext[x] = data[x + 5];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_BUTTONS_IR10_EXT9: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 ir = new byte[10];
                 for (int x = 0; x < 10; x++)
                     ir[x] = data[x + 2];
-                Ir.InterpretData(ir);
+                this.Ir.InterpretData(ir);
 
                 ext = new byte[9];
                 for (int x = 0; x < 9; x++)
                     ext[x] = data[x + 12];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_BUTTONS_ACCEL_IR10_EXT6: // done.
                 buttons = new byte[] { data[0], data[1] };
-                Button.InterpretData(buttons);
+                this.Button.InterpretData(buttons);
 
                 accel = new byte[] { data[0], data[1], data[2], data[3], data[4] };
-                Accel.InterpretData(accel);
+                this.Accel.InterpretData(accel);
 
                 ir = new byte[10];
                 for (int x = 0; x < 10; x++)
                     ir[x] = data[x + 5];
-                Ir.InterpretData(ir);
+                this.Ir.InterpretData(ir);
 
                 ext = new byte[6];
                 for (int x = 0; x < 6; x++)
                     ext[x] = data[x + 15];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_EXT21: // done.
                 ext = new byte[21];
                 for (int x = 0; x < ext.Length; x++)
                     ext[x] = data[x];
 
-                if (_Extension != null)
-                    _Extension.InterpretData(ext);
+                if (this._Extension != null) this._Extension.InterpretData(ext);
                 break;
             case InputDataType.REPORT_INTERLEAVED:
-                if (!ExpectingSecondInterleavedPacket)
+                if (!this.ExpectingSecondInterleavedPacket)
                 {
-                    ExpectingSecondInterleavedPacket = true;
-                    InterleavedDataBuffer = data;
+                    this.ExpectingSecondInterleavedPacket = true;
+                    this.InterleavedDataBuffer = data;
                 } else if(WiimoteManager.Debug_Messages) {
                     Debug.LogWarning(
                         "Recieved two REPORT_INTERLEAVED ("+InputDataType.REPORT_INTERLEAVED.ToString("x")+") reports in a row!  "
@@ -823,24 +810,24 @@ public class Wiimote
                 
                 break;
             case InputDataType.REPORT_INTERLEAVED_ALT:
-                if (ExpectingSecondInterleavedPacket)
+                if (this.ExpectingSecondInterleavedPacket)
                 {
-                    ExpectingSecondInterleavedPacket = false;
+                    this.ExpectingSecondInterleavedPacket = false;
 
                     buttons = new byte[] { data[0], data[1] };
-                    Button.InterpretData(buttons);
+                    this.Button.InterpretData(buttons);
 
                     byte[] ir1 = new byte[18];
                     byte[] ir2 = new byte[18];
 
                     for (int x = 0; x < 18; x++)
                     {
-                        ir1[x] = InterleavedDataBuffer[x + 3];
+                        ir1[x] = this.InterleavedDataBuffer[x + 3];
                         ir2[x] = data[x + 3];
                     }
 
-                    Ir.InterpretDataInterleaved(ir1, ir2);
-                    Accel.InterpretDataInterleaved(InterleavedDataBuffer, data);
+                    this.Ir.InterpretDataInterleaved(ir1, ir2);
+                    this.Accel.InterpretDataInterleaved(this.InterleavedDataBuffer, data);
                 }
                 else if(WiimoteManager.Debug_Messages)
                 {
@@ -853,9 +840,9 @@ public class Wiimote
         }
 
         if(ext == null)
-            _RawExtension = null;
+            this._RawExtension = null;
         else
-            _RawExtension = new ReadOnlyArray<byte>(ext);
+            this._RawExtension = new ReadOnlyArray<byte>(ext);
 
         return status;
     }

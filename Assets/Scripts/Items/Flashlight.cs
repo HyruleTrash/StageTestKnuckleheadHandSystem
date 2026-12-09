@@ -1,15 +1,20 @@
 using System;
+using Input;
+using Items.ItemUtil;
 using UnityEngine;
 
 namespace Items
 {
-    public class Flashlight : MonoBehaviour
+    public class Flashlight : PlayerUsable
     {
-        [SerializeField] private bool state = false;
+        [SerializeField] private bool state;
         public bool State => this.state;
 
         [SerializeField] private Component[] componentsOnState;
         [SerializeField] private Component[] componentsOffState;
+        
+        protected override InputType PreferredInputTypeUseItem { get; set; } = InputType.Pressed;
+        protected override InputType PreferredInputTypeUseItemAlt { get; set; } = InputType.None;
 
         private void Start()
         {
@@ -18,8 +23,9 @@ namespace Items
             DisableComponentArray(this.componentsOnState);
             SetState(this.state);
         }
-
-        public void ToggleState()
+        
+        protected override void OnUseItem(InputEventData inputEventData) => ToggleState();
+        private void ToggleState()
         {
             this.state = !this.state;
             SetState(this.state);
