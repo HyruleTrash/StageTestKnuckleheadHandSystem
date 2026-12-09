@@ -50,9 +50,11 @@ namespace Items.Gun
         {
             if (this.currentClip) return;
             if (!obj.TryGetComponent(out AmmoClip clip)) return;
+            if (clip.Equipable.IsLocked) return;
             clip.Equipable.DoUnEquip();
             this.currentClip = clip;
             this.inventory.Equip(clip.Equipable);
+            clip.Equipable.LockItem();
         }
         
         protected override void OnUseItem(InputEventData inputEventData) => TryShoot(inputEventData);
@@ -80,6 +82,7 @@ namespace Items.Gun
         private void RemoveCurrentClip()
         {
             Debug.Log("Ejecting current clip");
+            this.currentClip.Equipable.UnlockItem();
             this.currentClip = null;
             this.inventory.UnEquip();
 

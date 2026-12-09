@@ -53,7 +53,7 @@ public class EquipmentInventory : MonoBehaviour
     /// </summary>
     public void UnEquip()
     {
-        if (!this.currentEquip)  return;
+        if (!this.currentEquip) return;
         
         this.CurrentEquip.OnUnEquip();
         this.onUnEquip.Invoke();

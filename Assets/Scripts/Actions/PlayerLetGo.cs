@@ -19,6 +19,7 @@ namespace Actions
         private bool OnTryLetGo(InputEventData eventData)
         {
             if (this.equipmentInventory.CanEquip || !this.enabled) return false;
+            this.equipmentInventory.CurrentEquip.UnlockItem();
             this.equipmentInventory.UnEquip();
             this.enabled = false;
             return true;

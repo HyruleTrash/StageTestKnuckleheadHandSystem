@@ -41,7 +41,7 @@ namespace Items.ItemUtil
         {
             if (Application.isPlaying) return;
             base.OnValidate();
-            bool found = this.offsets.Any(offset => offset.identifier == "default");
+            bool found = this.offsets.Any(offset => offset?.identifier == "default");
             if (!found) this.offsets.Add(new OffsetData("default", true, Vector3.zero, Quaternion.identity));
         }
 

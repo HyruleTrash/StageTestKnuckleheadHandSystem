@@ -18,8 +18,13 @@ namespace Items.ItemUtil
         [SerializeField, Tooltip("Not required")] private Component playerUsable;
         public PlayerUsable PlayerUsable => this.playerUsable is PlayerUsable usable ? usable : null;
         
+        [SerializeField]
+        private bool isLocked;
+        
         protected EquipmentInventory Parent { get; private set; }
-        public bool CanEquip => this.Parent == null;
+        public bool IsLocked => this.isLocked;
+        public bool HasParent => this.Parent != null;
+        public bool CanBeEquipped => !this.IsLocked || !this.HasParent;
 
         protected virtual void OnValidate() => CheckPlayerUsableValid();
 
@@ -37,20 +42,16 @@ namespace Items.ItemUtil
 
         protected abstract void WhileEquipped();
         
-        public virtual void OnEquip(EquipmentInventory parent)
-        {
-            this.Parent = parent;
-        }
-
-        public virtual void OnUnEquip()
-        {
-            this.Parent = null;
-        }
+        public virtual void OnEquip(EquipmentInventory parent) => this.Parent = parent;
+        public virtual void OnUnEquip() => this.Parent = null;
 
         public void DoUnEquip()
         {
             if (!this.Parent) return;
             this.Parent.UnEquip();
         }
+        
+        public void LockItem() => this.isLocked = true;
+        public void UnlockItem() => this.isLocked = false;
     }
 }

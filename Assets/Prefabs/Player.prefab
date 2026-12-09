@@ -710,6 +710,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7899659164644251071}
   - component: {fileID: 6509481410914808184}
+  - component: {fileID: 8876226505085940248}
+  - component: {fileID: 1351735331137214294}
+  - component: {fileID: 4386673801551126562}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -726,7 +729,7 @@ Transform:
   m_GameObject: {fileID: 3581207693581889560}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.366, z: 0}
+  m_LocalPosition: {x: 0, y: 0.109, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -755,6 +758,61 @@ MonoBehaviour:
   onUnEquip:
     m_PersistentCalls:
       m_Calls: []
+--- !u!136 &8876226505085940248
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581207693581889560}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.2, z: 0}
+--- !u!114 &1351735331137214294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581207693581889560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 666a472cc8cefc4479d23201c27e9418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.MetaData.ItemMetaDataListener
+  metaDataCheckToListenFor:
+    checkName: 0
+    name: 
+    checkType: 1
+    type: 2
+  trigger: {fileID: 8876226505085940248}
+--- !u!114 &4386673801551126562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581207693581889560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf19cd4ea0744d38a7ce2626da58273e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items.EquipViaListener
+  listener: {fileID: 1351735331137214294}
+  inventory: {fileID: 6509481410914808184}
 --- !u!1 &3876667186045934456
 GameObject:
   m_ObjectHideFlags: 0
@@ -1033,10 +1091,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.3
+  m_Height: 0.3
   m_Direction: 1
-  m_Center: {x: 0, y: 0.5, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &5647214140350053233
 GameObject:
   m_ObjectHideFlags: 0
