@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace Items.Gun
 {
     public interface IShootStrategy

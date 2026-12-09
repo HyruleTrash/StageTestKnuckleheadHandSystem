@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 namespace Items.Gun
@@ -17,7 +16,7 @@ namespace Items.Gun
         
         [Space, SerializeField] protected UnityEvent<ShotData> onShot;
 
-        public bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData) => clip.currentAmmo > 0;
+        public bool ShouldBulletFireThisFrame(AmmoClip clip, ShotData shotData) => clip.CurrentAmmo > 0;
 
         public void CalculateDamage(AmmoClip clip, ShotData shotData)
         {
@@ -27,7 +26,7 @@ namespace Items.Gun
             shotData.damage = new []{damage};
         }
 
-        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.currentAmmo = 0;
+        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.CurrentAmmo = 0;
 
         public void DoShoot(AmmoClip clip, ShotData shotData)
         {

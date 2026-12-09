@@ -1,5 +1,3 @@
-using System;
-using Items.ItemUtil;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]

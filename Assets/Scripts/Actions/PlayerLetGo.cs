@@ -1,10 +1,4 @@
-﻿using System;
-using Input;
-using Items.ItemUtil;
-using UnityEngine;
-using UnityEngine.InputSystem;
-
-namespace Actions
+﻿namespace Actions
 {
     /// <summary>
     /// Action called when the player tries to let go of an equipable

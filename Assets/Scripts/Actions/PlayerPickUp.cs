@@ -1,8 +1,6 @@
 ﻿using System;
-using Input;
 using Items.ItemUtil;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Actions
 {

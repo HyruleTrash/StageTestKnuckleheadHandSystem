@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 namespace Items.Gun
@@ -45,7 +44,7 @@ namespace Items.Gun
 
             // Only shoot bullets at the bullet interval
             if (Time.time - this.lastShotTime < this.intervalBetweenBullets) return false;
-            if (clip.currentAmmo < this.requiredAmmo)
+            if (clip.CurrentAmmo < this.requiredAmmo)
             {
                 Debug.Log("Not enough ammo to shoot within this mode");
                 return false;
@@ -68,7 +67,7 @@ namespace Items.Gun
             shotData.damage = new []{damage};
         }
 
-        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.currentAmmo -= this.requiredAmmo;
+        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.CurrentAmmo -= this.requiredAmmo;
 
         public void DoShoot(AmmoClip clip, ShotData shotData)
         {

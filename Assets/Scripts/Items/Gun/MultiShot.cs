@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
 
 namespace Items.Gun
@@ -31,7 +30,7 @@ namespace Items.Gun
         {
             if (!(Time.time - this.lastShotTime > this.interval)) return false;
             
-            if (clip.currentAmmo < this.requiredAmmo) return false;
+            if (clip.CurrentAmmo < this.requiredAmmo) return false;
             this.lastShotTime = Time.time;
             return true;
         }
@@ -48,7 +47,7 @@ namespace Items.Gun
             shotData.damage = damageList;
         }
 
-        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.currentAmmo -= this.requiredAmmo;
+        public void SubtractAmmo(AmmoClip clip, ShotData shotData) => clip.CurrentAmmo -= this.requiredAmmo;
 
         public void DoShoot(AmmoClip clip, ShotData shotData)
         {

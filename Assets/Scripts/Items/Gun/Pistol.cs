@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using Input;
 using Items.ItemUtil.MetaData;
@@ -55,7 +53,7 @@ namespace Items.Gun
         public void TryShoot(InputEventData inputEventData)
         {
             if (!this.currentClip) return;
-            if (this.currentClip.currentAmmo <= 0)
+            if (this.currentClip.CurrentAmmo <= 0)
             {
                 RemoveCurrentClip();
                 return;
@@ -75,7 +73,7 @@ namespace Items.Gun
             DamagePerType damageModifier = this.damageTypeModifiers.FirstOrDefault(a => a.damageType == this.currentClip.AmmoType);
             
             this.currentShootMode.TryShoot(this.currentClip, new ShotData(Time.time){baseDamage = this.baseDamage, damageModifier = damageModifier?.damageModifier ?? 1});
-            if (this.currentClip.currentAmmo <= 0) RemoveCurrentClip();
+            if (this.currentClip.CurrentAmmo <= 0) RemoveCurrentClip();
         }
 
         private void RemoveCurrentClip()
