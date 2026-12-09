@@ -276,7 +276,6 @@ MonoBehaviour:
   defaultDamage: 1
   requiredAmmo: 1
   range: 200
-  requiresRePress: 1
   onShot:
     m_PersistentCalls:
       m_Calls:
@@ -292,6 +291,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  preferredInputType: 1
 --- !u!114 &4581129453449758426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,7 +308,6 @@ MonoBehaviour:
   defaultDamage: 1
   requiredAmmo: 1
   range: 200
-  requiresRePress: 0
   onShot:
     m_PersistentCalls:
       m_Calls:
@@ -324,6 +323,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  preferredInputType: 3
 --- !u!114 &3735479813870636234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,7 +340,6 @@ MonoBehaviour:
   defaultDamage: 1
   requiredAmmo: 1
   range: 200
-  requiresRePress: 0
   onShot:
     m_PersistentCalls:
       m_Calls:
@@ -359,6 +358,7 @@ MonoBehaviour:
   coneRadius: 10
   damageVariance: {x: -1, y: 1}
   bulletCount: {x: 30, y: 50}
+  preferredInputType: 1
 --- !u!114 &6915856711112256933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377,7 +377,6 @@ MonoBehaviour:
   defaultDamage: 0.1
   requiredAmmo: 5
   range: 200
-  requiresRePress: 0
   onShot:
     m_PersistentCalls:
       m_Calls:
@@ -393,6 +392,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  preferredInputType: 3
 --- !u!114 &9116460979028527409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,7 +406,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Items.Gun.FullClipShot
   range: 200
-  requiresRePress: 0
   onShot:
     m_PersistentCalls:
       m_Calls:
@@ -422,6 +421,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  preferredInputType: 1
 --- !u!114 &1745530273769766382
 MonoBehaviour:
   m_ObjectHideFlags: 0

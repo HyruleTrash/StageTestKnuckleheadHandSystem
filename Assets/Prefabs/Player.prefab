@@ -276,14 +276,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1073612927859306998}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 9200114804745779683}
@@ -305,14 +305,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1073612927859306998}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 9200114804745779683}
@@ -643,22 +643,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   wiiremoteInterpreter: {fileID: 4892890158475526685}
+  leftShoulder: {fileID: 1073612927859306998}
+  rightShoulder: {fileID: 6133795784950553519}
+  genHands: 0
   leftHand:
     active: 0
     shoulder: {fileID: 2202595828203644341}
     inventory: {fileID: 2465945201867189216}
     playerHandInputs:
-    - {fileID: 5150352615152425950}
     - {fileID: 8166330047739881240}
     - {fileID: 6586296135664759774}
+    - {fileID: 5150352615152425950}
+    - {fileID: 1692205011209546229}
+    - {fileID: 5092507380956578950}
+    - {fileID: 8926612493191891271}
+    - {fileID: 4453590581144707016}
   rightHand:
     active: 1
     shoulder: {fileID: 1185857415949136156}
     inventory: {fileID: 5747052675772786898}
     playerHandInputs:
-    - {fileID: 3062684723077732588}
     - {fileID: 7229812298419577133}
     - {fileID: 5578854897184231875}
+    - {fileID: 3062684723077732588}
+    - {fileID: 8827766176801991367}
+    - {fileID: 3122496020957792180}
+    - {fileID: 1592267837550758517}
+    - {fileID: 5780151201209097466}
 --- !u!114 &9000840713679610101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,7 +685,7 @@ MonoBehaviour:
   actionReference: {fileID: -6556809766935140333, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
   triggerOnPerformed: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4733261562846682078}
@@ -923,7 +934,7 @@ MonoBehaviour:
   actionReference: {fileID: -2819681642354528063, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
   triggerOnPerformed: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4892890158475526685}
@@ -953,7 +964,7 @@ MonoBehaviour:
   actionReference: {fileID: 5275157491036715200, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
   triggerOnPerformed: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4892890158475526685}
@@ -1259,7 +1270,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: 8522076357633922828, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6619394407623522016}
@@ -1288,7 +1299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
   actionReference: {fileID: -2953897105346160214, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shouldTrigger: 1
-  onActionTriggered:
+  onInputTriggered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6619394407623522016}
@@ -1727,6 +1738,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}
   m_PrefabInstance: {fileID: 147570959237015561}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1692205011209546229 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1546894648155013628, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 147570959237015561}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
 --- !u!114 &2465945201867189216 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -1784,6 +1806,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
   maxHistoryInSeconds: 0.1
   minDeltaTime: 0.0001
+--- !u!114 &4453590581144707016 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4594254399607125953, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 147570959237015561}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
+--- !u!114 &5092507380956578950 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4945092553847647375, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 147570959237015561}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
 --- !u!114 &5150352615152425950 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5005185196934722519, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -1795,6 +1839,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
+--- !u!114 &8926612493191891271 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8785948675000508750, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 147570959237015561}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
 --- !u!1001 &2666583359351953437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3040,6 +3095,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3841907912180025351}
   m_SourcePrefab: {fileID: 100100000, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+--- !u!114 &1592267837550758517 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8785948675000508750, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 8067401502219971387}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a793e0308ea04813ab18add1ba9307a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHeldHandler
 --- !u!114 &3062684723077732588 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5005185196934722519, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -3051,6 +3117,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
+--- !u!114 &3122496020957792180 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4945092553847647375, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 8067401502219971387}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
 --- !u!114 &5747052675772786898 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2320632651731633129, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -3062,6 +3139,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ef223498b2ced46899ea8e0de83bde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentInventory
+--- !u!114 &5780151201209097466 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4594254399607125953, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 8067401502219971387}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
 --- !u!1 &5820823376358415256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4553863703461900451, guid: 2e907640642555c48a238ebf7293a692, type: 3}
@@ -3108,6 +3196,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VelocityTracker
   maxHistoryInSeconds: 0.1
   minDeltaTime: 0.0001
+--- !u!114 &8827766176801991367 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1546894648155013628, guid: 2e907640642555c48a238ebf7293a692, type: 3}
+  m_PrefabInstance: {fileID: 8067401502219971387}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58cc5df804ec1dc4d865ff666b6ced40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.PlayerInputHandler
 --- !u!4 &9076020027685677636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1297505963977146751, guid: 2e907640642555c48a238ebf7293a692, type: 3}

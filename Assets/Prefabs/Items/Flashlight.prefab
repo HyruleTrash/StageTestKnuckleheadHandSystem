@@ -1,87 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3447524968603373164
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1776786691567980255}
-  - component: {fileID: 7437628705238017730}
-  - component: {fileID: 7590476647762877000}
-  m_Layer: 0
-  m_Name: InputAndLogic
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1776786691567980255
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3447524968603373164}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7715082208241519839}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7437628705238017730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3447524968603373164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e2266f649b569f44a6498385154b65e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Items.Flashlight
-  state: 0
-  componentsOnState:
-  - {fileID: 7490227558537372217}
-  - {fileID: 5251832479860233038}
-  - {fileID: 5029999939959828914}
-  componentsOffState:
-  - {fileID: 180734250903236936}
---- !u!114 &7590476647762877000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3447524968603373164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4ca710331d54ee8a15bfe0f270cbf34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.SimpleInputHandler
-  actionReference: {fileID: 973934198024743555, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  shouldTrigger: 0
-  triggerOnPerformed: 1
-  onActionTriggered:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7437628705238017730}
-        m_TargetAssemblyTypeName: Items.Flashlight, Assembly-CSharp
-        m_MethodName: OnUseItem
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &5817542843784380231
 GameObject:
   m_ObjectHideFlags: 0
@@ -221,6 +139,7 @@ GameObject:
   - component: {fileID: 7817431824970820071}
   - component: {fileID: 7429427824644264950}
   - component: {fileID: 6947968112199032532}
+  - component: {fileID: 1654479574906806600}
   m_Layer: 0
   m_Name: Flashlight
   m_TagString: Untagged
@@ -242,7 +161,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 698038087620690992}
-  - {fileID: 1776786691567980255}
   - {fileID: 1313274497125656487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -287,14 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemUtil.EquipableMoveWithParent
   colliderController: {fileID: 6947968112199032532}
   rb: {fileID: 7817431824970820071}
-  inputHandlers:
-  - {fileID: 7590476647762877000}
-  OnEquipped:
-    m_PersistentCalls:
-      m_Calls: []
-  OnUnEquipped:
-    m_PersistentCalls:
-      m_Calls: []
+  playerUsable: {fileID: 1654479574906806600}
   offsets:
   - identifier: default
     hasFixedRotation: 1
@@ -324,6 +235,25 @@ MonoBehaviour:
   - {fileID: 2761813941130574369}
   - {fileID: 3840389091696917133}
   - {fileID: 2134179681679048039}
+--- !u!114 &1654479574906806600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8552122589344946729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e2266f649b569f44a6498385154b65e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Items.Flashlight
+  state: 0
+  componentsOnState:
+  - {fileID: 7490227558537372217}
+  - {fileID: 5251832479860233038}
+  - {fileID: 5029999939959828914}
+  componentsOffState:
+  - {fileID: 180734250903236936}
 --- !u!1001 &1019313852064359387
 PrefabInstance:
   m_ObjectHideFlags: 0
