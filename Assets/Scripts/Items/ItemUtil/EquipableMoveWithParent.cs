@@ -32,7 +32,7 @@ namespace Items.ItemUtil
         }
         
         [SerializeField]
-        private List<OffsetData> offsets;
+        private List<OffsetData> offsets = new();
         
         private Quaternion previousRotation;
         private OffsetData currentOffset;

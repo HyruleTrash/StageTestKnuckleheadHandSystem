@@ -13,28 +13,6 @@ Om op stagegesprek te mogen komen, heeft Knucklehead mij een test opdracht aange
 Dit kopje bevind zich alleen in de git versie van de documentatie.
 Hierin beschrijf ik de meest recentelijke veranderingen.
 
-## Staat:
-
-Class diagram net afgerond, heb Gemini een python script laten schrijven dat deze bestanden automatisch genereerd.
-Deze bestanden heb ik opgeschoont en in folders geplaatst
-
-Ik heb ook een hand model gemaakt en gerigged, deze zit nu in het unity project
-
-![](ReadMeImages/image-003.png)
-
-Hierna heb ik een wii controller geconnect met een api en interprator van een oud project.
-En basis pak op en laat los geimplementeerd voor items/ equipment
-
-![](ReadMeImages/image-004.png)
-
-En een systeem dat me tussen de twee handen laat verwisselen. Dit systeem schakeld de verschillende input handlers uit per hand.
-
-![](ReadMeImages/image-006.png)
-
-Hierna heb ik een pistool model toegevoegd, dat een standaard rotatie heeft (andere objecten hebben dat niet)
-
-![](ReadMeImages/image-005.png)
-
 # Opdracht
 
 Implementeer een equipment system in Unity (met C#) om items te beheren die een speler in zijn handen (en op zijn hoofd) kan dragen en gebruiken.

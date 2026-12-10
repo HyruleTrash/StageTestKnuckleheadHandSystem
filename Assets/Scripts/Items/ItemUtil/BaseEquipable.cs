@@ -16,14 +16,14 @@ namespace Items.ItemUtil
         public Rigidbody Rigidbody => this.rb;
         
         [SerializeField, Tooltip("Not required")] private Component playerUsable;
-        public PlayerUsable PlayerUsable => this.playerUsable is PlayerUsable usable ? usable : null;
+        public PlayerUsable PlayerUsable => this.playerUsable as PlayerUsable;
         
         [SerializeField]
         private bool isLocked;
         
         protected EquipmentInventory Parent { get; private set; }
         public bool IsLocked => this.isLocked;
-        public bool HasParent => this.Parent != null;
+        public bool HasParent => this.Parent;
         public bool CanBeEquipped => !this.IsLocked || !this.HasParent;
 
         protected virtual void OnValidate() => CheckPlayerUsableValid();
