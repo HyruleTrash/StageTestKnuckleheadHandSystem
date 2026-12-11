@@ -16,9 +16,16 @@ public class HandManager : MonoBehaviour
     {
         public bool active;
         public WiiremoteTiltGameObject shoulder;
+        public GameObject hand;
+        public GameObject arm;
         public EquipmentInventory inventory;
         public BaseInputHandler[] playerHandInputs;
+        [Header("Temp visual")]
+        public GameObject handTempVisual;
+        public GameObject armTempVisual;
     }
+    
+    public static HandManager Instance;
 
 #if UNITY_EDITOR
     [Header("Debug parameters"), SerializeField]
@@ -33,6 +40,12 @@ public class HandManager : MonoBehaviour
     private Hand leftHand;
     [SerializeField]
     private Hand rightHand;
+    
+    private Hand currentHand;
+
+    public WiiremoteTiltGameObject CurrentShoulder => this.currentHand.shoulder;
+    public GameObject TempVisualHand => this.currentHand.handTempVisual;
+    public GameObject TempVisualArm => this.currentHand.armTempVisual;
 
     private void OnValidate()
     {
@@ -69,15 +82,26 @@ public class HandManager : MonoBehaviour
 
     private void Start()
     {
+        Instance = this;
         void SetInitialState(Hand hand)
         {
             if (hand.active)
                 ActivateHand(hand);
             else
                 DeActivateHand(hand);
+            hand.handTempVisual.SetActive(false);
+            hand.armTempVisual.SetActive(false);
         }
         SetInitialState(this.leftHand);
         SetInitialState(this.rightHand);
+
+        this.currentHand = this.leftHand.active ? this.leftHand : this.rightHand;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     public void SwitchHand()
@@ -93,6 +117,7 @@ public class HandManager : MonoBehaviour
             DeActivateHand(this.rightHand);
         }
 
+        this.currentHand = this.leftHand.active ? this.leftHand : this.rightHand;
         this.wiiremoteInterpreter.ResetWiiRemotePose();
     }
 
@@ -110,5 +135,41 @@ public class HandManager : MonoBehaviour
         hand.shoulder.enabled = true;
         hand.inventory.enabled = true;
         Array.ForEach(hand.playerHandInputs, input => input.EnableHandler());
+    }
+
+    public void FreezeHand()
+    {
+        this.currentHand.hand.SetActive(false);
+        this.currentHand.arm.SetActive(false);
+
+        CopyWorldTransformFrom(this.currentHand.handTempVisual.transform, this.currentHand.hand.transform);
+        CopyWorldTransformFrom(this.currentHand.armTempVisual.transform, this.currentHand.arm.transform);
+
+        this.currentHand.handTempVisual.SetActive(true);
+        this.currentHand.armTempVisual.SetActive(true);
+    }
+
+    public void UnFreezeHand()
+    {
+        this.currentHand.handTempVisual.SetActive(false);
+        this.currentHand.armTempVisual.SetActive(false);
+
+        this.currentHand.hand.SetActive(true);
+        this.currentHand.arm.SetActive(true);
+    }
+    
+    public static void CopyWorldTransformFrom(Transform target, Transform source)
+    {
+        target.SetPositionAndRotation(source.position, source.rotation);
+
+        if (!target.parent)
+            target.localScale = source.lossyScale;
+        else
+        {
+            Transform originalParent = target.parent;
+            target.SetParent(null, worldPositionStays: true);
+            target.localScale = source.lossyScale;
+            target.SetParent(originalParent, worldPositionStays: true);
+        }
     }
 }

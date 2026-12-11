@@ -19,12 +19,12 @@ namespace Items.ItemUtil
         public PlayerUsable PlayerUsable => this.playerUsable as PlayerUsable;
         
         [SerializeField]
-        private bool isLocked;
+        private bool isLockedToParent;
         
         protected EquipmentInventory Parent { get; private set; }
-        public bool IsLocked => this.isLocked;
+        public bool IsLockedToParent => this.isLockedToParent;
         public bool HasParent => this.Parent;
-        public bool CanBeEquipped => !this.IsLocked || !this.HasParent;
+        public bool CanBeEquipped => !this.IsLockedToParent || !this.HasParent;
 
         protected virtual void OnValidate() => CheckPlayerUsableValid();
 
@@ -34,7 +34,7 @@ namespace Items.ItemUtil
             if (this.playerUsable is not ItemUtil.PlayerUsable) this.playerUsable = null;
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if (!this.Parent) return;
             WhileEquipped();
@@ -51,7 +51,7 @@ namespace Items.ItemUtil
             this.Parent.UnEquip();
         }
         
-        public void LockItem() => this.isLocked = true;
-        public void UnlockItem() => this.isLocked = false;
+        public void LockItem() => this.isLockedToParent = true;
+        public void UnlockItem() => this.isLockedToParent = false;
     }
 }

@@ -36,7 +36,7 @@ namespace Input
 
         private void HandleGyroRotationChanged(Quaternion _) => ApplyRemoteRotation();
 
-        public void ApplyRemoteRotation()
+        private void ApplyRemoteRotation()
         {
             if (this.device?.GyroRotation == null) return;
             this.transform.localRotation = this.device.GyroRotation.ReadValue();
