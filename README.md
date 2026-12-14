@@ -2,7 +2,11 @@
 
 ![](ReadMeImages/image-001.png)
 
-_Door: Lucas Hoogerbrugge Datum: 29/11/2026_
+_Door: Lucas Hoogerbrugge_
+
+_Start datum: 29/11/2026_
+
+_Eind datum: 14/12/2026_
 
 ![](ReadMeImages/image-003.png)
 [Link demo video](https://youtu.be/VoWJg-JhE_w)
@@ -209,3 +213,7 @@ Via mijn implementatie wil ik laten zien dat ik geef om een visueel aantrekkelij
 Mijn implementatie van het input systeem voelt niet dynamisch genoeg, en voelt rommelig om mee te werken. Ik vermoed dat dit komt omdat ik hier niet genoeg ben ingedoken voordat ik mijn UML had gemaakt.
 Hier wil ik in de toekomst op verbeteren.
 Naast mijn code heb ik ook modellen gemaakt. Mijn doel hiermee was om mijn creatieve kant te laten zien, en om mijzelf afwisselend werk te geven (daardoor kan ik langer werken). Maar helaas heb ik hier en daar soms iets te lang aan de modellen gezeten. In de toekomst wil ik hier beter mijn tijd voor blokken, zodat ik er niet te lang aan zit.
+
+# Zie hier het eindresultaat in deze korte demonstratie video
+
+[Link demo video](https://youtu.be/VoWJg-JhE_w)
