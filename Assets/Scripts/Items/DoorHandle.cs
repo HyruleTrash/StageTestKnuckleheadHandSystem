@@ -44,9 +44,9 @@ namespace Items
             this.doorBody.constraints = newState ? RigidbodyConstraints.FreezePosition : RigidbodyConstraints.None;
         }
 
-        public override void OnEquip(EquipmentInventory parent)
+        public override bool Equip(EquipmentInventory parent)
         {
-            base.OnEquip(parent);
+            base.Equip(parent);
             this.shoulder = HandManager.Instance.CurrentShoulder;
             HandManager.Instance.FreezeHand();
             this.handVisual = HandManager.Instance.TempVisualHand;
@@ -55,14 +55,15 @@ namespace Items
             if (this.shoulder) 
                 this.originalEquipAngle = this.shoulder.transform.rotation.eulerAngles;
 
-            if (!this.handVisual || !this.doorHandleBone) return;
+            if (!this.handVisual || !this.doorHandleBone) return true;
             this.initialHandRelativeRotation = Quaternion.Inverse(this.doorHandleBone.rotation) * this.handVisual.transform.rotation;
             this.initialHandleToHandOffset = this.doorHandleBone.InverseTransformPoint(this.handVisual.transform.position);
+            return true;
         }
 
-        public override void OnUnEquip()
+        public override void UnEquip()
         {
-            base.OnUnEquip();
+            base.UnEquip();
             this.shoulder = null;
             HandManager.Instance.UnFreezeHand();
 

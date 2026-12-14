@@ -40,18 +40,22 @@ namespace Items.ItemUtil
             WhileEquipped();
         }
 
-        protected abstract void WhileEquipped();
-        
-        public virtual void OnEquip(EquipmentInventory parent) => this.Parent = parent;
-        public virtual void OnUnEquip() => this.Parent = null;
+        public virtual bool Equip(EquipmentInventory parent) => this.Parent = parent;
+        public virtual void UnEquip() => this.Parent = null;
+        protected virtual void WhileEquipped() {}
 
-        public void DoUnEquip()
+        public void MakeParentUnEquip()
         {
             if (!this.Parent) return;
             this.Parent.UnEquip();
         }
         
-        public void LockItem() => this.isLockedToParent = true;
+        public void LockItem()
+        {
+            if (!this.Parent) return;
+            this.isLockedToParent = true;
+        }
+
         public void UnlockItem() => this.isLockedToParent = false;
     }
 }

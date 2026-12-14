@@ -51,7 +51,7 @@ namespace Items.Gun
             if (this.currentClip) return;
             if (!obj.TryGetComponent(out AmmoClip clip)) return;
             if (clip.Equipable.IsLockedToParent) clip.Equipable.UnlockItem();
-            clip.Equipable.DoUnEquip();
+            clip.Equipable.MakeParentUnEquip();
             this.currentClip = clip;
             this.inventory.Equip(clip.Equipable);
             clip.Equipable.LockItem();

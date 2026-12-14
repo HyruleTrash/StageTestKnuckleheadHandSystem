@@ -72,7 +72,7 @@ namespace Actions
                     if (!equipable || !equipable.CanBeEquipped) continue;
                 }
 
-                if (equipable.HasParent) equipable.DoUnEquip();
+                if (equipable.HasParent) equipable.MakeParentUnEquip();
                 float newDist = Vector3.Distance(equipable.transform.position, this.transform.position);
                 if (newDist >= closestDist) continue;
                 closestDist = newDist;
@@ -80,7 +80,7 @@ namespace Actions
             }
             
             if (!closestEquipable) return false;
-            this.equipmentInventory.Equip(closestEquipable);
+            if (!this.equipmentInventory.Equip(closestEquipable)) return false;
             closestEquipable.LockItem();
             this.enabled = false;
             return true;

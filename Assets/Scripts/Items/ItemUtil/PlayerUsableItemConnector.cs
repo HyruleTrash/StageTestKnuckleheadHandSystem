@@ -53,7 +53,7 @@ namespace Input
 
         private void OnEquip()
         {
-            if (this.equipmentInventoryRef.CurrentEquip.PlayerUsable == null) return;
+            if (!this.equipmentInventoryRef.CurrentEquip || !this.equipmentInventoryRef.CurrentEquip.PlayerUsable) return;
             this.currentPlayerUsable = this.equipmentInventoryRef.CurrentEquip.PlayerUsable;
             this.currentPlayerUsable.RegisteredInputSenderId = this.equipmentInventoryRef.InventoryUniqueIdentifier;
         }

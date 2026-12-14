@@ -15,8 +15,15 @@ public class EquipmentInventory : MonoBehaviour
     public BaseEquipable CurrentEquip { get; private set; }
     [SerializeField] private Component currentEquip;
     
-    public bool CanEquip => this.currentEquip == null;
-    
+    public bool CanEquip
+    {
+        get
+        {
+            Debug.Log(this.currentEquip);
+            return this.currentEquip == null;
+        }
+    }
+
     [Header("Component references")]
     [SerializeField, Tooltip("Not required")] private VelocityTracker velocityTracker;
     [SubHeader("Collider logic")] 
@@ -31,10 +38,11 @@ public class EquipmentInventory : MonoBehaviour
     /// Makes the inventory equip the desired item
     /// </summary>
     /// <param name="newEquip">Component as Equipable</param>
-    public void Equip(Component newEquip)
+    public bool Equip(Component newEquip)
     {
-        if (this.currentEquip == newEquip) return;
-        if (newEquip is not BaseEquipable newEquipAsBaseEquipable) return;
+        if (this.currentEquip == newEquip) return false;
+        if (newEquip is not BaseEquipable newEquipAsBaseEquipable) return false;
+        if (!newEquipAsBaseEquipable.Equip(this)) return false;
         this.currentEquip = newEquip;
         this.CurrentEquip = newEquipAsBaseEquipable;
 
@@ -44,8 +52,8 @@ public class EquipmentInventory : MonoBehaviour
         if (this.CurrentEquip.Rigidbody)
             this.CurrentEquip.Rigidbody.isKinematic = true;
         
-        newEquipAsBaseEquipable.OnEquip(this);
         this.onEquip.Invoke();
+        return true;
     }
     
     /// <summary>
@@ -55,7 +63,7 @@ public class EquipmentInventory : MonoBehaviour
     {
         if (!this.currentEquip) return;
         
-        this.CurrentEquip.OnUnEquip();
+        this.CurrentEquip.UnEquip();
         this.onUnEquip.Invoke();
         
         if (this.CurrentEquip.Rigidbody)

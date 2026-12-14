@@ -45,16 +45,17 @@ namespace Items.ItemUtil
             if (!found) this.offsets.Add(new OffsetData("default", true, Vector3.zero, Quaternion.identity));
         }
 
-        public override void OnEquip(EquipmentInventory parent)
+        public override bool Equip(EquipmentInventory parent)
         {
-            base.OnEquip(parent);
+            base.Equip(parent);
             this.previousRotation = this.transform.rotation;
             this.currentOffset = GetOffset(this.Parent.InventoryUniqueIdentifier);
+            return true;
         }
 
-        public override void OnUnEquip()
+        public override void UnEquip()
         {
-            base.OnUnEquip();
+            base.UnEquip();
             this.previousRotation = Quaternion.identity;
             this.currentOffset = null;
         }
