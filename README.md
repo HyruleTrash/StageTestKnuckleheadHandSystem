@@ -136,28 +136,73 @@ Ik heb ervoor gekozen deze relatief simpel te houden, omdat de context van deze 
 
 **Sessie 1**:
 
-- Documenteer opdracht
-- Maak UML (Class diagram)
-- Maak Git
-- Maak Unity project aan
-- Maak Hand model
+* Documenteer opdracht
+* Maak UML (Class diagram)
+* Maak Git
+* Maak Unity project aan
+* Maak Hand model
 
 **Sessie 2**:
 
-- Implementeer basis interfaces
-- Implementeer equip & unequip
-- Start player input (flashlight)
+* Implementeer controller
 
 **Sessie 3**:
 
-- Implementeer Metadata & hoed
+* Implementeer equip & unequip
 
 **Sessie 4**:
 
-- Implementeer gun
+* Maak Gun model
+* Implementeer Item metadata
+* Loslaten heeft physics
 
 **Sessie 5**:
 
-- Implementeer extra features
-    - Glowstick
-    - Backpack
+* Implementatie basis gun en raycast logica
+* Test level opzetten
+
+**Sessie 6**:
+
+* Meer schiet modus toevoegen
+
+**Sessie 7**:
+
+* Input system verbeteren
+
+**Sessie 8**:
+
+* Implementeer flashlight
+* Implementeer extra feature Glowstick
+
+**Sessie 9**:
+
+* Implementeer extra feature Deur
+
+**Sessie 10**:
+
+* Code-cleanup, notatie, documentatie, en presentatie video
+
+# Eindresultaat
+
+Ik heb de basis van de opdracht geïmplementeerd. 
+Zie hier kort samengevat wat dit was:
+* Equipment inventory
+* Gun, met verschillende schietmodus
+* Ammo-clip die in de gun geladen kan worden
+* Flashlight die aan en uit kan
+* Steen die gegooid kan worden
+* Hoed die opgedaan kan worden
+
+Hiernaast heb ik ook extra toegevoegd:
+* Een gloeistok die gloeit als je hem schudt
+* Zelfgemaakte 3d modellen voor items en de handen
+* Wii remote speler input, zodat de demo voelt als een nabootsing van VR
+* Een deur met handel die de speler kan openen
+* In wereld knoppen om van test scenario te veranderen
+Via mijn implementatie wil ik laten zien dat ik geef om een visueel aantrekkelijk en passend eindresultaat. Hiernaast is mijn code geïmplementeerd op een manier waarop gebouwd en/of verbeterd kan worden in de toekomst. (Zie notaties)
+
+## Wat had beter gekund?
+
+Mijn implementatie van het input systeem voelt niet dynamisch genoeg, en voelt rommelig om mee te werken. Ik vermoed dat dit komt omdat ik hier niet genoeg ben ingedoken voordat ik mijn UML had gemaakt.
+Hier wil ik in de toekomst op verbeteren.
+Naast mijn code heb ik ook modellen gemaakt. Mijn doel hiermee was om mijn creatieve kant te laten zien, en om mijzelf afwisselend werk te geven (daardoor kan ik langer werken). Maar helaas heb ik hier en daar soms iets te lang aan de modellen gezeten. In de toekomst wil ik hier beter mijn tijd voor blokken, zodat ik er niet te lang aan zit.
