@@ -115,11 +115,33 @@
                 },
                 {
                     "name": "",
+                    "id": "5a409c86-20f0-4e6d-a614-2ec5bc773544",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PickUp/LetGo",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "cf4933ca-93a0-4368-bf9e-7c02c15354ee",
                     "path": "<WiiremoteInputDevice>/select",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "SwitchHand",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a91fd2f-2ac3-4bab-982d-c74750909f3a",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "SwitchHand",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -137,11 +159,33 @@
                 },
                 {
                     "name": "",
+                    "id": "25194e7d-f90c-4245-a2af-1e3d08075d11",
+                    "path": "<Keyboard>/numpadPlus",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "IncreaseArmLength",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "dd181f44-2dcb-4f8e-885d-d457cef50928",
                     "path": "<WiiremoteInputDevice>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "DecreaseArmLength",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "33e8d97b-2e38-4209-babf-c70487840b07",
+                    "path": "<Keyboard>/numpadMinus",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "DecreaseArmLength",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -159,11 +203,33 @@
                 },
                 {
                     "name": "",
+                    "id": "6f762d5b-a7c5-4493-b9d5-f360cb1d4f8b",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "UseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "cfa4277e-5f41-4b57-98e6-34e75a3b4066",
                     "path": "<WiiremoteInputDevice>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Gamepad;XR",
+                    "action": "UseItemAlt",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2c151897-c7b2-4a9d-9e58-224a99ec113a",
+                    "path": "<Keyboard>/numpadPeriod",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "UseItemAlt",
                     "isComposite": false,
                     "isPartOfComposite": false

@@ -15,7 +15,7 @@ public class HandManager : MonoBehaviour
     private class Hand
     {
         public bool active;
-        public WiiremoteTiltGameObject shoulder;
+        public TiltFromRotationSource shoulder;
         public GameObject hand;
         public GameObject arm;
         public EquipmentInventory inventory;
@@ -43,7 +43,7 @@ public class HandManager : MonoBehaviour
     
     private Hand currentHand;
 
-    public WiiremoteTiltGameObject CurrentShoulder => this.currentHand.shoulder;
+    public TiltFromRotationSource CurrentShoulder => this.currentHand.shoulder;
     public GameObject TempVisualHand => this.currentHand.handTempVisual;
     public GameObject TempVisualArm => this.currentHand.armTempVisual;
 
@@ -66,7 +66,7 @@ public class HandManager : MonoBehaviour
         {
             Hand result = new()
             {
-                shoulder = shoulder.GetComponentInChildren<WiiremoteTiltGameObject>(),
+                shoulder = shoulder.GetComponentInChildren<TiltFromRotationSource>(),
                 inventory = shoulder.GetComponentInChildren<EquipmentInventory>(),
                 playerHandInputs = shoulder.GetComponentsInChildren<BaseInputHandler>()
             };

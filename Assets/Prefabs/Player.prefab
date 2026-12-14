@@ -343,6 +343,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
+  useMouseMode: 1
+  mouseSource: {fileID: 3293077360293556522}
+  wiimoteSource: {fileID: 3856332501073135538}
 --- !u!114 &9200114804745779683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,6 +1052,7 @@ GameObject:
   - component: {fileID: 4892890158475526685}
   - component: {fileID: 7012419312036174089}
   - component: {fileID: 418981055880421121}
+  - component: {fileID: 3856332501073135538}
   m_Layer: 0
   m_Name: WiiMoteHandler
   m_TagString: Untagged
@@ -1149,6 +1153,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3856332501073135538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4198443294694394678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f46526ebc5dd4e53ab0dfb30c222addd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.WiiremoteRotationSource
 --- !u!1 &4367757272085891804
 GameObject:
   m_ObjectHideFlags: 0
@@ -1269,6 +1285,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 759751691276186917}
   - {fileID: 4325203158829564930}
   - {fileID: 8321683206266870402}
   - {fileID: 8598233290948243619}
@@ -1499,6 +1516,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56860bc78f134216ad54c0c758ea4abe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.WiimoteTiltTarget
+  useMouseMode: 1
+  mouseSource: {fileID: 3293077360293556522}
+  wiimoteSource: {fileID: 3856332501073135538}
 --- !u!114 &6619394407623522016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1844,6 +1864,53 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8999219800630328776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 759751691276186917}
+  - component: {fileID: 3293077360293556522}
+  m_Layer: 0
+  m_Name: MouseHandler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &759751691276186917
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8999219800630328776}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1880251521844999096}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3293077360293556522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8999219800630328776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1ee17686ff4194902302034b900727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.MouseRotationSource
+  sensitivity: 0.2
+  minPitch: -80
+  maxPitch: 80
 --- !u!1001 &147570959237015561
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ namespace Items
         [SerializeField] private float handleTurnSpeed = 12f;
         [SerializeField] private float hingePushForce = 15f;
         
-        private WiiremoteTiltGameObject shoulder;
+        private TiltFromRotationSource shoulder;
         
         private GameObject handVisual;
         private Quaternion initialHandRelativeRotation;

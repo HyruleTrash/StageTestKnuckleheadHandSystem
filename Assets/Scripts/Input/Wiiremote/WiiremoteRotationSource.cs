@@ -1,13 +1,14 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Input
 {
-    /// <summary>
-    /// Tilts curent gameobject, based on interpreted wii remote. (hooked in wiiremote update loop of WiiremoteInterpreter)
-    /// </summary>
-    public class WiiremoteTiltGameObject : MonoBehaviour
+    public class WiiremoteRotationSource : MonoBehaviour, IRotationSource
     {
         private WiiremoteInputDevice device;
+
+        public Quaternion CurrentRotation => this.device.GyroRotation.ReadValue();
+        public event Action<Quaternion> RotationChanged;
 
         private void OnEnable()
         {
@@ -31,15 +32,8 @@ namespace Input
 
             if (this.device == null) return;
             this.device.GyroRotationChanged += HandleGyroRotationChanged;
-            ApplyRemoteRotation();
         }
 
-        private void HandleGyroRotationChanged(Quaternion _) => ApplyRemoteRotation();
-
-        private void ApplyRemoteRotation()
-        {
-            if (this.device?.GyroRotation == null) return;
-            this.transform.localRotation = this.device.GyroRotation.ReadValue();
-        }
+        private void HandleGyroRotationChanged(Quaternion _) => this.RotationChanged?.Invoke(this.CurrentRotation);
     }
 }
