@@ -17,14 +17,7 @@ namespace Equipment
         public BaseEquipable CurrentEquip { get; private set; }
         [SerializeField] private Component currentEquip;
     
-        public bool CanEquip
-        {
-            get
-            {
-                Debug.Log(this.currentEquip);
-                return this.currentEquip == null;
-            }
-        }
+        public bool CanEquip => !this.currentEquip;
 
         [Header("Component references")]
         [SerializeField, Tooltip("Not required")] private VelocityTracker velocityTracker;
