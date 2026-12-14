@@ -1,6 +1,6 @@
-using WiimoteApi.Util;
+using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi {
+namespace Wiimote.Scripts.WiimoteData {
 	public class ClassicControllerData : WiimoteData {
 
 		/// Classic Controller left stick analog values.  This is a size-2 array [X,Y]

@@ -1,4 +1,4 @@
-﻿namespace WiimoteApi.Internal {
+﻿namespace Wiimote.Scripts.Internal {
     public class RegisterReadData
     {
         public RegisterReadData(int Offset, int Size, ReadResponder Responder)

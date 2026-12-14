@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using WiimoteApi;
+using Wiimote.Scripts;
+using Wiimote.Scripts.WiimoteData;
 
 namespace Input
 {
@@ -21,7 +22,7 @@ namespace Input
         [SerializeField] private float yawSign = -1f;
         [SerializeField] private float rollSign = 1f;
         
-        private Wiimote wiimote;
+        private Wiimote.Scripts.Wiimote wiimote;
         private bool motionPlusReady;
         private WiiremoteInputDevice device;
         

@@ -47,7 +47,6 @@ namespace Input
             {
                 inputType = InputType.Pressed,
                 inputName = this.actionReference.action.name,
-                inputStartTime = Time.time,
             });
         }
     }

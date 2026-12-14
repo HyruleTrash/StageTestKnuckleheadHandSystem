@@ -1,6 +1,6 @@
-﻿using WiimoteApi.Util;
+﻿using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi {
+namespace Wiimote.Scripts.WiimoteData {
 	public class GuitarData : WiimoteData
 	{
 		/// Guitar Analog Stick values.  This is a size 2 Array [X, Y] of

@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace Input
 {
+    /// <summary>
+    /// Util component for locking the mouse to the application
+    /// </summary>
     public class CaptureMouse : MonoBehaviour
     {
         private void Start() => Capture();

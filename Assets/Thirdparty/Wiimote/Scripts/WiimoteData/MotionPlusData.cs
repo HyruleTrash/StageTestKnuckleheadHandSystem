@@ -1,4 +1,4 @@
-﻿namespace WiimoteApi {
+﻿namespace Wiimote.Scripts.WiimoteData {
     public class MotionPlusData : WiimoteData
     {
         /// The rotational velocity in the Pitch direction of the Wii Remote, as

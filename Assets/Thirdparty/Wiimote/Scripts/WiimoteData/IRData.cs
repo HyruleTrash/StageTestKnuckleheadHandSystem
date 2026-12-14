@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
-using WiimoteApi.Util;
+using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi
+namespace Wiimote.Scripts.WiimoteData
 {
     public class IRData : WiimoteData
     {

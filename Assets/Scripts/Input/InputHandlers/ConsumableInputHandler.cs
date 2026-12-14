@@ -33,11 +33,9 @@ namespace Input
             if (!this.ShouldTrigger) return;
             foreach (Func<InputEventData, bool> action in this.onActionTriggered)
             {
-                bool? result = action?.Invoke(new InputEventData
-                {
-                    inputName = this.actionReference.action.name,
-                    inputStartTime = Time.time,
-                });
+                InputEventData data = new();
+                data.inputName = this.actionReference.action.name;
+                bool? result = action?.Invoke(data);
                 if (result != null && result.Value) break;
             }
         }

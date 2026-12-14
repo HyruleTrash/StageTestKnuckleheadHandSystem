@@ -1,6 +1,6 @@
-using WiimoteApi.Util;
+using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi {
+namespace Wiimote.Scripts.WiimoteData {
 	public class WiiUProData : WiimoteData {
 
 		/// Pro Controller left stick analog values.  This is a size-2 array [X,Y]

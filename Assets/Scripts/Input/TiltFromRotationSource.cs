@@ -3,7 +3,7 @@
 namespace Input
 {
     /// <summary>
-    /// Tilts curent gameobject, based on interpreted wii remote.
+    /// Tilts a GameObject, based on gyro or other rotation source
     /// </summary>
     public class TiltFromRotationSource : MonoBehaviour
     {
@@ -16,17 +16,7 @@ namespace Input
         private void OnEnable() => RefreshSource();
         private void OnDisable() => BindSource(null);
 
-        private void RefreshSource()
-        {
-            IRotationSource target;
-            
-            if (this.useMouseMode)
-                target = (IRotationSource)this.mouseSource;
-            else
-                target = (IRotationSource)this.wiimoteSource;
-
-            BindSource(target);
-        }
+        private void RefreshSource() => BindSource(this.useMouseMode ? this.mouseSource : this.wiimoteSource);
 
         private void BindSource(IRotationSource nextSource)
         {

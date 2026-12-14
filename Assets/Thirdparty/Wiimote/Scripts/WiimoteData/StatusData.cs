@@ -1,6 +1,6 @@
-﻿using WiimoteApi.Util;
+﻿using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi
+namespace Wiimote.Scripts.WiimoteData
 {
     public class StatusData : WiimoteData
     {

@@ -1,4 +1,4 @@
-﻿namespace WiimoteApi
+﻿namespace Wiimote.Scripts.WiimoteData
 {
     public abstract class WiimoteData
     {

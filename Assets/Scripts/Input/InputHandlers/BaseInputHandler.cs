@@ -3,6 +3,10 @@ using UnityEngine.InputSystem;
 
 namespace Input
 {
+    /// <summary>
+    /// Base input handler, so that components can use an abstract reference to connect to a player input
+    /// As well as to avoid code duplication
+    /// </summary>
     public abstract class BaseInputHandler : MonoBehaviour
     {
         [Header("Input")]

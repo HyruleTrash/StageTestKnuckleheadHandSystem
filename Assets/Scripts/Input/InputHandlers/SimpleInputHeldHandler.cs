@@ -30,7 +30,6 @@ namespace Input
             {
                 inputType = InputType.Held,
                 inputName = this.actionReference.action.name,
-                inputStartTime = this.startHeldTime,
             });
         }
 

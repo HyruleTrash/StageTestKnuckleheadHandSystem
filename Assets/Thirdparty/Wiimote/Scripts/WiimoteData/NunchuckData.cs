@@ -1,6 +1,6 @@
-using WiimoteApi.Util;
+using Wiimote.Scripts.Internal;
 
-namespace WiimoteApi {
+namespace Wiimote.Scripts.WiimoteData {
     public class NunchuckData : WiimoteData
     {
         /// Nunchuck accelerometer values.  These are in the same (RAW) format

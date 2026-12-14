@@ -1,4 +1,4 @@
-﻿namespace WiimoteApi.Util
+﻿namespace Wiimote.Scripts.Internal
 {
     /// A simple, immutable, read only array.  This is used for basic
     /// data encapsulation in many of the WiimoteData subclasses.

@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Input
 {
+    /// <summary>
+    /// Used for passing a WiimoteInput device gyro, as a rotation
+    /// </summary>
     public class WiiremoteRotationSource : MonoBehaviour, IRotationSource
     {
         private WiiremoteInputDevice device;

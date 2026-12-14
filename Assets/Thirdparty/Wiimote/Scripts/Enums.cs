@@ -1,4 +1,4 @@
-namespace WiimoteApi {
+namespace Wiimote.Scripts {
 /// \brief A type of data storage register that can be read from / written to.
 /// \sa Wiimote::SendRegisterWriteRequest(RegisterType, int, byte[]), Wiimote::SendRegisterReadRequest(RegisterType, int, int, ReadResponder)
 public enum RegisterType

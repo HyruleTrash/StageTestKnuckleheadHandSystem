@@ -1,10 +1,10 @@
-﻿using UnityEngine;
+﻿using System;
 using System.Collections.Generic;
-using System;
-using System.Threading;
 using System.Runtime.InteropServices;
+using System.Threading;
+using UnityEngine;
 
-namespace WiimoteApi { 
+namespace Wiimote.Scripts { 
 
 public class WiimoteManager
 {

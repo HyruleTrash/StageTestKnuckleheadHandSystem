@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 namespace Input
 {
+    /// <summary>
+    /// used to pass mouse input data (mouse delta and scroll wheel), as a rotation
+    /// </summary>
     public class MouseRotationSource : MonoBehaviour, IRotationSource
     {
         [SerializeField] private float sensitivity = 0.2f;

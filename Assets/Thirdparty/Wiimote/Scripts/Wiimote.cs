@@ -1,9 +1,9 @@
-using UnityEngine;
 using System;
-using WiimoteApi.Internal;
-using WiimoteApi.Util;
+using UnityEngine;
+using Wiimote.Scripts.Internal;
+using Wiimote.Scripts.WiimoteData;
 
-namespace WiimoteApi {
+namespace Wiimote.Scripts {
 
     public delegate void ReadResponder(byte[] data);
 
@@ -84,7 +84,7 @@ public class Wiimote
 		}
 	}
 
-    private WiimoteData _Extension;
+    private WiimoteData.WiimoteData _Extension;
 
     /// Button data component.
     public ButtonData    Button     { get { return this._Button; } }
