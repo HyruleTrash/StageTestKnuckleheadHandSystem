@@ -4,6 +4,8 @@
 
 _Door: Lucas Hoogerbrugge Datum: 29/11/2026_
 
+![](ReadMeImages/image-003.png)
+
 # Inleiding
 
 Om op stagegesprek te mogen komen, heeft Knucklehead mij een test opdracht aangeleverd. In dit document documenteer ik de opdracht en de stappen die ik heb ondernomen.
