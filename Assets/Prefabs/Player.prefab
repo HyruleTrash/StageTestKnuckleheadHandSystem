@@ -1874,6 +1874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 759751691276186917}
   - component: {fileID: 3293077360293556522}
+  - component: {fileID: 2319745884886950305}
   m_Layer: 0
   m_Name: MouseHandler
   m_TagString: Untagged
@@ -1909,8 +1910,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Input.MouseRotationSource
   sensitivity: 0.2
-  minPitch: -80
-  maxPitch: 80
+  rollSensitivity: 2
+--- !u!114 &2319745884886950305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8999219800630328776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a48f0fe5abf147188cc53b5a91bb4417, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Input.CaptureMouse
 --- !u!1001 &147570959237015561
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -361,23 +361,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &700226867 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8999219800630328776, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
-  m_PrefabInstance: {fileID: 1871596829044969951}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &700226870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700226867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a48f0fe5abf147188cc53b5a91bb4417, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Input.CaptureMouse
 --- !u!1 &820575967
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,33 +472,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
       propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1841888039}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: NextLevel
-      objectReference: {fileID: 0}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LevelManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 3333581954925719218, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
-      propertyPath: onClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 3650797094380828364, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.074
@@ -835,6 +794,7 @@ MonoBehaviour:
     - prefab: {fileID: 214259819929771245, guid: 9ba606deb7dd9bd4ebccf0440fb18004, type: 3}
       position: {x: 1.727, y: 0.9, z: 3.67}
       rotation: {x: 0, y: 0, z: 0, w: 0}
+  currentLevel: 0
 --- !u!1001 &1871596829044969951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -883,10 +843,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3293077360293556522, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
-      propertyPath: rollSensitivity
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 4713813558071519981, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
       propertyPath: m_Name
       value: Player
@@ -894,10 +850,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8999219800630328776, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 700226870}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 019e233a29028de40820e7c6c7b548fc, type: 3}
 --- !u!1001 &6997457793637988469
 PrefabInstance:
@@ -1030,6 +983,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3650797094380828364, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5266166646110601412, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
+      propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6350257993740261194, guid: 1d1af649fa1ce484d99ce2d08a1b5249, type: 3}
